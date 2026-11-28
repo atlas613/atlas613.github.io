@@ -1,13 +1,18 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>בדרכי אבותינו</title><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="בדרכי אבותינו"><meta name="theme-color" content="#a0482c"><meta name="description" content="אטלס לספר בראשית: כל אירוע במקום שלו על המפה, לפי סדר הפסוקים, עם רש&quot;י."><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style><script>
 // 27.11.2026 (Yonatan: "כן, תוסיף"): visit counts with GoatCounter (no cookies, nothing personal kept), only on the website.
-// Each parasha counts as its own page (/vayishlach), so the dashboard shows which parashot are opened.
+// 28.11.2026 (Yonatan): one page view per visit (/), so the number of visitors is real; every parasha opened in the visit
+// is sent as an event ("פרשה/vayishlach"), once per visit, so the dashboard still shows which parashot are opened.
+// To leave out your own visits on a device: open https://atlas613.github.io/#toggle-goatcounter once (GoatCounter's own switch).
 window.goatcounter={no_onload:true};
-(function(){ var last='';
+(function(){ var seen={}, started=false;
+  function gc(){ return window.goatcounter&&window.goatcounter.count; }
   function slug(){ var h=(location.hash||'').slice(1).split(':')[0]; return /^[a-z-]+$/.test(h)?h:''; }
-  function count(){ var s=slug(), p='/'+s; if(p===last||!window.goatcounter||!window.goatcounter.count) return; last=p;
-    try{ var t=s&&document.querySelector('#tabs .tab[data-slug="'+s+'"]'); window.goatcounter.count({path:p,title:(t&&t.textContent.trim())||document.title}); }catch(e){} }
-  addEventListener('load',function(){ setTimeout(count,2500); });
-  addEventListener('hashchange',function(){ setTimeout(count,300); });
+  function par(){ var s=slug(); if(!s||seen[s]||!gc()) return; seen[s]=1;
+    try{ var t=document.querySelector('#tabs .tab[data-slug="'+s+'"]'); window.goatcounter.count({path:'פרשה/'+s,title:(t&&t.textContent.trim())||s,event:true}); }catch(e){} }
+  function start(){ if(started||!gc()) return; started=true;
+    try{ window.goatcounter.count({path:'/',title:document.title}); }catch(e){} par(); }
+  addEventListener('load',function(){ setTimeout(start,2500); });
+  addEventListener('hashchange',function(){ setTimeout(function(){ if(started) par(); else start(); },300); });
 })();
 </script>
 <script data-goatcounter="https://atlas613.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
