@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>בדרכי אבותינו</title><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="בדרכי אבותינו"><meta name="theme-color" content="#a0482c"><meta name="description" content="אטלס לספר בראשית: כל אירוע במקום שלו על המפה, לפי סדר הפסוקים, עם רש&quot;י."><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style><script>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>בדרכי אבותינו</title><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="בדרכי אבותינו"><meta name="theme-color" content="#a0482c"><meta name="description" content="אטלס לספר בראשית: כל אירוע במקום שלו על המפה, לפי סדר הפסוקים, עם רש&quot;י."><meta property="og:type" content="website"><meta property="og:site_name" content="בדרכי אבותינו"><meta property="og:locale" content="he_IL"><meta property="og:title" content="בדרכי אבותינו – אטלס לספר בראשית"><meta property="og:description" content="כל אירוע במקום שלו על המפה, לפי סדר הפסוקים, עם רש&quot;י."><meta property="og:url" content="https://atlas613.github.io/"><meta property="og:image" content="https://atlas613.github.io/og/site.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="בדרכי אבותינו: המפה של ספר בראשית"><meta name="twitter:card" content="summary_large_image"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style><script>
 // 27.11.2026 (Yonatan: "כן, תוסיף"): visit counts with GoatCounter (no cookies, nothing personal kept), only on the website.
 // 30.11.2026 (Yonatan: "אפשר לבטל את כל העניין הזה של חלוקה לפרשות?"): one page view per visit (/) and nothing else;
 // no parasha is sent, neither as a page nor as an event.
@@ -4113,6 +4113,46 @@ atlasAfterBoot(function(){
   ['pointerdown','focus','contextmenu'].forEach(k=>a.addEventListener(k,()=>{ a.href=link(); }));   // also "open in a new tab" from the menu
   a.addEventListener('click',()=>{ a.href=link();
     try{ if(story&&playing){ heldAt=SLUG+':'+idx; pause(); } }catch(e){} });   // the journey waits, like it does for "לכיתה"
+})();
+
+});
+</script>
+
+<script>
+atlasAfterBoot(function(){
+// 30.11.2026 (Yonatan: "אפשר לעשות את זה עכשיו"): a share button, "שתף", beside "יצירת קשר". It opens WhatsApp with a message ready
+// to send: the parasha on the screen in one line ("*מסע פרשת וישלח על המפה* – בדרכי אבותינו") and its own link,
+// https://atlas613.github.io/vayishlach. That link is a small page of its own (tools/share_pages.py, written by tools/site.sh): WhatsApp
+// shows its preview (the name of the parasha, its overview, its map from build/og/), and a visitor is sent on to the atlas at #vayishlach.
+// The whole book: "מסע ספר בראשית על המפה" and https://atlas613.github.io/book. Not in kids mode and not in the projector mode,
+// like the contact button. Made in the thread "להוסיף כפתור שיתוף לפרשה": build.py appends it at the end of the page, after contact.js.
+(function(){
+  const SITE='https://atlas613.github.io/';
+  const modes=document.querySelector('.top .modes');
+  if(!modes||document.getElementById('bShare')) return;
+  const css=document.createElement('style');
+  css.textContent='a#bShare { box-sizing:border-box; color:inherit; text-decoration:none; line-height:normal; }\n'+
+    '@media (min-width:901px) and (max-width:1439px){ #bShare .w { display:none; } }\n'+   // a narrower screen: the sign alone, its name in the tooltip
+    '.top.menu #bShare svg { display:none; }\n'+   // the phone menu: words only, like its other items
+    '#app.kids #bShare, #app.present #bShare { display:none !important; }';
+  document.head.appendChild(css);
+  const a=document.createElement('a');
+  a.className='btn ico'; a.id='bShare'; a.target='_blank'; a.rel='noopener';
+  a.title='שתף בוואטסאפ: הודעה מוכנה עם קישור לפרשה שעל המסך';
+  a.setAttribute('aria-label','שתף בוואטסאפ (נפתח בלשונית חדשה)');
+  a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.7"/><circle cx="6.5" cy="12" r="2.7"/><circle cx="17.5" cy="18.5" r="2.7"/><path d="m8.9 10.6 6.2-3.7M8.9 13.4l6.2 3.7"/></svg><span class="w">שתף</span>';
+  const c=document.getElementById('bContact'), h=document.getElementById('bHelp'), at=c&&c.parentNode===modes?c:h&&h.parentNode===modes?h:null;
+  if(at) at.after(a); else modes.appendChild(a);
+  // the message: one line for what is on the screen, then its link (a parasha, or the whole of a book)
+  function message(){ let name='', slug='';
+    try{ const m=(D&&D.meta)||{}; slug=SLUG||''; name=m.book?'ספר '+(m.bookname||bookName()):m.parasha?'פרשת '+m.parasha:''; }catch(e){}
+    const url=SITE+(/^[a-z0-9-]+$/.test(slug)?slug:'');
+    return (name?'*מסע '+name+' על המפה* – בדרכי אבותינו':'*בדרכי אבותינו*')+'\n'+url; }
+  const link=()=>'https://wa.me/?text='+encodeURIComponent(message());
+  a.href=link();
+  ['pointerdown','focus','contextmenu'].forEach(k=>a.addEventListener(k,()=>{ a.href=link(); }));   // also "open in a new tab" from the menu
+  a.addEventListener('click',()=>{ a.href=link(); const t=document.querySelector('.top'); if(t) t.classList.remove('menu');
+    try{ if(story&&playing){ heldAt=SLUG+':'+idx; pause(); } }catch(e){} });   // the journey waits, like it does for "יצירת קשר"
 })();
 
 });
