@@ -4125,34 +4125,51 @@ atlasAfterBoot(function(){
 // https://atlas613.github.io/vayishlach. That link is a small page of its own (tools/share_pages.py, written by tools/site.sh): WhatsApp
 // shows its preview (the name of the parasha, its overview, its map from build/og/), and a visitor is sent on to the atlas at #vayishlach.
 // The whole book: "מסע ספר בראשית על המפה" and https://atlas613.github.io/book. Not in kids mode and not in the projector mode,
-// like the contact button. Made in the thread "להוסיף כפתור שיתוף לפרשה": build.py appends it at the end of the page, after contact.js.
+// like the contact button. On the phone (up to 900 px, where the tools are in the "⋯" menu) the sign stands in the top row, beside "⋯"
+// (Yonatan, 30.11, on the card: "קודם גלוי גם בטלפון"), and the menu has no "שתף" of its own.
+// Made in the thread "להוסיף כפתור שיתוף לפרשה": build.py appends it at the end of the page, after contact.js.
 (function(){
   const SITE='https://atlas613.github.io/';
   const modes=document.querySelector('.top .modes');
   if(!modes||document.getElementById('bShare')) return;
   const css=document.createElement('style');
-  css.textContent='a#bShare { box-sizing:border-box; color:inherit; text-decoration:none; line-height:normal; }\n'+
+  css.textContent='a#bShare, a#bShareM { box-sizing:border-box; color:inherit; text-decoration:none; line-height:normal; }\n'+
     '@media (min-width:901px) and (max-width:1439px){ #bShare .w { display:none; } }\n'+   // a narrower screen: the sign alone, its name in the tooltip
-    '.top.menu #bShare svg { display:none; }\n'+   // the phone menu: words only, like its other items
-    '#app.kids #bShare, #app.present #bShare { display:none !important; }';
+    '#bShareM { display:none; }\n'+
+    '@media (max-width:900px){ .ui2 #bShareM { order:3; display:inline-flex; align-items:center; padding:0 9px; font-size:22px; line-height:1.3; }\n'+   // the phone: beside "⋯", as tall as it
+    '  .ui2 #bShareM svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }\n'+
+    '  .ui2 .top.shlow #bShareM { order:5; font-size:19px; }\n'+   // no room beside "⋯": at the end of the row of the parashot, under it
+    '  #app.ui2 .top.shlow #tabs { flex:1 1 calc(100% - 110px); }\n'+
+    '  .ui2 .top.menu #bShare { display:none; } }\n'+   // so not in the "⋯" menu as well
+    '#app.kids #bShare, #app.present #bShare, #app.kids #bShareM, #app.present #bShareM { display:none !important; }';
   document.head.appendChild(css);
-  const a=document.createElement('a');
-  a.className='btn ico'; a.id='bShare'; a.target='_blank'; a.rel='noopener';
-  a.title='שתף בוואטסאפ: הודעה מוכנה עם קישור לפרשה שעל המסך';
-  a.setAttribute('aria-label','שתף בוואטסאפ (נפתח בלשונית חדשה)');
-  a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.7"/><circle cx="6.5" cy="12" r="2.7"/><circle cx="17.5" cy="18.5" r="2.7"/><path d="m8.9 10.6 6.2-3.7M8.9 13.4l6.2 3.7"/></svg><span class="w">שתף</span>';
+  const SIGN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.7"/><circle cx="6.5" cy="12" r="2.7"/><circle cx="17.5" cy="18.5" r="2.7"/><path d="m8.9 10.6 6.2-3.7M8.9 13.4l6.2 3.7"/></svg>';
+  const make=(id,cls,inner)=>{ const x=document.createElement('a'); x.className=cls; x.id=id; x.target='_blank'; x.rel='noopener';
+    x.title='שתף בוואטסאפ: הודעה מוכנה עם קישור לפרשה שעל המסך'; x.setAttribute('aria-label','שתף בוואטסאפ (נפתח בלשונית חדשה)'); x.innerHTML=inner; return x; };
+  const a=make('bShare','btn ico',SIGN+'<span class="w">שתף</span>'), ph=make('bShareM','btn',SIGN+'<span aria-hidden="true">&#8203;</span>');
   const c=document.getElementById('bContact'), h=document.getElementById('bHelp'), at=c&&c.parentNode===modes?c:h&&h.parentNode===modes?h:null;
   if(at) at.after(a); else modes.appendChild(a);
+  const more=document.getElementById('bMore'); if(more&&more.parentNode) more.before(ph);
+  // the top row of the phone is full on a narrow screen (and in the fonts of some phones): when the sign would push "⋯" down to a row
+  // of its own, it goes to the end of the row of the parashot instead, so the bar never grows
+  const top=document.querySelector('.top'), mq=matchMedia('(max-width:900px)'), cy=x=>{ const r=x.getBoundingClientRect(); return r.top+r.height/2; };
+  function place(){ if(!top) return; top.classList.remove('shlow'); if(!mq.matches||!ph.getBoundingClientRect().width) return;
+    const h1=top.querySelector('h1'), row=[ph,more,document.getElementById('bFullX')].filter(x=>x&&x.getBoundingClientRect().width);
+    if(h1&&row.some(x=>Math.abs(cy(x)-cy(h1))>10)) top.classList.add('shlow'); }
+  let pending=0; const later=()=>{ if(!pending) pending=requestAnimationFrame(()=>{ pending=0; place(); }); };
+  place(); addEventListener('resize',later); document.addEventListener('fullscreenchange',later); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(later);
+  new MutationObserver(later).observe(document.getElementById('app')||document.body,{attributes:true,attributeFilter:['class']});   // kids mode, the projector
   // the message: one line for what is on the screen, then its link (a parasha, or the whole of a book)
   function message(){ let name='', slug='';
     try{ const m=(D&&D.meta)||{}; slug=SLUG||''; name=m.book?'ספר '+(m.bookname||bookName()):m.parasha?'פרשת '+m.parasha:''; }catch(e){}
     const url=SITE+(/^[a-z0-9-]+$/.test(slug)?slug:'');
     return (name?'*מסע '+name+' על המפה* – בדרכי אבותינו':'*בדרכי אבותינו*')+'\n'+url; }
   const link=()=>'https://wa.me/?text='+encodeURIComponent(message());
-  a.href=link();
-  ['pointerdown','focus','contextmenu'].forEach(k=>a.addEventListener(k,()=>{ a.href=link(); }));   // also "open in a new tab" from the menu
-  a.addEventListener('click',()=>{ a.href=link(); const t=document.querySelector('.top'); if(t) t.classList.remove('menu');
-    try{ if(story&&playing){ heldAt=SLUG+':'+idx; pause(); } }catch(e){} });   // the journey waits, like it does for "יצירת קשר"
+  [a,ph].forEach(x=>{ x.href=link();
+    ['pointerdown','focus','contextmenu'].forEach(k=>x.addEventListener(k,()=>{ x.href=link(); }));   // also "open in a new tab" from the menu
+    x.addEventListener('click',()=>{ x.href=link(); const t=document.querySelector('.top'), mb=document.getElementById('bMore');
+      if(t&&t.classList.contains('menu')){ t.classList.remove('menu'); if(mb) mb.setAttribute('aria-expanded','false'); }
+      try{ if(story&&playing){ heldAt=SLUG+':'+idx; pause(); } }catch(e){} }); });   // the journey waits, like it does for "יצירת קשר"
 })();
 
 });
