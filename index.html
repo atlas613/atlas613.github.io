@@ -2426,13 +2426,21 @@ function renderPost(){ if(stn) return renderPostStop(); const e=EV[idx], p=$('#p
 // in two places, and when both came at the same moment the eyes went back and forth between them. Now, when the event changes, the words
 // come first and the picture follows a moment later (with its lines to the place). The same card drawn again (a pause, "עם הסבר") keeps
 // its picture as it is; an event opened at once (a link, a parasha opened at an event) shows everything at once; the kids mode is as before.
+// 1.12.2026, evening (Yonatan): "שיהיה קצת יותר זמן לקרוא את הטקסט". By hand, one second more than before (2.2 s at the usual pace).
+// In the journey a fixed rule by the number of words on the card (the verse, the explanation when it is shown, the notes), not a
+// measure each time: up to 15 words 3 s, up to 30 4 s, up to 45 5 s, up to 60 6 s, more 7 s, at the usual pace (slower or faster
+// with the pace of the journey). The journey stays at the event until the picture has been seen too (picLook, in play).
 let picKey='', picT=0, picAt=0, picNow=false;
-const picWait=()=>Math.round(1600*tempo());          // 1.2 s at the usual pace of the journey
+const nWords=s=>s&&s.trim()?s.trim().split(/\s+/).length:0;
+const READ=[[15,3000],[30,4000],[45,5000],[60,6000],[1e9,7000]];   // words on the card → ms before the picture, in the journey at the usual pace
+function cardWords(e){ return nWords((e.jq||e.key).text)+(explain||!playing?nWords(e.summary):0)+nWords(e.early)+nWords(e.late); }
+const picWait=e=>playing?Math.round(READ.find(r=>cardWords(e)<=r[0])[1]*tempo()/TEMPI[1][1]):Math.round(1600*tempo())+1000;
+const picLook=e=>(2400+140*nWords(SCL[e.id]))*tempo();   // once the picture is there, the time to look at it before the journey goes on
 function unholdPic(){ clearTimeout(picT); picAt=0; picKey=''; $('#pslot').classList.remove('wait','show'); }
 function holdPic(e){ const sl=$('#pslot'), k=SLUG+':'+e.id; if(k===picKey) return;
   clearTimeout(picT); picKey=k; picAt=0; sl.classList.remove('wait','show');
   if(!UI2||picNow||!SCENES[e.id]||app.classList.contains('kids')) return;
-  const ms=picWait(); sl.classList.add('wait'); picAt=performance.now()+ms;
+  const ms=picWait(e); sl.classList.add('wait'); picAt=performance.now()+ms;
   picT=setTimeout(()=>{ picAt=0; sl.classList.remove('wait','in'); if(!reduce){ void sl.offsetWidth; sl.classList.add('show'); }
     requestAnimationFrame(()=>{ sheetH(); drawTether(true); }); },ms); }
 // the picture, large. It shows the view that is on screen now (the plain one or the second one), and pauses a running journey.
@@ -2999,7 +3007,8 @@ async function play(mode){ playing=true; $('#post').hidden=false; unOffer(); syn
   if(mode==='start'){ if(hasStops()){ if(!(await goStop('open'))) return; } else if(!(await go(idx,{jump:true,live:true}))) return; }
   while(story&&playing){ const id=run;
     if(stn==='close'){ finish(); return; }
-    if(!(await dwell(stn==='open'?stopMs():dwellMs(EV[idx]),id))) return;              // paused, or the viewer moved on
+    let ms=stn==='open'?stopMs():dwellMs(EV[idx]); if(!stn&&picAt) ms=Math.max(ms,picAt-performance.now()+picLook(EV[idx]));   // the picture came late: time to see it too
+    if(!(await dwell(ms,id))) return;              // paused, or the viewer moved on
     if(stn==='open'){ if(!(await go(0,{forward:true}))) return; continue; }
     if(idx>=N-1){ if(hasStops()){ if(!(await goStop('close'))) return; } finish(); return; }
     if(!(await go(idx+1))) return; }
