@@ -2434,7 +2434,11 @@ let picKey='', picT=0, picAt=0, picNow=false;
 const nWords=s=>s&&s.trim()?s.trim().split(/\s+/).length:0;
 const READ=[[15,3000],[30,4000],[45,5000],[60,6000],[1e9,7000]];   // words on the card → ms before the picture, in the journey at the usual pace
 function cardWords(e){ return nWords((e.jq||e.key).text)+(explain||!playing?nWords(e.summary):0)+nWords(e.early)+nWords(e.late); }
-const picWait=e=>playing?Math.round(READ.find(r=>cardWords(e)<=r[0])[1]*tempo()/TEMPI[1][1]):Math.round(1600*tempo())+1000;
+// 1.12.2026, later (Yonatan): on a long way one starts to read only when the walker arrives, so 2 s more there. Long = the walk takes
+// 3 s or more before the pace (the same measure as drawRoutes; in Bereshit about one route in five), and only when it is walked now.
+let picFwd=false;
+function longWalk(e){ if(D.meta.book) return false; let ms=0; for(const el of $$('.route[data-ev="'+e.id+'"]')) ms+=Math.max(1500,Math.min(4200,900+el.getTotalLength()*7)); return ms>=3000; }
+const picWait=e=>playing?Math.round((READ.find(r=>cardWords(e)<=r[0])[1]+(picFwd&&!reduce&&longWalk(e)?2000:0))*tempo()/TEMPI[1][1]):Math.round(1600*tempo())+1000;
 const picLook=e=>(2400+140*nWords(SCL[e.id]))*tempo();   // once the picture is there, the time to look at it before the journey goes on
 function unholdPic(){ clearTimeout(picT); picAt=0; picKey=''; $('#pslot').classList.remove('wait','show'); }
 function holdPic(e){ const sl=$('#pslot'), k=SLUG+':'+e.id; if(k===picKey) return;
@@ -2974,7 +2978,7 @@ function renderBar(){ const e=EV[idx];
 async function go(i,opt){ opt=opt||{}; clearPath(); unOffer(); const id=++run, prev=stn==='open'?-1:idx; idx=Math.max(0,Math.min(N-1,i)); stn=null;
   clearLive(); hidePop(); resetProg();
   const forward=opt.forward||(idx===prev+1 && !opt.jump);
-  setMarks(idx); renderHead(); picNow=!!opt.instant; if(story) renderPost(); else renderPanel(); picNow=false; renderBar();
+  setMarks(idx); renderHead(); picNow=!!opt.instant; picFwd=forward&&!opt.instant; if(story) renderPost(); else renderPanel(); picNow=false; renderBar();
   if(narrowMq.matches&&!opt.instant) shutLegend(true);            // on a phone the legend is open only at the start
   const e=EV[idx], wk=++worldRun, cams=forward&&!opt.instant&&!reduce?legCams(idx):null, to=cams?cams[0]:target(idx); let f;
   if(isWorld(e)&&!worldOn&&!opt.instant&&!reduce){       // the whole world: from close by, the map draws back slowly until it holds all of it
