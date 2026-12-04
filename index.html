@@ -2428,7 +2428,8 @@ function renderPost(){ if(stn) return renderPostStop(); const e=EV[idx], p=$('#p
     pt.querySelectorAll('[data-enter]').forEach(b=>b.onclick=()=>openSet(b.dataset.enter));
     pt.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>setTheme(b.dataset.theme,b.dataset.tk==null?0:+b.dataset.tk)); }
   $('#pslot').innerHTML=SCENES[e.id]?illoHTML(e):''; holdPic(e); $('#pnum').textContent=`${e.id} מתוך ${N}`;
-  if(UI2&&narrowMq.matches){ const ag=$('#ptitle .pag'), sl=$('#pslot'); if(ag&&sl.firstElementChild) sl.appendChild(ag); }   // a phone: the ages under the picture $('#bRead').hidden=false; bindIllo(p); placePost(idx);
+  if(UI2&&narrowMq.matches){ const ag=$('#ptitle .pag'), sl=$('#pslot'); if(ag&&sl.firstElementChild) sl.appendChild(ag); }   // a phone: the ages under the picture
+  $('#bRead').hidden=false; bindIllo(p); placePost(idx);
   if(UI2){ $('#bRead').hidden=true; sync(); renderPlaces(); renderRail(); renderDrawer(); ldRun++; const ld=$('#lightdemo'); if(ld) ld.hidden=true; scheduleHint(); }
   $('#pPrev').disabled=pos()<=(hasStops()?-1:0); $('#pNext').disabled=pos()>=(hasStops()?N:N-1);
   if(!reduce){ p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); if(UI2) for(const el of [$('#ptitle'),$('#pslot')]){ el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); } }
