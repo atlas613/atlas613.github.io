@@ -4513,4 +4513,136 @@ atlasAfterBoot(function(){
 
 });
 </script>
+
+<script>
+atlasAfterBoot(function(){
+/* 10.12.2026 (Yonatan, the thread "להתאים את האתר ללימוד בכיתה"): the atlas in a class that learns the chumash by chapters, not by the
+   parasha of the week. In "לכיתה": a lesson by chapter (every chapter of the book, and the units of the curriculum of the teacher's stream
+   and grade, חמ"ד or ממלכתי, kept in this browser), and a short opener on the projector: where we stopped (the last events before the
+   chapter), "we are here" on the map, and "where now?" before the class goes on to the chapter, walking on the map.
+   Appended at the end of the page by build.py (like share.js); it wraps klassHTML and uses the page's openSet, go and setPresent. */
+(function(){
+const LS='atlas.lesson';
+// the curricula (the Ministry of Education's sites, read 10.12.2026): the books on the site and the units of each grade, [name, from, to]
+const PROG={
+  hemed:{name:'חמ"ד', g:{
+    1:['bereshit',[['הבריאה ואבות האנושות',1,5],['נח והמבול',6,11],['אברהם אבינו',12,17]]],
+    2:['bereshit',[['אברהם ושרה',18,23],['יצחק ורבקה',24,27],['יעקב אבינו',28,36],['יוסף ואחיו',37,50]]],
+    3:['shemot',[['השעבוד',1,2],['שליחות משה ואהרן והמכות',3,10],['היציאה ממצרים והמסע אל הר סיני',11,17],['קבלת התורה',18,24],['המשכן וחטא העגל',25,40]]],
+    4:['ויקרא'],5:['במדבר'],6:['דברים']}},
+  mamlachti:{name:'ממלכתי', g:{
+    2:['bereshit',[['סיפורי ראשית האנושות',1,11],['מחזור אברהם',12,23]]],
+    3:['bereshit',[['יצחק',24,27],['יעקב',28,35],['יוסף',37,50]]],
+    4:['shemot',[['השעבוד, משה ויציאת מצרים',1,15],['המדבר, יתרו ועשרת הדיברות',16,23],['חטא העגל והמשכן',24,40]]],
+    5:['ויקרא, במדבר ודברים'],6:['יהושע ושופטים']}}};
+const GR=['א','ב','ג','ד','ה','ו'];
+const CSS=`#klass .lsn-me{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0 4px;font-size:15px}
+#klass .lsn-s{display:inline-flex;gap:4px;align-items:center}#klass .lsn-s b{margin-inline-end:2px}
+#klass .lsn-me .btn[aria-pressed=true],#klass .lsn-bks .btn[aria-pressed=true]{background:var(--ink);color:var(--leaf);border-color:var(--ink)}
+#klass .lsn-note{margin:6px 0 4px;font-size:15px;color:var(--muted)}
+#klass .lsn-units,#klass .lsn-bks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#klass .lsn-units small{opacity:.7;margin-inline-start:4px}
+#klass .lsn-ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;margin-top:8px}
+#klass .lsn-ch button{font:inherit;font-size:15px;padding:6px 0;border:1px solid var(--line);border-radius:6px;background:var(--leaf);color:var(--ink);cursor:pointer}
+#klass .lsn-ch button.in{background:#f0dcae;border-color:#c79a4a;font-weight:700}
+#klass .lsn-ch button:hover,#klass .lsn-ch button:focus-visible{background:var(--ink);color:var(--leaf)}
+#lsn{position:fixed;z-index:65;top:clamp(56px,9vh,96px);inset-inline-start:clamp(12px,2.5vw,36px);width:min(460px,calc(100vw - 24px));box-sizing:border-box;
+ max-height:calc(100dvh - 200px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px 22px 16px;
+ box-shadow:0 10px 30px rgba(40,25,15,.28);font-size:calc(18px * var(--ts,1));line-height:1.45;animation:lsnin .35s ease-out}
+@keyframes lsnin{from{opacity:0;transform:translateY(-8px)}}
+#lsn .eyb{margin:0;font-size:.8em;color:var(--muted)}
+#lsn h2{margin:2px 0 10px;font-family:var(--display);font-size:1.6em;line-height:1.15}
+#lsn h3{margin:0 0 4px;font-size:1em}#lsn h3 small{font-weight:400;color:var(--muted)}
+#lsn ol{margin:0 0 10px;padding-inline-start:1.3em}#lsn li{margin:2px 0}#lsn li span{color:var(--muted);margin-inline-start:.5em;font-size:.85em}
+#lsn .lsn-here{margin:6px 0;display:flex;align-items:center;gap:.4em}
+#lsn .pin{width:.8em;height:.8em;border-radius:50%;background:#a0482c;box-shadow:0 0 0 4px rgba(160,72,44,.25);flex:none}
+#lsn .lsn-q{margin:12px 0 12px;font-family:var(--display);font-size:1.45em;line-height:1.2}
+#lsn .lsn-q span{display:block;font-family:inherit;font-size:.62em;color:var(--muted);margin-top:4px}
+#lsn .lsn-do{display:flex;gap:8px;align-items:center}#lsn .lsn-do .btn:first-child{font-size:1em;padding:.45em 1.1em}
+@media (max-width:700px){#lsn{top:auto;bottom:10px;font-size:15px;padding:12px 16px;max-height:62dvh}#lsn h2{font-size:1.35em;margin-bottom:6px}#lsn li span{display:none}#lsn .lsn-q{margin:8px 0}}
+@media (prefers-reduced-motion:reduce){#lsn{animation:none}}`;
+{ const st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st); }
+
+let me={}; try{ me=JSON.parse(localStorage.getItem(LS)||'{}')||{}; }catch(e){}
+const save=()=>{ try{ localStorage.setItem(LS,JSON.stringify(me)); }catch(e){} };
+const NUM={}; Object.entries(B.chapnames||{}).forEach(([n,h])=>NUM[h]=+n);
+const hc=n=>(B.chapnames||{})[n]||String(n);
+const tabsOf=bk=>B.tabs.filter(t=>t.ready&&bookOf(t.slug)===bk);
+const startCh=t=>NUM[String(t.range||'').split(',')[0].trim()]||0;
+const endChT=t=>{ const p=String(t.range||'').split('–').pop().split(',')[0].trim(); return NUM[p]||0; };
+const lastCh=bk=>{ const T=tabsOf(bk), r=T.length?String(T[T.length-1].range||''):'', p=r.split('–').pop().split(',')[0].trim(); return NUM[p]||0; };
+const bkName=bk=>((B.books||[]).find(b=>b.key===bk)||{}).name||bk;
+const ready=bk=>(B.books||[]).some(b=>b.key===bk&&b.ready);
+// the chapter an event ends in: "שמות ג, יג – ד, יז" -> 4
+function endCh(e){ const r=String(e.ref||''), parts=r.split('–'); if(parts.length<2) return +e.ch; const p=parts[1].trim(); if(!p.includes(',')) return +e.ch; return NUM[p.split(',')[0].trim()]||+e.ch; }
+// the first event of chapter n: the parasha it starts in, then the next, until an event covers it
+function firstOf(bk,n,cb){ const T=tabsOf(bk); let k=T.findIndex(t=>endChT(t)>=n); if(k<0) k=T.length-1;
+  (function look(j){ if(j>=T.length) return cb(null); const s=T[j].slug, st=dataset(s);
+    const find=x=>{ const E=x.data.events; let i=E.findIndex(e=>+e.ch&&+e.ch<=n&&endCh(e)>=n); if(i<0) i=E.findIndex(e=>+e.ch>n); if(i<0) return look(j+1); cb({slug:s,i,ev:E}); };
+    if(st) find(st); else loadSet(s).then(x=>x?find(x):cb(null)); })(k); }
+// the set and the event just before (the end of the parasha before, also across books: Vayechi before Shemot)
+function before(slug,i,cb){ if(i>0) return cb({slug,i:i-1}); const T=B.tabs.filter(t=>t.ready), k=T.findIndex(t=>t.slug===slug);
+  if(k<1) return cb(null); const s=T[k-1].slug, st=dataset(s); const end=x=>cb(x?{slug:s,i:x.data.events.length-1}:null);
+  if(st) end(st); else loadSet(s).then(end); }
+
+// ---------------------------------------------------------------- the opener on the projector
+let box=null, goOn=null;
+function shut(){ if(box){ box.remove(); box=null; goOn=null; removeEventListener('keydown',keys,true); } }
+function keys(e){ if(!box) return; const k=e.key;
+  if(k==='Escape'){ e.preventDefault(); e.stopPropagation(); shut(); }
+  else if(k==='Enter'||k===' '||k==='PageDown'||k==='ArrowLeft'||k==='ArrowDown'){ e.preventDefault(); e.stopPropagation(); if(goOn) goOn(); } }
+function lesson(bk,n,unitName){ if(typeof setPresent==='function'&&!present) setPresent(true); shut();
+  firstOf(bk,n,f=>{ if(!f) return;
+    before(f.slug,f.i,b=>{ const show=()=>open(bk,n,unitName,f,b);
+      if(b) openSet(b.slug,b.i,()=>setTimeout(show,350)); else openSet(f.slug,f.i,()=>setTimeout(show,350)); }); }); }
+function open(bk,n,unitName,f,b){ shut();
+  const st=b&&dataset(b.slug), E=st?st.data.events:[], from=b?Math.max(0,b.i-2):0, last=b?E.slice(from,b.i+1):[];
+  const nmOf=s=>(B.tabs.find(t=>t.slug===s)||{}).name||'';
+  const otherBook=b&&bookOf(b.slug)!==bk, otherPar=b&&b.slug!==f.slug;
+  const here=b?E[b.i]:null, nx=f.ev[f.i];
+  box=document.createElement('div'); box.id='lsn'; box.setAttribute('role','dialog'); box.setAttribute('aria-labelledby','lsnh');
+  box.innerHTML=`<p class="eyb">פתיח לשיעור · ספר ${esc(bkName(bk))}</p><h2 id="lsnh">${unitName?esc(unitName)+' · ':''}פרק ${esc(hc(n))}</h2>
+    ${b?`<div class="lsn-was"><h3>איפה עצרנו?${otherBook?` <small>בסוף ספר ${esc(bkName(bookOf(b.slug)))}</small>`:otherPar?` <small>בפרשת ${esc(nmOf(b.slug))}</small>`:''}</h3>
+      <ol>${last.map(e=>`<li><b>${esc(e.short||e.title)}</b><span>${esc(e.place||'')}</span></li>`).join('')}</ol></div>
+      <p class="lsn-here"><span class="pin" aria-hidden="true"></span>אנחנו כאן: <b>${esc(here.place||'')}</b></p>`
+     :`<p class="lsn-here">פותחים את ספר ${esc(bkName(bk))}.</p>`}
+    <p class="lsn-q">${b?'לאן עכשיו?':'איפה זה קורה?'} <span>מה יקרה בפרק ${esc(hc(n))}?</span></p>
+    <div class="lsn-do"><button class="btn" data-lgo>${b?'ממשיכים':'מתחילים'} ▶</button><button class="btn sm" data-lx>סגירה</button></div>`;
+  (document.getElementById('app')||document.body).appendChild(box);
+  { const h=document.getElementById('head'), r=h&&h.getBoundingClientRect(); if(r&&innerWidth>700&&r.bottom>0&&r.bottom<innerHeight/2) box.style.top=Math.round(r.bottom+12)+'px'; }   // under the headline
+  goOn=()=>{ shut(); if(!b) return; if(b.slug===f.slug&&idx===b.i) go(f.i,{forward:true}); else openSet(f.slug,f.i); };
+  box.querySelector('[data-lgo]').onclick=goOn; box.querySelector('[data-lx]').onclick=shut;
+  addEventListener('keydown',keys,true); box.querySelector('[data-lgo]').focus();
+  if(nx) box.dataset.next=nx.id; }
+
+// ---------------------------------------------------------------- in "לכיתה"
+let pick=null;      // the book whose chapters are shown (the book on the screen, until another is chosen)
+function sec(){ const bk=pick&&ready(pick)?pick:curBk(), P=me.s&&PROG[me.s], G=P&&me.g&&P.g[me.g];
+  const units=G&&G[1]?G[1]:[], inBk=G&&G[0]===bk, mark=new Set(); if(inBk) units.forEach(([,a,z])=>{ for(let c=a;c<=z;c++) mark.add(c); });
+  const books=(B.books||[]).filter(x=>x.ready), L=lastCh(bk);
+  const grades=s=>Object.keys(PROG[s].g).map(g=>`<button class="btn sm" data-ls="${s}" data-lg="${g}" aria-label="${PROG[s].name}, כיתה ${GR[g-1]}'" aria-pressed="${me.s===s&&me.g===g}">${GR[g-1]}'</button>`).join('');
+  let say='';
+  if(G&&!G[1]) say=`<p class="lsn-note">בכיתה ${GR[me.g-1]}' ב${P.name} לומדים ${esc(G[0])}. באתר יש כרגע את ספרי בראשית ושמות.</p>`;
+  else if(G) say=`<p class="lsn-note">בכיתה ${GR[me.g-1]}' ב${P.name} לומדים את ספר ${esc(bkName(G[0]))}. בוחרים יחידה או פרק:</p>
+    <p class="lsn-units">${units.map(([u,a,z])=>`<button class="btn sm" data-lu="${a}" data-lb="${G[0]}" data-ln="${esc(u)}">${esc(u)} <small>${hc(a)}–${hc(z)}</small></button>`).join('')}</p>`;
+  return `<section class="lsn-k"><h3>שיעור לפי פרק</h3><p>בוחרים פרק, והמקרן מראה איפה עצרנו, איפה אנחנו במפה, ולאן ממשיכים.</p>
+    <div class="lsn-me"><span>התוכנית שלי:</span>${Object.keys(PROG).map(s=>`<span class="lsn-s"><b>${PROG[s].name}</b>${grades(s)}</span>`).join('')}</div>${say}
+    ${books.length>1?`<p class="lsn-bks">${books.map(x=>`<button class="btn sm" data-lbk="${x.key}" aria-pressed="${x.key===bk}">${esc(x.name)}</button>`).join('')}</p>`:''}
+    <div class="lsn-ch" role="group" aria-label="פרקי ספר ${esc(bkName(bk))}">${Array.from({length:L},(_,j)=>j+1).map(c=>`<button data-lc="${c}" data-lb="${bk}"${mark.has(c)?' class="in"':''} aria-label="פרק ${hc(c)}">${hc(c)}</button>`).join('')}</div></section>`; }
+const was=klassHTML;
+klassHTML=function(){ const h=was.apply(this,arguments), i=h.indexOf('<section'); return i<0?h+sec():h.slice(0,i)+sec()+h.slice(i); };
+const K=document.getElementById('klass');
+if(K) K.addEventListener('click',e=>{ const t=e.target.closest('[data-lc],[data-lu],[data-lg],[data-lbk]'); if(!t||!K.contains(t)) return;
+  e.stopPropagation(); e.preventDefault();
+  const re=()=>{ const s=K.querySelector('.lsn-k'); if(s){ const d=document.createElement('div'); d.innerHTML=sec(); s.replaceWith(d.firstElementChild); } };
+  if(t.dataset.lg){ const s=t.dataset.ls;
+    if(me.s===s&&me.g===t.dataset.lg) me={}; else { me={s,g:t.dataset.lg}; const G=PROG[s].g[me.g]; if(G&&G[1]) pick=G[0]; } save(); re();
+    const f=K.querySelector(`.lsn-k [data-ls="${s}"][data-lg="${t.dataset.lg}"]`); if(f) f.focus(); return; }
+  if(t.dataset.lbk){ pick=t.dataset.lbk; re(); const f=K.querySelector(`.lsn-k [data-lbk="${pick}"]`); if(f) f.focus(); return; }
+  showKlass(false); lesson(t.dataset.lb,+(t.dataset.lc||t.dataset.lu),t.dataset.ln||''); },true);
+window.atlasLesson=lesson;
+})();
+
+});
+</script>
 </body></html>
