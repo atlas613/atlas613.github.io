@@ -4645,6 +4645,19 @@ const CSS=`#klass .lsn-me{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:c
 #lsn .lsn-q span{display:block;font-family:inherit;font-size:.62em;color:var(--muted);margin-top:4px}
 #lsn .lsn-do{display:flex;gap:8px;align-items:center}#lsn .lsn-do .btn:first-child{font-size:1em;padding:.45em 1.1em}
 @media (max-width:700px){#lsn{top:auto;bottom:10px;font-size:15px;padding:12px 16px;max-height:62dvh}#lsn h2{font-size:1.35em;margin-bottom:6px}#lsn li span{display:none}#lsn .lsn-q{margin:8px 0}}
+#lsnt{position:fixed;inset:0;z-index:72;background:rgba(30,20,14,.35);display:grid;place-items:center;padding:16px}
+#lsnt .kbox{position:relative;box-sizing:border-box;width:min(720px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--paperbg,var(--card));color:var(--ink);border:1px solid var(--sheet2l,#d8c095);border-radius:16px;
+ box-shadow:6px 7px 0 -1px var(--sheet2,#ecdab5),0 18px 40px rgba(20,12,10,.35);padding:20px 22px 18px;font-size:16px;line-height:1.5}
+#lsnt .kx{position:absolute;top:10px;left:12px;border:0;background:none;font-size:20px;padding:4px 8px;cursor:pointer;color:var(--muted)}
+#lsnt .eyb{margin:0;font-size:14px;font-weight:700;color:var(--muted)}
+#lsnt h2{margin:0 0 8px;font-family:var(--display);font-size:28px;line-height:1.15}#lsnt h3{margin:16px 0 6px;font-family:var(--display);font-size:20px}
+#lsnt p{margin:0 0 6px}#lsnt ul{margin:0;padding-inline-start:1.2em}#lsnt li{margin:3px 0}
+#lsnt table{width:100%;border-collapse:collapse;font-size:15px}#lsnt th,#lsnt td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:start;vertical-align:top}
+#lsnt thead th{font-size:13px;color:var(--muted);font-weight:700}#lsnt tbody th{white-space:nowrap}#lsnt tbody th small{display:block;font-weight:400;color:var(--muted)}
+#lsnt tr.off td,#lsnt tr.off th{color:var(--muted)}
+#lsnt .lnk{font:inherit;border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;text-decoration-color:#c79a4a;text-underline-offset:3px;cursor:pointer;text-align:start}
+#lsnt .src{margin-top:12px;font-size:13px;color:var(--muted)}#lsnt .src a{color:inherit}
+@media (max-width:600px){#lsnt .lpar{display:none}}
 @media (prefers-reduced-motion:reduce){#lsn{animation:none}}`;
 { const st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st); }
 
@@ -4710,21 +4723,45 @@ function sec(){ const bk=pick&&ready(pick)?pick:curBk(), P=me.s&&PROG[me.s], G=P
   if(G&&!G[1]) say=`<p class="lsn-note">בכיתה ${GR[me.g-1]}' ב${P.name} לומדים ${esc(G[0])}. באתר יש כרגע את ספרי בראשית ושמות.</p>`;
   else if(G) say=`<p class="lsn-note">בכיתה ${GR[me.g-1]}' ב${P.name} לומדים את ספר ${esc(bkName(G[0]))}. בוחרים יחידה או פרק:</p>
     <p class="lsn-units">${units.map(([u,a,z])=>`<button class="btn sm" data-lu="${a}" data-lb="${G[0]}" data-ln="${esc(u)}">${esc(u)} <small>${hc(a)}–${hc(z)}</small></button>`).join('')}</p>`;
-  return `<section class="lsn-k"><h3>שיעור לפי פרק</h3><p>בוחרים פרק, והמקרן מראה איפה עצרנו, איפה אנחנו במפה, ולאן ממשיכים.</p>
+  return `<section class="lsn-k"><div class="kh3"><h3>שיעור לפי פרק</h3><button class="btn sm" data-lt aria-haspopup="dialog">האתר ותוכנית הלימודים</button></div><p>בוחרים פרק, והמקרן מראה איפה עצרנו, איפה אנחנו במפה, ולאן ממשיכים.</p>
     <div class="lsn-me"><span>התוכנית שלי:</span>${Object.keys(PROG).map(s=>`<span class="lsn-s"><b>${PROG[s].name}</b>${grades(s)}</span>`).join('')}</div>${say}
     ${books.length>1?`<p class="lsn-bks">${books.map(x=>`<button class="btn sm" data-lbk="${x.key}" aria-pressed="${x.key===bk}">${esc(x.name)}</button>`).join('')}</p>`:''}
     <div class="lsn-ch" role="group" aria-label="פרקי ספר ${esc(bkName(bk))}">${Array.from({length:L},(_,j)=>j+1).map(c=>`<button data-lc="${c}" data-lb="${bk}"${mark.has(c)?' class="in"':''} aria-label="פרק ${hc(c)}">${hc(c)}</button>`).join('')}</div></section>`; }
 const was=klassHTML;
 klassHTML=function(){ const h=was.apply(this,arguments), i=h.indexOf('<section'); return i<0?h+sec():h.slice(0,i)+sec()+h.slice(i); };
 const K=document.getElementById('klass');
-if(K) K.addEventListener('click',e=>{ const t=e.target.closest('[data-lc],[data-lu],[data-lg],[data-lbk]'); if(!t||!K.contains(t)) return;
+if(K) K.addEventListener('click',e=>{ const t=e.target.closest('[data-lc],[data-lu],[data-lg],[data-lbk],[data-lt]'); if(!t||!K.contains(t)) return;
   e.stopPropagation(); e.preventDefault();
+  if(t.hasAttribute('data-lt')) return table(true);
   const re=()=>{ const s=K.querySelector('.lsn-k'); if(s){ const d=document.createElement('div'); d.innerHTML=sec(); s.replaceWith(d.firstElementChild); } };
   if(t.dataset.lg){ const s=t.dataset.ls;
     if(me.s===s&&me.g===t.dataset.lg) me={}; else { me={s,g:t.dataset.lg}; const G=PROG[s].g[me.g]; if(G&&G[1]) pick=G[0]; } save(); re();
     const f=K.querySelector(`.lsn-k [data-ls="${s}"][data-lg="${t.dataset.lg}"]`); if(f) f.focus(); return; }
   if(t.dataset.lbk){ pick=t.dataset.lbk; re(); const f=K.querySelector(`.lsn-k [data-lbk="${pick}"]`); if(f) f.focus(); return; }
   showKlass(false); lesson(t.dataset.lb,+(t.dataset.lc||t.dataset.lu),t.dataset.ln||''); },true);
+// ---------------------------------------------------------------- "האתר ותוכנית הלימודים": for each stream, grade, book, units (chapters) and parashot
+function parOf(bk,a,z){ return tabsOf(bk).filter(t=>startCh(t)<=z&&endChT(t)>=a).map(t=>t.name); }
+let T=null, tBack=null;
+function table(on){
+  if(!on){ if(T){ T.hidden=true; removeEventListener('keydown',tkeys,true); if(tBack&&tBack.focus) tBack.focus(); } return; }
+  tBack=document.activeElement;
+  if(!T){ T=document.createElement('div'); T.id='lsnt'; T.hidden=true; (document.getElementById('app')||document.body).appendChild(T);
+    T.addEventListener('click',e=>{ const t=e.target; if(t===T||t.closest('[data-ltx]')) return table(false);
+      const u=t.closest('[data-lu]'); if(u){ table(false); showKlass(false); lesson(u.dataset.lb,+u.dataset.lu,u.dataset.ln||''); } }); }
+  const rows=s=>Object.entries(PROG[s].g).map(([g,G])=>!G[1]
+    ?`<tr class="off"><th>${GR[g-1]}'</th><td colspan="3">${esc(G[0])} <small>(עוד לא באתר)</small></td></tr>`
+    :G[1].map(([u,a,z],j)=>`<tr>${j?'':`<th rowspan="${G[1].length}">${GR[g-1]}'<small>${esc(bkName(G[0]))}</small></th>`}<td><button class="lnk" data-lu="${a}" data-lb="${G[0]}" data-ln="${esc(u)}">${esc(u)}</button></td><td>${hc(a)}–${hc(z)}</td><td class="lpar">${esc(parOf(G[0],a,z).join(', '))}</td></tr>`).join('')).join('');
+  T.innerHTML=`<div class="kbox" role="dialog" aria-modal="true" aria-labelledby="lsnth"><button class="kx" data-ltx aria-label="סגירה">✕</button>
+    <p class="eyb">למורה</p><h2 id="lsnth">האתר ותוכנית הלימודים</h2>
+    <p>בחמ"ד ובממלכתי לומדים את בראשית ושמות בכיתות א'–ד', ובאתר יש את כל הפרקים שלהם. בכיתה לומדים לפי פרקים לאורך כל השנה, ולכן אפשר להיכנס מכל פרק או יחידה. לוחצים על יחידה, והמקרן פותח בפתיח לשיעור.</p>
+    ${Object.keys(PROG).map(s=>`<h3>${PROG[s].name}</h3><table class="lsnt"><thead><tr><th>כיתה</th><th>יחידה</th><th>פרקים</th><th class="lpar">פרשות</th></tr></thead><tbody>${rows(s)}</tbody></table>`).join('')}
+    <h3>בכיתה</h3><ul><li><b>פתיח לשיעור:</b> כמה דקות בתחילת שיעור. איפה עצרנו, איפה אנחנו במפה, ולאן ממשיכים.</li>
+    <li><b>מצב הצגה:</b> טקסט גדול על המקרן, ומעבר בין אירועים בחצים או בשלט מצגות.</li>
+    <li><b>דפי עבודה ומבחנים:</b> בשלוש רמות, א'–ב', ג'–ד' וה' ומעלה. בא'–ב' עם ניקוד.</li>
+    <li><b>רש"י:</b> בכל כרטיס יש מסגרת של רש"י. מי שלא לומד רש"י בכיתה יכול לדלג עליה.</li></ul>
+    <p class="src">לפי תוכניות הלימודים בתנ"ך לבית הספר היסודי באתר משרד החינוך, <a href="https://pop.education.gov.il/learning-plans/bible-hemed/elementary/content/" target="_blank" rel="noopener">חמ"ד</a> ו<a href="https://pop.education.gov.il/learning-plans/bible/elementary/grade2-6/" target="_blank" rel="noopener">ממלכתי</a>. בממלכתי לומדים בחלק מהיחידות פרקים נבחרים.</p></div>`;
+  T.hidden=false; addEventListener('keydown',tkeys,true); T.querySelector('[data-ltx]').focus(); }
+function tkeys(e){ if(T&&!T.hidden&&e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); table(false); } }
 window.atlasLesson=lesson;
 })();
 
