@@ -4680,7 +4680,13 @@ const parsOf=(bk,a,z)=>tabsOf(bk).filter(t=>startCh(t)<=z&&endChT(t)>=a).map(t=>
 function unitLinks(bk,a,z,k,g){ const lv=g<=2?'a-b':'c-d', L=x=>`<a href="${SITE}${x}" target="_blank" rel="noopener">`;
   const ws=parsOf(bk,a,z).map(s=>[s,((B.print||{})[s]||[]).find(w=>String(w.file).endsWith('-'+lv+'.pdf'))]).filter(x=>x[1]);
   return `<span class="lsn-dl">מבחן ליחידה: ${L(`print/unit-${k}.pdf`)}PDF</a> · ${L(`print/unit-${k}.docx`)}Word</a> · ${L(`questions.html#u-${k}`)}השאלות במאגר</a>`
-   +(ws.length?` · דפי עבודה: ${ws.map(([s,w])=>`${L(w.file)}${esc((B.tabs.find(t=>t.slug===s)||{}).name||s)}</a>`).join(', ')}`:'')+'</span>'; }
+   +(ws.length?` · דפי עבודה: ${ws.map(([s,w])=>`${L(w.file)}${esc((B.tabs.find(t=>t.slug===s)||{}).name||s)}</a>`).join(', ')}`:'')
+   +` · למפת הקיר: ${L(`print/fill-${k}.pdf`)}מדבקות וכרטיסים</a> (${L(`print/fill-${k}.docx`)}Word</a>)`+'</span>'; }
+// 10.12.2026 (the thread "להכין מפת קיר שמתמלאת בשנה"; print/wall_fill.py): an empty map of the book for the classroom wall, that the
+// children fill unit by unit (the stickers and cards of each unit are by the unit, in unitLinks), and the teacher's filled map and guide
+function fillSec(bk){ if(bk!=='bereshit'&&bk!=='shemot') return ''; const L=(x,t)=>`<a class="btn" href="${SITE}print/fill-${bk}-${x}" target="_blank" rel="noopener">${t}</a>`;
+  return `<section class="lsn-k"><h3>מפת קיר שמתמלאת – ספר ${esc(bkName(bk))}</h3><p>מפה ריקה של הספר, לתלות בכיתה בתחילת השנה. ליד כל מקום מסגרת עם מספר, לפי הסדר בספר. אחרי כל יחידה הילדים מדביקים את המקומות החדשים, מציירים בטוש את הדרך ותולים מסביב את כרטיסי האירועים. המדבקות והכרטיסים של כל יחידה – למעלה, ליד היחידה, כשבוחרים זרם וכיתה.</p>
+    <div class="kdo">${L('wall.pdf','מפה ריקה <small>A2</small>')}${L('wall-a3.pdf','בשני דפי <small>A3</small>')}${L('wall-a4.pdf','בארבעה דפי <small>A4</small>')}${L('wall.docx','לעריכה <small>Word</small>')}${L('full.pdf','המפה המלאה, למורה')}${L('guide.pdf','מדריך למורה')}</div></section>`; }
 const ready=bk=>(B.books||[]).some(b=>b.key===bk&&b.ready);
 // the chapter an event ends in: "שמות ג, יג – ד, יז" -> 4
 function endCh(e){ const r=String(e.ref||''), parts=r.split('–'); if(parts.length<2) return +e.ch; const p=parts[1].trim(); if(!p.includes(',')) return +e.ch; return NUM[p.split(',')[0].trim()]||+e.ch; }
@@ -4734,13 +4740,13 @@ function sec(){ const bk=pick&&ready(pick)?pick:curBk(), P=me.s&&PROG[me.s], G=P
   if(G&&!G[1]) say=`<p class="lsn-note">בכיתה ${GR[me.g-1]}' ב${P.name} לומדים ${esc(G[0])}. באתר יש כרגע את ספרי בראשית ושמות.</p>`;
   else if(G) say=`<p class="lsn-note">בכיתה ${GR[me.g-1]}' ב${P.name} לומדים את ספר ${esc(bkName(G[0]))}. בוחרים יחידה או פרק:</p>
     <ul class="lsn-ul">${units.map(([u,a,z],i)=>`<li><button class="btn sm" data-lu="${a}" data-lb="${G[0]}" data-ln="${esc(u)}" title="פתיח לשיעור במקרן">${esc(u)} <small>${hc(a)}–${hc(z)}</small></button>${unitLinks(G[0],a,z,`${me.s}-${me.g}-${i+1}`,+me.g)}</li>`).join('')}</ul>
-    <p class="lsn-note">הכפתור פותח פתיח לשיעור במקרן. ליד כל יחידה: מבחן מוכן ברמה של הכיתה (שחור לבן, עם דף תשובות), השאלות שלה במאגר השאלות, ודפי העבודה של הפרשות שבה.</p>`;
+    <p class="lsn-note">הכפתור פותח פתיח לשיעור במקרן. ליד כל יחידה: מבחן מוכן ברמה של הכיתה (שחור לבן, עם דף תשובות), השאלות שלה במאגר השאלות, דפי העבודה של הפרשות שבה, והמדבקות והכרטיסים שלה למפת הקיר.</p>`;
   return `<section class="lsn-k"><div class="kh3"><h3>שיעור לפי פרק</h3><button class="btn sm" data-lt aria-haspopup="dialog">האתר ותוכנית הלימודים</button></div><p>בוחרים פרק, והמקרן מראה איפה עצרנו, איפה אנחנו במפה, ולאן ממשיכים.</p>
     <div class="lsn-me"><span>התוכנית שלי:</span>${Object.keys(PROG).map(s=>`<span class="lsn-s"><b>${PROG[s].name}</b>${grades(s)}</span>`).join('')}</div>${say}
     ${books.length>1?`<p class="lsn-bks">${books.map(x=>`<button class="btn sm" data-lbk="${x.key}" aria-pressed="${x.key===bk}">${esc(x.name)}</button>`).join('')}</p>`:''}
     <div class="lsn-ch" role="group" aria-label="פרקי ספר ${esc(bkName(bk))}">${Array.from({length:L},(_,j)=>j+1).map(c=>`<button data-lc="${c}" data-lb="${bk}"${mark.has(c)?' class="in"':''} aria-label="פרק ${hc(c)}">${hc(c)}</button>`).join('')}</div></section>`; }
 const was=klassHTML;
-klassHTML=function(){ const h=was.apply(this,arguments), i=h.indexOf('<section'); return i<0?h+sec():h.slice(0,i)+sec()+h.slice(i); };
+klassHTML=function(){ const h=was.apply(this,arguments), i=h.indexOf('<section'), add=sec()+fillSec(pick&&ready(pick)?pick:curBk()); return i<0?h+add:h.slice(0,i)+add+h.slice(i); };
 const K=document.getElementById('klass');
 if(K) K.addEventListener('click',e=>{ const t=e.target.closest('[data-lc],[data-lu],[data-lg],[data-lbk],[data-lt]'); if(!t||!K.contains(t)) return;
   e.stopPropagation(); e.preventDefault();
