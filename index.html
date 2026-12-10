@@ -4627,6 +4627,9 @@ const CSS=`#klass .lsn-me{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:c
 #klass .lsn-note{margin:6px 0 4px;font-size:15px;color:var(--muted)}
 #klass .lsn-units,#klass .lsn-bks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 #klass .lsn-units small{opacity:.7;margin-inline-start:4px}
+#klass .lsn-ul{list-style:none;margin:6px 0;padding:0}#klass .lsn-ul li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+#klass .lsn-ul li:last-child{border-bottom:0}#klass .lsn-ul .btn small{opacity:.7;margin-inline-start:4px}
+#klass .lsn-dl{font-size:14px;color:var(--muted)}#klass .lsn-dl a{color:var(--ink);font-weight:600}
 #klass .lsn-ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;margin-top:8px}
 #klass .lsn-ch button{font:inherit;font-size:15px;padding:6px 0;border:1px solid var(--line);border-radius:6px;background:var(--leaf);color:var(--ink);cursor:pointer}
 #klass .lsn-ch button.in{background:#f0dcae;border-color:#c79a4a;font-weight:700}
@@ -4670,6 +4673,14 @@ const startCh=t=>NUM[String(t.range||'').split(',')[0].trim()]||0;
 const endChT=t=>{ const p=String(t.range||'').split('–').pop().split(',')[0].trim(); return NUM[p]||0; };
 const lastCh=bk=>{ const T=tabsOf(bk), r=T.length?String(T[T.length-1].range||''):'', p=r.split('–').pop().split(',')[0].trim(); return NUM[p]||0; };
 const bkName=bk=>((B.books||[]).find(b=>b.key===bk)||{}).name||bk;
+// 10.12.2026 (the thread "לבנות דפים לפי יחידת לימוד"): for each unit, its printed test (print/unit.py: print/unit-<stream>-<grade>-<n>.pdf/.docx),
+// its questions in the teachers' bank (questions.html#u-<stream>-<grade>-<n>), and the worksheets of its parashot at the level of the grade
+const SITE=window.claude?'https://atlas613.github.io/':'';
+const parsOf=(bk,a,z)=>tabsOf(bk).filter(t=>startCh(t)<=z&&endChT(t)>=a).map(t=>t.slug);
+function unitLinks(bk,a,z,k,g){ const lv=g<=2?'a-b':'c-d', L=x=>`<a href="${SITE}${x}" target="_blank" rel="noopener">`;
+  const ws=parsOf(bk,a,z).map(s=>[s,((B.print||{})[s]||[]).find(w=>String(w.file).endsWith('-'+lv+'.pdf'))]).filter(x=>x[1]);
+  return `<span class="lsn-dl">מבחן ליחידה: ${L(`print/unit-${k}.pdf`)}PDF</a> · ${L(`print/unit-${k}.docx`)}Word</a> · ${L(`questions.html#u-${k}`)}השאלות במאגר</a>`
+   +(ws.length?` · דפי עבודה: ${ws.map(([s,w])=>`${L(w.file)}${esc((B.tabs.find(t=>t.slug===s)||{}).name||s)}</a>`).join(', ')}`:'')+'</span>'; }
 const ready=bk=>(B.books||[]).some(b=>b.key===bk&&b.ready);
 // the chapter an event ends in: "שמות ג, יג – ד, יז" -> 4
 function endCh(e){ const r=String(e.ref||''), parts=r.split('–'); if(parts.length<2) return +e.ch; const p=parts[1].trim(); if(!p.includes(',')) return +e.ch; return NUM[p.split(',')[0].trim()]||+e.ch; }
@@ -4722,7 +4733,8 @@ function sec(){ const bk=pick&&ready(pick)?pick:curBk(), P=me.s&&PROG[me.s], G=P
   let say='';
   if(G&&!G[1]) say=`<p class="lsn-note">בכיתה ${GR[me.g-1]}' ב${P.name} לומדים ${esc(G[0])}. באתר יש כרגע את ספרי בראשית ושמות.</p>`;
   else if(G) say=`<p class="lsn-note">בכיתה ${GR[me.g-1]}' ב${P.name} לומדים את ספר ${esc(bkName(G[0]))}. בוחרים יחידה או פרק:</p>
-    <p class="lsn-units">${units.map(([u,a,z])=>`<button class="btn sm" data-lu="${a}" data-lb="${G[0]}" data-ln="${esc(u)}">${esc(u)} <small>${hc(a)}–${hc(z)}</small></button>`).join('')}</p>`;
+    <ul class="lsn-ul">${units.map(([u,a,z],i)=>`<li><button class="btn sm" data-lu="${a}" data-lb="${G[0]}" data-ln="${esc(u)}" title="פתיח לשיעור במקרן">${esc(u)} <small>${hc(a)}–${hc(z)}</small></button>${unitLinks(G[0],a,z,`${me.s}-${me.g}-${i+1}`,+me.g)}</li>`).join('')}</ul>
+    <p class="lsn-note">הכפתור פותח פתיח לשיעור במקרן. ליד כל יחידה: מבחן מוכן ברמה של הכיתה (שחור לבן, עם דף תשובות), השאלות שלה במאגר השאלות, ודפי העבודה של הפרשות שבה.</p>`;
   return `<section class="lsn-k"><div class="kh3"><h3>שיעור לפי פרק</h3><button class="btn sm" data-lt aria-haspopup="dialog">האתר ותוכנית הלימודים</button></div><p>בוחרים פרק, והמקרן מראה איפה עצרנו, איפה אנחנו במפה, ולאן ממשיכים.</p>
     <div class="lsn-me"><span>התוכנית שלי:</span>${Object.keys(PROG).map(s=>`<span class="lsn-s"><b>${PROG[s].name}</b>${grades(s)}</span>`).join('')}</div>${say}
     ${books.length>1?`<p class="lsn-bks">${books.map(x=>`<button class="btn sm" data-lbk="${x.key}" aria-pressed="${x.key===bk}">${esc(x.name)}</button>`).join('')}</p>`:''}
