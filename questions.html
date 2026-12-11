@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>מחולל דפי עבודה – בדרכי אבותינו</title>
+<title>בונים דף לכיתה – בדרכי אבותינו</title>
 <link rel="icon" type="image/svg+xml" href="https://atlas613.github.io/icon.svg">
-<meta name="claude:search" content="מחולל דפי עבודה למורה: מאגר שאלות על פרשות השבוע, מחולק לנושאים ולכיתות. המורה מסנן, מסמן שאלות, מעתיק אותן לוורד או מוריד קובץ Word עם דף תשובות. דף בגוני נייר וחום, כמו כרטיסיית שאלות.">
+<meta name="claude:search" content="בונים דף לכיתה – דף עבודה, מבחן או דף חזרה: מאגר שאלות על פרשות השבוע, מחולק לנושאים ולכיתות. המורה מסנן, מסמן שאלות, מעתיק אותן לוורד או מוריד קובץ Word עם דף תשובות. דף בגוני נייר וחום, כמו כרטיסיית שאלות.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@400;500;600;700&family=Noto+Serif+Hebrew:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a teacher's working tool, calm and exact, in the voice of the atlas "בדרכי אבותינו".
    IDEA: a box of question cards: tabs for parashot, dividers for topics, cards you pull out into your own sheet.
@@ -18,8 +18,8 @@
  --muted:light-dark(#6b5647,#bba68c);--line:light-dark(#d8c39c,#4a3b2f);--acc:light-dark(#a84e33,#e08a68);--sel:light-dark(#f6dcc9,#4a2c20);--bar:light-dark(#ead9b6,#2f251e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Assistant","Arial Hebrew",Arial,sans-serif;overflow-x:clip;padding-bottom:120px}
-h1,h2{font-family:"Frank Ruhl Libre","David Libre",serif;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Rubik","Arial Hebrew",Arial,sans-serif;overflow-x:clip;padding-bottom:120px}
+h1,h2{font-family:"Suez One","Noto Serif Hebrew",serif;font-weight:400;font-synthesis:none;line-height:1.1;margin:0}
 .wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
 header{padding:28px 0 10px}
 h1{font-size:clamp(30px,5vw,44px)}
@@ -60,7 +60,7 @@ label.sw{display:inline-flex;gap:6px;align-items:center;font-size:15px;cursor:po
 .ans{grid-column:2;font-size:15px;border-top:1px dashed var(--line);padding-top:6px;margin-top:4px;display:none}
 .show .ans{display:block}
 .ans details{color:var(--muted)}.ans summary{cursor:pointer}
-.ans q{display:block;font-family:"Frank Ruhl Libre",serif;font-size:17px;color:var(--ink)}
+.ans q{display:block;font-family:"Noto Serif Hebrew","Frank Ruhl Libre",serif;font-size:17px;color:var(--ink)}
 .asopen{font:600 13px "Assistant",sans-serif;border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:2px 10px;cursor:pointer}
 .asopen[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 .empty{padding:30px;text-align:center;color:var(--muted)}
@@ -81,8 +81,8 @@ label.sw{display:inline-flex;gap:6px;align-items:center;font-size:15px;cursor:po
 <div class="wrap">
 <header>
   <p class="kick">בדרכי אבותינו · כלי למורה</p>
-  <h1>מחולל דפי עבודה</h1>
-  <p class="lead">כ-2,000 שאלות על בראשית ושמות. בחרו שאלות לדף העבודה שלכם, לפי נושא ולפי כיתה – לפי פרשה, או לפי יחידת הלימוד של תוכנית חמ"ד או הממלכתי. אפשר להעתיק אותן ולהדביק בוורד, או להוריד קובץ Word עם דף תשובות בסופו. השאלות מן האטלס <a href="https://atlas613.github.io/">בדרכי אבותינו</a>.</p>
+  <h1>בונים דף לכיתה</h1>
+  <p class="lead">דף עבודה, מבחן או דף חזרה, מתוך כ-2,000 שאלות על בראשית ושמות. בחרו שאלות לדף שלכם, לפי נושא ולפי כיתה – לפי פרשה, או לפי יחידת הלימוד של תוכנית חמ"ד או הממלכתי. אפשר להעתיק אותן ולהדביק בוורד, או להוריד קובץ Word עם דף תשובות בסופו. השאלות מן האטלס <a href="https://atlas613.github.io/">בדרכי אבותינו</a>.</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="units" id="units"></div>
   <div class="tabs" role="tablist" id="utabs"></div>
