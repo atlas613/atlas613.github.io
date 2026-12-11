@@ -782,35 +782,57 @@ path.land { --fk:0; } path.rel.r1 { --fk:1; } path.rel.r2 { --fk:2; } path.rel.r
 .gl:hover, .gl:focus-visible { background:rgba(168,78,51,.12); }
 #klass { position:fixed; inset:0; z-index:70; background:rgba(30,20,14,.45); display:grid; place-items:center; padding:16px; }
 #klass[hidden] { display:none; }
-#klass .kbox { position:relative; box-sizing:border-box; width:min(640px,100%); max-height:calc(100dvh - 32px); overflow:auto; background:var(--paperbg,var(--card)); color:var(--ink); border:1px solid var(--sheet2l,#d8c095); border-radius:16px;
+#klass .kbox { position:relative; box-sizing:border-box; width:min(700px,100%); max-height:calc(100dvh - 32px); overflow:auto; background:var(--paperbg,var(--card)); color:var(--ink); border:1px solid var(--sheet2l,#d8c095); border-radius:16px;
   box-shadow:6px 7px 0 -1px var(--sheet2,#ecdab5), 0 18px 40px rgba(20,12,10,.35); padding:20px 22px 18px; display:grid; gap:14px; }
 #klass .kx { position:absolute; top:10px; left:12px; border:0; background:none; font-size:20px; padding:4px 8px; cursor:pointer; color:var(--muted); }
-#klass .eyb { margin:0; font-size:14px; font-weight:700; color:var(--muted); letter-spacing:.02em; }
+#klass .eyb { margin:0; font-size:15px; font-weight:700; color:var(--muted); letter-spacing:.02em; }
 #klass h2 { margin:-8px 0 0; font-family:var(--display); font-size:28px; line-height:1.15; }
 #klass h3 { margin:0 0 6px; font-family:var(--display); font-size:20px; }
-#klass p { margin:0; font-size:16px; line-height:1.5; }
+#klass p { margin:0; font-size:17px; line-height:1.5; }
 #klass .ws { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
 #klass .ws li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; align-items:center; background:rgba(255,250,238,.7); border:1px solid var(--sheet2l,#d8c095); border-radius:12px; padding:10px 12px; }
-#klass .ws b { font-family:var(--display); font-size:19px; } #klass .ws span { grid-column:1; font-size:15px; color:var(--muted); line-height:1.4; }
+#klass .ws b { font-family:var(--display); font-size:20px; } #klass .ws span { grid-column:1; font-size:16px; color:var(--muted); line-height:1.4; }
 #klass .ws .kdl { grid-row:1 / span 2; grid-column:2; display:grid; gap:6px; }
 #klass .ws a { text-decoration:none; white-space:nowrap; color:var(--ink); font-weight:700; text-align:center; }
 #klass .ws a small { font-size:13px; font-weight:700; color:var(--muted); margin-inline-start:4px; letter-spacing:.02em; }
 #klass .ws .kdl a { min-width:132px; }
 #klass .kdo { display:flex; flex-wrap:wrap; gap:8px; }
-#klass .soon { font-size:15px; color:var(--muted); } #klass .kmsg { grid-column:1 / -1; font-size:14px; color:var(--abram); font-weight:600; } #klass .kmsg:empty { display:none; }
-#klass .other { font-size:15px; }
+#klass .soon { font-size:16px; color:var(--muted); } #klass .kmsg { grid-column:1 / -1; font-size:15px; color:var(--abram); font-weight:600; } #klass .kmsg:empty { display:none; }
+#klass .other { font-size:16px; }
 #klass .kgo { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
 /* 3.12.2026: "למורה" by the worksheets, and the review sheet under the printed test */
 #klass .kh3 { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; } #klass .kh3 h3 { margin:0; }
 #klass h4 { margin:4px 0 0; font-family:var(--display); font-size:18px; }
+/* 11.12.2026 (Yonatan: the window got crowded): tabs, one for each kind of thing, the last one chosen opens next time; bigger small print */
+#klass .ktabs { position:sticky; top:-20px; z-index:2; margin:0 -22px; padding:6px 22px 0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; background:var(--paperbg,var(--card)); border-bottom:2px solid var(--sheet2l,#d8c095); }
+#klass .ktabs::-webkit-scrollbar { display:none; }
+#klass .ktabs button { flex:none; font:inherit; font-family:var(--body); font-size:17px; font-weight:700; color:var(--muted); background:none; border:0; border-bottom:4px solid transparent; margin-bottom:-2px; padding:8px 12px 7px; cursor:pointer; border-radius:8px 8px 0 0; }
+#klass .ktabs button:hover { color:var(--ink); background:rgba(160,72,44,.07); }
+#klass .ktabs button[aria-selected=true] { color:var(--ink); border-bottom-color:#a8502f; }
+#klass .ktabs button:focus-visible { outline:2px solid #a8502f; outline-offset:-2px; }
+#klass .kpanel { display:grid; gap:18px; } #klass .kpanel[hidden] { display:none; }
+#klass .kdo a.btn { text-decoration:none; color:var(--ink); }
+/* the worksheet maker ("מחולל דפי עבודה", the teachers' question bank): a tool of its own, so it looks like one */
+#klass .kgen { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 16px; align-items:center; padding:16px 18px; border-radius:14px; color:#fff6e6;
+  background:linear-gradient(135deg,#b25a35,#7e3a22); box-shadow:5px 6px 0 -1px #e3c99a, 0 8px 18px rgba(80,30,10,.22); }
+#klass .kgen svg { width:52px; height:58px; grid-row:1 / span 2; }
+#klass .kgen h3 { margin:0; color:#fff6e6; font-size:24px; } #klass .kgen h3 small { font-family:var(--body); font-size:14px; font-weight:700; background:#f2b84b; color:#5c2814; border-radius:999px; padding:2px 9px; margin-inline-start:8px; vertical-align:3px; }
+#klass .kgen p { grid-column:2; color:#f8e8cf; font-size:16.5px; }
+#klass .kgen .kgo { grid-column:3; grid-row:1 / span 2; background:#fff6e6; color:#7e3a22; border-radius:999px; padding:11px 20px; font-weight:800; font-size:18px; text-decoration:none; white-space:nowrap; box-shadow:0 3px 0 #5c2814; }
+#klass .kgen .kgo:hover { background:#fff; } #klass .kgen .kgo:focus-visible { outline:3px solid #f2b84b; outline-offset:2px; }
+#klass .kteachb { display:inline-flex; align-items:center; gap:7px; font-weight:700; background:#f6e4c4; border-color:#c79a4a; }
+#klass .kteachb span { display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:#a8502f; color:#fff6e6; font:700 14px/1 Georgia,serif; font-style:italic; }
+@media (max-width:600px){ #klass .ktabs { top:-18px; margin:0 -14px; padding:4px 14px 0; } #klass .ktabs button { font-size:16px; padding:8px 9px 7px; }
+  #klass .kgen { grid-template-columns:auto minmax(0,1fr); padding:14px; } #klass .kgen svg { width:40px; height:46px; grid-row:auto; } #klass .kgen p { grid-column:1 / -1; } #klass .kgen .kgo { grid-column:1 / -1; grid-row:auto; text-align:center; margin-top:6px; } }
 #kteach { position:fixed; inset:0; z-index:71; background:rgba(30,20,14,.35); display:grid; place-items:center; padding:16px; }
 #kteach[hidden] { display:none; }
 #kteach .kbox { position:relative; box-sizing:border-box; width:min(560px,100%); max-height:calc(100dvh - 32px); overflow:auto; background:var(--paperbg,var(--card)); color:var(--ink); border:1px solid var(--sheet2l,#d8c095); border-radius:16px;
   box-shadow:6px 7px 0 -1px var(--sheet2,#ecdab5), 0 18px 40px rgba(20,12,10,.35); padding:20px 22px 18px; display:grid; gap:12px; }
 #kteach .kx { position:absolute; top:10px; left:12px; border:0; background:none; font-size:20px; padding:4px 8px; cursor:pointer; color:var(--muted); }
 #kteach .eyb { margin:0; font-size:14px; font-weight:700; color:var(--muted); letter-spacing:.02em; }
-#kteach h2 { margin:-8px 0 0; font-family:var(--display); font-size:28px; line-height:1.15; }
-#kteach .kt { margin:0; padding-inline-start:22px; display:grid; gap:10px; font-size:16px; line-height:1.5; }
+#kteach h2 { margin:0 0 -4px; font-family:var(--display); font-size:28px; line-height:1.15; }
+#kteach .kt { margin:0; padding-inline-start:22px; display:grid; gap:10px; font-size:17px; line-height:1.5; }
+#kteach .ktsub { margin:0; font-size:17px; color:var(--muted); }
 #kteach .kdo { display:flex; gap:8px; }                     /* 26.11: every parasha has sheets: one row of buttons */
 #klass .wall li.pos img { object-fit:cover; object-position:top; }
 /* 25.11: the wall maps, each with a small picture of it */
@@ -1244,7 +1266,7 @@ ul.seen { margin:0; padding-inline-start:22px; display:grid; gap:6px; font-size:
       <button class="btn ph-only" id="bLayersM">שכבות המפה</button>
       <button class="btn ph-only" id="bRulerM">מדידת מרחק</button>
       <button class="btn quizb" id="bQuiz" hidden title="מבחן על הפרשה: שאלות על המקומות, האירועים ורש״י">מבחן</button>
-      <button class="btn" id="bClass" aria-haspopup="dialog" title="לכיתה ולהדפסה: דפי עבודה, מצב הצגה ומבחן">לכיתה</button>
+      <button class="btn" id="bClass" aria-haspopup="dialog" title="לכיתה ולהדפסה: דפי עבודה ומבחנים, מחולל דפי עבודה, שיעור לפי פרק, מצב הצגה ומפות לקיר">לכיתה</button>
       <button class="btn" id="bShow" aria-pressed="false" title="מצב הצגה למקרן: טקסט גדול, מסך נקי, ומעבר בחצים או בשלט מצגות">הצגה</button>
       <button class="btn" id="bHelp" aria-haspopup="dialog" aria-label="עזרה וסיור" title="עזרה: סיור קצר בכלים של האטלס"><span class="q">?</span><span class="hm">עזרה וסיור</span></button>
       <button class="btn ico" id="bFull" aria-pressed="false" aria-label="מסך מלא" title="מסך מלא" hidden><svg class="i-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="w">מסך מלא</span></button>
@@ -1271,7 +1293,7 @@ ul.seen { margin:0; padding-inline-start:22px; display:grid; gap:6px; font-size:
       <div id="layers" hidden role="group" aria-labelledby="layersT"></div>
       <div class="scale" id="scale" aria-hidden="true"><span></span><i></i></div>
       <div id="placepop" hidden></div><div id="loadmsg" role="status" hidden></div><button id="backchip" class="btn" hidden><span></span><i data-bx aria-label="בלי לחזור" title="בלי לחזור">✕</i></button>
-      <div id="klass" hidden><div class="kbox" role="dialog" aria-modal="true" aria-labelledby="kh"></div></div><div id="kteach" hidden><div class="kbox" role="dialog" aria-modal="true" aria-labelledby="kth"><button class="kx" data-ktx aria-label="סגירה">✕</button><p class="eyb">דפי עבודה</p><h2 id="kth">למורה</h2><ol class="kt" data-kt="map"><li><b>מפה היא דבר חדש בגיל הזה.</b> בתוכנית מולדת מכירים מפה ומקרא רק בכיתה ד'. לכן כדאי להראות לכיתה את המפה לפני הדף (הים, ירושלים, הצפון), או להקרין קודם את המסע של הפרשה ב"מצב הצגה" שבאתר.</li><li><b>המספרים במפה הם לפי סדר הסיפור.</b> ילד שלא זוכר איפה קרה משהו יכול לחשוב מה קרה לפניו בפרשה, וכך להגיע למספר. זה רמז מכוון, ובא'–ב' הוא כתוב גם לילדים.</li><li><b>לא כל המקומות ידועים בוודאות.</b> חברון, שכם וחרן ידועים, אבל פניאל, סדום, באר לחי רואי, המלון וגורן האטד הם זיהוי משוער, ובדף הם במקום המשוער. כשמדברים עליהם כדאי לומר "בערך כאן". באתר, בחלון של כל מקום, כתוב אם הזיהוי ודאי, מקובל או משוער.</li></ol><ol class="kt" data-kt="plan" hidden><li><b>תוכנית היא דבר חדש בגיל הזה.</b> כדאי להראות לכיתה את תוכנית המשכן באתר לפני הדף: מבט מלמעלה, הכניסה במזרח, קודש הקודשים במערב. בדף התוכנית מסובבת: הכניסה למטה, והחץ מראה לאן הצפון.</li><li><b>המספרים בתוכנית הם לפי הסדר בפרשה.</b> ילד שלא זוכר איפה עומד כלי יכול לחשוב מתי הוא נזכר בפרשה, וכך להגיע למספר.</li><li><b>המידות והמקומות לפי רש"י.</b> מקומו של מזבח הנחושת בחצר משוער: הפסוק אומר רק שהוא לפני פתח המשכן. המנורה מצוירת כסימן קטן כפי שרואים אותה מלפנים, כי התוכנית אינה מכריעה לאיזה כיוון פונים קניה.</li></ol><ol class="kt" data-kt="garb" hidden><li><b>הציור הוא לפי רש"י.</b> הכהן הגדול נראה מלפנים. האפוד חגור מאחוריו ומגיע עד העקבים, ולכן מלפנים רואים רק את החשב, את הכתפות שעולות על הכתפיים ואת שני קצותיו בצדדים (רש"י כח, ו). כדאי להראות קודם באתר את האיור של האפוד מאחור.</li><li><b>המספרים בציור הם לפי הסדר בפרשה.</b> ילד שלא זוכר את שם הבגד יכול לחשוב מה כתוב לפניו בפרשה, וכך להגיע לשם.</li><li><b>מה לא מצויר.</b> אין פנים. לאבנים אין צבע, כי צבען אינו כתוב, ועל האבנים ועל הציץ יש קווים במקום אותיות. האורים והתומים בתוך כפלי החושן (רש"י כח, ל). האבנט חגור על הכתונת, מתחת למעיל (רש"י כח, ד), ולכן אינו נראה, ובכיתה ה' הוא השם הנוסף במחסן המילים.</li></ol><ol class="kt" data-kt="mount" hidden><li><b>המפה בדף קצרה.</b> בפרשה יש רק מקום אחד או שניים, ולכן המפה רק עוזרת למקם את הר סיני. המשימה העיקרית היא "מפת ההר".</li><li><b>מפת ההר לפי הפסוקים ורש"י.</b> בציור ההר, הענן, הגבול סביב ההר והמחנה, וכל מספר הוא מקום שבו היה מישהו בפרשה. המקור של כל תשובה כתוב בדף התשובות, ובכיתה ה' התלמידים מחפשים אותו בעצמם.</li><li><b>שאלות הסדר.</b> בפרשות של סיני לא הכול כתוב לפי סדר הזמן: לפי רש"י, "נעשה ונשמע" נאמר לפני עשרת הדברות (כד, א). לכן בכל שאלת סדר כתוב אם שואלים על הסדר שבו הדברים כתובים בפרשה.</li></ol><div class="kdo"><button class="btn" data-ktx>הבנתי</button></div></div></div>
+      <div id="klass" hidden><div class="kbox" role="dialog" aria-modal="true" aria-labelledby="kh"></div></div><div id="kteach" hidden><div class="kbox" role="dialog" aria-modal="true" aria-labelledby="kth"><button class="kx" data-ktx aria-label="סגירה">✕</button><h2 id="kth">הערות למורה על דפי העבודה</h2><p class="ktsub">כמה דברים שכדאי לדעת לפני שמחלקים את הדפים בכיתה.</p><ol class="kt" data-kt="map"><li><b>לא כל המקומות ידועים בוודאות.</b> חברון, שכם וחרן ידועים, אבל פניאל, סדום, באר לחי רואי, המלון וגורן האטד הם זיהוי משוער, ובדף הם במקום המשוער. כשמדברים עליהם כדאי לומר "בערך כאן". באתר, בחלון של כל מקום, כתוב אם הזיהוי ודאי, מקובל או משוער.</li><li><b>מפה היא דבר חדש בגיל הזה.</b> בתוכנית מולדת מכירים מפה ומקרא רק בכיתה ד'. לכן כדאי להראות לכיתה את המפה לפני הדף (הים, ירושלים, הצפון), או להקרין קודם את המסע של הפרשה ב"מצב הצגה" שבאתר.</li><li><b>המספרים במפה הם לפי סדר הסיפור.</b> ילד שלא זוכר איפה קרה משהו יכול לחשוב מה קרה לפניו בפרשה, וכך להגיע למספר. זה רמז מכוון, ובא'–ב' הוא כתוב גם לילדים.</li></ol><ol class="kt" data-kt="plan" hidden><li><b>תוכנית היא דבר חדש בגיל הזה.</b> כדאי להראות לכיתה את תוכנית המשכן באתר לפני הדף: מבט מלמעלה, הכניסה במזרח, קודש הקודשים במערב. בדף התוכנית מסובבת: הכניסה למטה, והחץ מראה לאן הצפון.</li><li><b>המספרים בתוכנית הם לפי הסדר בפרשה.</b> ילד שלא זוכר איפה עומד כלי יכול לחשוב מתי הוא נזכר בפרשה, וכך להגיע למספר.</li><li><b>המידות והמקומות לפי רש"י.</b> מקומו של מזבח הנחושת בחצר משוער: הפסוק אומר רק שהוא לפני פתח המשכן. המנורה מצוירת כסימן קטן כפי שרואים אותה מלפנים, כי התוכנית אינה מכריעה לאיזה כיוון פונים קניה.</li></ol><ol class="kt" data-kt="garb" hidden><li><b>הציור הוא לפי רש"י.</b> הכהן הגדול נראה מלפנים. האפוד חגור מאחוריו ומגיע עד העקבים, ולכן מלפנים רואים רק את החשב, את הכתפות שעולות על הכתפיים ואת שני קצותיו בצדדים (רש"י כח, ו). כדאי להראות קודם באתר את האיור של האפוד מאחור.</li><li><b>המספרים בציור הם לפי הסדר בפרשה.</b> ילד שלא זוכר את שם הבגד יכול לחשוב מה כתוב לפניו בפרשה, וכך להגיע לשם.</li><li><b>מה לא מצויר.</b> אין פנים. לאבנים אין צבע, כי צבען אינו כתוב, ועל האבנים ועל הציץ יש קווים במקום אותיות. האורים והתומים בתוך כפלי החושן (רש"י כח, ל). האבנט חגור על הכתונת, מתחת למעיל (רש"י כח, ד), ולכן אינו נראה, ובכיתה ה' הוא השם הנוסף במחסן המילים.</li></ol><ol class="kt" data-kt="mount" hidden><li><b>המפה בדף קצרה.</b> בפרשה יש רק מקום אחד או שניים, ולכן המפה רק עוזרת למקם את הר סיני. המשימה העיקרית היא "מפת ההר".</li><li><b>מפת ההר לפי הפסוקים ורש"י.</b> בציור ההר, הענן, הגבול סביב ההר והמחנה, וכל מספר הוא מקום שבו היה מישהו בפרשה. המקור של כל תשובה כתוב בדף התשובות, ובכיתה ה' התלמידים מחפשים אותו בעצמם.</li><li><b>שאלות הסדר.</b> בפרשות של סיני לא הכול כתוב לפי סדר הזמן: לפי רש"י, "נעשה ונשמע" נאמר לפני עשרת הדברות (כד, א). לכן בכל שאלת סדר כתוב אם שואלים על הסדר שבו הדברים כתובים בפרשה.</li></ol><div class="kdo"><button class="btn" data-ktx>הבנתי</button></div></div></div>
       <div id="welcome" hidden><div class="wbox" role="dialog" aria-modal="true" aria-labelledby="wh"><button class="kx" data-wx aria-label="סגירה">✕</button><p class="eyb">ברוכים הבאים</p><h2 id="wh">בדרכי אבותינו</h2>
         <p>אטלס לספרי בראשית ושמות: כל אירוע במקום שלו על המפה, לפי סדר הפסוקים, עם רש״י.</p>
         <p class="wrashi">גם האיורים הם לפי רש״י, ולכן לפעמים הם לא כמו התמונה המוכרת.</p>
@@ -2165,11 +2187,22 @@ function fitTo(lonlats,minSpan){          // camera that shows all the points, w
   const c=clampCam({cx:(x0+x1)/2,cy:(y0+y1)/2,s:Math.min((uw-2*padX)/bw,(uh-2*padY)/bh)});
   c.cx+=(ins.r-ins.l)/(2*c.s); c.cy+=(ins.b-ins.t)/(2*c.s); return clampCam(c);
 }
+// 11.12.2026 (Yonatan: the dive from "the whole world" into Gan Eden was too fast, and it was not clear where it lands): a flight that
+// zooms in or out three times or more takes longer the more it zooms, and goes on the path of van Wijk and Nuij ("smooth and efficient
+// zooming and panning", 2003), on which the place it goes to stays on the screen all the way and grows towards the eye
+const ZR=3, zoomRatio=(a,b)=>Math.max(b.s/a.s,a.s/b.s);
+function flyDur(to,dur,from){ const z=zoomRatio(from||cam,clampCam({...to})); return dur&&z>=ZR?Math.min(dur*(1+.5*Math.log2(z/2)),6000*tempo()):dur; }
+function zoomPath(a,b){ const W0=size()[0], rho=1.4, r2=rho*rho, r4=r2*r2, w0=W0/a.s, w1=W0/b.s, dx=b.cx-a.cx, dy=b.cy-a.cy, d2=dx*dx+dy*dy, d1=Math.sqrt(d2);
+  if(d1<1e-6){ const S=Math.log(w1/w0)/rho; return t=>[a.cx, a.cy, W0/(w0*Math.exp(rho*t*S))]; }
+  const b0=(w1*w1-w0*w0+r4*d2)/(2*w0*r2*d1), b1=(w1*w1-w0*w0-r4*d2)/(2*w1*r2*d1), q0=Math.log(Math.sqrt(b0*b0+1)-b0), q1=Math.log(Math.sqrt(b1*b1+1)-b1), S=(q1-q0)/rho, c0=Math.cosh(q0);
+  return t=>{ const u=w0/(r2*d1)*(c0*Math.tanh(rho*t*S+q0)-Math.sinh(q0)); return [a.cx+u*dx, a.cy+u*dy, W0*Math.cosh(rho*t*S+q0)/(w0*c0)]; }; }
 function fly(to,dur,out){const id=++camRun, from={...cam}; to=clampCam({...to});
   if(reduce||!dur){cam=to;applyCam();return Promise.resolve(true);}
+  const zw=!out&&zoomRatio(from,to)>=ZR, path=zw?zoomPath(from,to):null; if(zw) dur=flyDur(to,dur,from);
   return new Promise(res=>{const t0=performance.now();
     (function step(now){ if(id!==camRun) return res(false);
-      let t=Math.min(1,(now-t0)/dur); const e=out?1-Math.pow(1-t,3)*(1+3*t):t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;   // out: a soft start, and a long slow coming to rest
+      let t=Math.min(1,(now-t0)/dur); const e=out?1-Math.pow(1-t,3)*(1+3*t):zw?(1-Math.cos(Math.PI*t))/2:t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;   // out: a soft start, and a long slow coming to rest
+      if(path){ const c=path(e); cam=t<1?{cx:c[0],cy:c[1],s:c[2]}:{...to}; } else
       cam={cx:from.cx+(to.cx-from.cx)*e, cy:from.cy+(to.cy-from.cy)*e, s:from.s*Math.pow(to.s/from.s,e)}; applyCam();
       t<1?requestAnimationFrame(step):res(true); })(t0);});
 }
@@ -3260,10 +3293,14 @@ async function go(i,opt){ opt=opt||{}; clearPath(); unOffer(); const id=++run, p
   if(isWorld(e)&&!worldOn&&!opt.instant&&!reduce){       // the whole world: from close by, the map draws back slowly until it holds all of it
     if(cam.s<to.s*2.5){ const q=proj(e.lonlat); cam=clampCam({cx:q[0],cy:q[1],s:to.s*4}); applyCam(); }
     f=fly(to,6500*tempo(),true);
+  } else if(forward&&!opt.instant&&!reduce&&!D.routes[e.id]&&to.s/cam.s>=8){   // 11.12.2026: a deep dive (the whole world -> Gan Eden, Ararat; Ein Gedi -> the Dead Sea) stops
+    const mid=clampCam({cx:to.cx,cy:to.cy,s:cam.s*Math.pow(to.s/cam.s,.45)});      // on the way, where the seas and rivers around the place are seen, and then goes down to it
+    f=fly(mid,1800*tempo()).then(ok=>ok&&sleep(900*tempo(),id)).then(ok=>ok?fly(to,1700*tempo()):false);
   } else f=fly(to, opt.instant?0:(forward?1900:1400)*tempo());
+  const fd=flyDur(to,(forward?1900:1400)*tempo());   // how long the flight takes: the walker sets out near its end
   if(isWorld(e)) f=f.then(()=>{ if(wk===worldRun&&EV[idx]===e) worldSign(true); });   // also when the viewer took the map in hand on the way
   // 22.11 (Yonatan): the walker sets out only when the map is (almost) there and shows where the way starts; before, both went at once
-  if(forward&&!isWorld(e)&&D.routes[e.id]&&!opt.instant&&!reduce){ await Promise.race([f,sleep(1900*.82*tempo(),id)]); if(id!==run) return false; await Promise.all([f,drawRoutes(idx,id,cams)]); if(cams&&id===run) await fly(target(idx),1200*tempo()); }
+  if(forward&&!isWorld(e)&&D.routes[e.id]&&!opt.instant&&!reduce){ await Promise.race([f,sleep(fd*.82,id)]); if(id!==run) return false; await Promise.all([f,drawRoutes(idx,id,cams)]); if(cams&&id===run) await fly(target(idx),1200*tempo()); }
   else if(forward) await Promise.all([f,drawRoutes(idx,id)]); else await f;
   if(walk&&EV[idx]===e) unwalk();                 // arrived (or stopped on the way): the words now, then the picture
   if(id!==run) return false;
@@ -3746,19 +3783,37 @@ function klassHTML(){ const P=B.print||{}, nm=k=>(B.tabs.find(t=>t.slug===k)||{}
   const ws=k=>rows(P[k]), rows=L=>`<ul class="ws">${L.map(w=>`<li><b>${esc(w.age)}</b><span>${esc(w.say)}</span><div class="kdl">${dl(w.file,w.name,'להדפסה <small>PDF</small>')}${w.doc?dl(w.doc,w.dname,'לעריכה <small>Word</small>',w.doc64):''}</div></li>`).join('')}</ul>`;
   const name=D.meta.book?'':nm(SLUG);
   return `<button class="kx" data-kx aria-label="סגירה">✕</button><p class="eyb">${name?'פרשת '+esc(name):'ספר '+esc(bookName())}</p><h2 id="kh">לכיתה ולהדפסה</h2>
-  <section><div class="kh3"><h3>דפי עבודה</h3><button class="btn sm" data-kteach aria-haspopup="dialog">למורה</button></div>${here?`<p>שלושה דפים לפי גיל. ${(P[SLUG][0]||{}).garb?'בכל דף ציור של הכהן הגדול, ובו הבגדים שהפרשה מספרת עליהם.':(P[SLUG][0]||{}).plan?'בכל דף תוכנית המשכן מלמעלה, והכלים שהפרשה מספרת עליהם.':(P[SLUG][0]||{}).mount?'בכל דף מפה קצרה של הפרשה, ו"מפת ההר": מי היה איפה בהר סיני.':'בכל דף מפה של הפרשה וכמה ערים של היום להתמצאות.'} כל דף גם בוורד, כדי לשנות ולהוסיף.</p>${ws(SLUG)}`
+  <section data-ktab="sheets" data-ko="2"><div class="kh3"><h3>דפי עבודה</h3><button class="btn sm kteachb" data-kteach aria-haspopup="dialog"><span aria-hidden="true">i</span>הערות למורה על הדפים</button></div>${here?`<p>שלושה דפים לפי גיל. ${(P[SLUG][0]||{}).garb?'בכל דף ציור של הכהן הגדול, ובו הבגדים שהפרשה מספרת עליהם.':(P[SLUG][0]||{}).plan?'בכל דף תוכנית המשכן מלמעלה, והכלים שהפרשה מספרת עליהם.':(P[SLUG][0]||{}).mount?'בכל דף מפה קצרה של הפרשה, ו"מפת ההר": מי היה איפה בהר סיני.':'בכל דף מפה של הפרשה וכמה ערים של היום להתמצאות.'} כל דף גם בוורד, כדי לשנות ולהוסיף.</p>${ws(SLUG)}`
     :`<p>${name?`לפרשת ${esc(name)} עוד אין דפי עבודה.`:'לכל פרשה שלושה דפים לפי גיל, להדפסה ולעריכה בוורד. בוחרים פרשה:'}</p>${other.length?`<p class="other kgo">${other.map(k=>`<button class="btn sm" data-kgo="${k}">${esc(nm(k))}</button>`).join('')}</p>`:''}`}</section>
-  ${!D.meta.book&&(B.cum||{})[SLUG]?`<section><h3>מבחן מצטבר</h3><p>מבחן על הפרשה עם חזרה על הפרשות שלפניה בספר: שש שאלות על הפרשה, וארבע מפרשות קודמות. שלוש רמות לפי גיל, כל אחת גם בוורד.</p>${rows(B.cum[SLUG])}</section>`:''}
-  <section><h3>מאגר שאלות למורה</h3><p>שאלות על כל פרשה בבראשית ובשמות (כאלפיים בסך הכול), לפי נושא (מה קרה, איפה, מי אמר למי, רש"י ועוד) ולפי כיתה, עם תשובה ומקור לכל שאלה. בוחרים שאלות ומוסיפים לדף העבודה, בהעתקה לוורד או בקובץ Word.</p><div class="kdo"><a class="btn" href="${window.claude?'https://atlas613.github.io/':''}questions.html${D.meta.book?'':'#'+esc(SLUG)}" target="_blank" rel="noopener">למאגר השאלות</a></div></section>
-  <section><h3>בכיתה, על המקרן</h3><p>במצב הצגה הטקסט גדול, המסך נקי, ועוברים בחצים או בשלט מצגות.</p>
+  ${!D.meta.book&&(B.cum||{})[SLUG]?`<section data-ktab="sheets" data-ko="3"><h3>מבחן מצטבר</h3><p>מבחן על הפרשה עם חזרה על הפרשות שלפניה בספר: שש שאלות על הפרשה, וארבע מפרשות קודמות. שלוש רמות לפי גיל, כל אחת גם בוורד.</p>${rows(B.cum[SLUG])}</section>`:''}
+  <section class="kgen" data-ktab="sheets" data-ko="1"><svg viewBox="0 0 54 60" aria-hidden="true"><rect x="12" y="3" width="36" height="46" rx="3" fill="#e9c99a" transform="rotate(7 30 26)"/><rect x="5" y="8" width="36" height="46" rx="3" fill="#fff6e6"/><path d="M12 20h22M12 28h22M12 36h14" stroke="#b25a35" stroke-width="3.2" stroke-linecap="round"/><circle cx="40" cy="47" r="10" fill="#f2b84b"/><path d="M35.5 47l3.2 3.2 5.6-6.4" stroke="#5c2814" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h3>מחולל דפי עבודה <small>כ-2,000 שאלות</small></h3><p>בוחרים שאלות על בראשית ושמות – לפי פרשה או יחידת לימוד, לפי נושא ולפי כיתה – ומקבלים דף עבודה בוורד, עם דף תשובות.</p>
+    <a class="kgo" href="${window.claude?'https://atlas613.github.io/':''}questions.html${D.meta.book?'':'#'+esc(SLUG)}" target="_blank" rel="noopener">ליצירת דף ←</a></section>
+  <section data-ktab="lesson" data-ko="1"><h3>בכיתה, על המקרן</h3><p>במצב הצגה הטקסט גדול, המסך נקי, ועוברים בחצים או בשלט מצגות.</p>
     <div class="kdo"><button class="btn" data-kdo="show">למצב הצגה</button>${quiz&&hasQuiz(SLUG)?'<button class="btn" data-kdo="quiz">מבחן על הפרשה</button>':''}${sef?'<button class="btn" data-kdo="sefer">מבחן על כל הספר</button>':''}<button class="btn" data-kdo="play">▶ מסע בפרשה</button></div></section>
-  ${gen&&(B.exam||[]).length?`<section><h3>מבחן על כל ספר בראשית, להדפסה</h3><p>שלוש רמות לפי גיל, כל אחת גם בוורד${(B.review||[]).length?', ולכל רמה גם דף חזרה לפני המבחן':''}.</p>${rows(B.exam)}${(B.review||[]).length?`<h4>דף חזרה למבחן</h4>${rows(B.review)}`:''}</section>`:''}
-  ${walls.length?`<section><h3>מפות לתלייה על הקיר</h3><p>מפות גדולות. אפשר להדפיס בבית דפוס בגודל מלא, או בבית על דף רגיל (בהדפסה לבחור "התאם לגודל הדף"). אפשר לבחור את המתאימה לכיתה. כל מפה גם בוורד: המפה בתמונה, וכל המילים אפשר לשנות.${D.meta.book&&Object.keys(B.posters||{}).some(k=>bookOf(k)===bk)?' לכל פרשה יש גם כרזה משלה, והיא כאן כשפותחים את הפרשה.':''}</p>
+  ${gen&&(B.exam||[]).length?`<section data-ktab="sheets" data-ko="4"><h3>מבחן על כל ספר בראשית, להדפסה</h3><p>שלוש רמות לפי גיל, כל אחת גם בוורד${(B.review||[]).length?', ולכל רמה גם דף חזרה לפני המבחן':''}.</p>${rows(B.exam)}${(B.review||[]).length?`<h4>דף חזרה למבחן</h4>${rows(B.review)}`:''}</section>`:''}
+  ${walls.length?`<section data-ktab="walls" data-ko="1"><h3>מפות לתלייה על הקיר</h3><p>מפות גדולות. אפשר להדפיס בבית דפוס בגודל מלא, או בבית על דף רגיל (בהדפסה לבחור "התאם לגודל הדף"). אפשר לבחור את המתאימה לכיתה. כל מפה גם בוורד: המפה בתמונה, וכל המילים אפשר לשנות.${D.meta.book&&Object.keys(B.posters||{}).some(k=>bookOf(k)===bk)?' לכל פרשה יש גם כרזה משלה, והיא כאן כשפותחים את הפרשה.':''}</p>
     <ul class="ws wall">${walls.map(w=>`<li${w.pos?' class="pos"':''}>${w.thumb?`<img src="${w.thumb}" alt="">`:'<i></i>'}<b>${esc(w.title)} <small>${esc(w.size)}</small></b><span>${esc(w.say)}</span><div class="kdl">${dl(w.file,w.name,'להדפסה <small>PDF</small>')}${w.doc?dl(w.doc,w.dname,'לעריכה <small>Word</small>'):''}</div></li>`).join('')}</ul></section>`:''}
-  ${window.claude?'':`<section class="kapp"><h3>בטלפון ובמחשב</h3><p>אפשר להתקין את האטלס כמו אפליקציה, והוא נפתח גם בלי רשת. ההתקדמות, ההגדרות והאלבום של מצב ילדים נשמרים רק במכשיר הזה. קובץ גיבוי שומר אותם, ומחזיר אותם גם במכשיר אחר.</p>
+  ${window.claude?'':`<section class="kapp" data-ktab="app" data-ko="1"><h3>בטלפון ובמחשב</h3><p>אפשר להתקין את האטלס כמו אפליקציה, והוא נפתח גם בלי רשת. ההתקדמות, ההגדרות והאלבום של מצב ילדים נשמרים רק במכשיר הזה. קובץ גיבוי שומר אותם, ומחזיר אותם גם במכשיר אחר.</p>
     <div class="kdo"><button class="btn" data-kapp="install">התקנה</button><button class="btn" data-kapp="save">שמירת קובץ גיבוי</button><button class="btn" data-kapp="load">החזרה מקובץ גיבוי</button><input type="file" accept=".json,application/json" data-kfile hidden></div><p class="kmsg" aria-live="polite"></p></section>`}`; }
 let klassBack=null;
-function showKlass(on){ const k=$('#klass'); if(on){ if(story&&playing){ heldAt=SLUG+':'+idx; pause(); } hideHint(); hidePop(); klassBack=document.activeElement; k.firstElementChild.innerHTML=klassHTML(); k.hidden=false; k.querySelector('[data-kx]').focus(); }
+// 11.12.2026 (Yonatan: "לכיתה" got crowded, put each thing in a tab): every section names its tab (data-ktab) and its place in it (data-ko);
+// the sections of build/lesson.js too. The tab chosen last opens the next time (localStorage atlas.ktab).
+const KTABS=[['sheets','דפי עבודה ומבחנים'],['lesson','שיעור בכיתה'],['walls','מפות לקיר'],['app','בטלפון ובמחשב']];
+let ktab=null; try{ ktab=localStorage.getItem('atlas.ktab'); }catch(e){}
+function ktabs(box){ const S=[...box.children].filter(x=>x.tagName==='SECTION'&&x.dataset.ktab), have=KTABS.filter(([k])=>S.some(x=>x.dataset.ktab===k)); if(!have.length) return;
+  const on=have.some(([k])=>k===ktab)?ktab:have[0][0], bar=document.createElement('div'); bar.className='ktabs'; bar.setAttribute('role','tablist'); bar.setAttribute('aria-label','לכיתה ולהדפסה');
+  bar.innerHTML=have.map(([k,n])=>`<button type="button" role="tab" id="kt-${k}" data-ktab="${k}" aria-controls="kp-${k}" aria-selected="${k===on}" tabindex="${k===on?0:-1}">${n}</button>`).join('');
+  box.appendChild(bar);
+  have.forEach(([k])=>{ const p=document.createElement('div'); p.className='kpanel'; p.id='kp-'+k; p.setAttribute('role','tabpanel'); p.setAttribute('aria-labelledby','kt-'+k); p.hidden=k!==on;
+    S.filter(x=>x.dataset.ktab===k).sort((a,b)=>(+a.dataset.ko||9)-(+b.dataset.ko||9)).forEach(x=>p.appendChild(x)); box.appendChild(p); }); }
+function kpick(box,k,focus){ ktab=k; try{ localStorage.setItem('atlas.ktab',k); }catch(e){}
+  box.querySelectorAll('.ktabs [role=tab]').forEach(b=>{ const on=b.dataset.ktab===k; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1; if(on&&focus) b.focus(); });
+  box.querySelectorAll('.kpanel').forEach(p=>p.hidden=p.id!=='kp-'+k); box.scrollTop=0; }
+$('#klass').addEventListener('click',e=>{ const b=e.target.closest('.ktabs [data-ktab]'); if(!b) return; e.stopPropagation(); kpick(b.closest('.kbox'),b.dataset.ktab); },true);
+$('#klass').addEventListener('keydown',e=>{ const b=e.target.closest&&e.target.closest('.ktabs [role=tab]'); if(!b||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+  e.preventDefault(); const L=[...b.parentNode.children], i=L.indexOf(b), n=e.key==='Home'?0:e.key==='End'?L.length-1:(i+(e.key==='ArrowLeft'?1:-1)+L.length)%L.length; kpick(b.closest('.kbox'),L[n].dataset.ktab,true); });
+function showKlass(on){ const k=$('#klass'); if(on){ if(story&&playing){ heldAt=SLUG+':'+idx; pause(); } hideHint(); hidePop(); klassBack=document.activeElement; k.firstElementChild.innerHTML=klassHTML(); ktabs(k.firstElementChild); k.hidden=false; k.querySelector('[data-kx]').focus(); }
   else if(!k.hidden){ k.hidden=true; if(klassBack&&klassBack.focus) klassBack.focus(); } }
 $('#bClass').onclick=e=>{ e.stopPropagation(); $('.top').classList.remove('menu'); showKlass(true); };
 // a worksheet: in claude.ai the viewer is asked to save it (the page itself may not download); elsewhere the link opens the file
@@ -3830,7 +3885,7 @@ const TOUR=[
   [['.place.cur','#map'],'מקום על המפה','לוחצים על שם של מקום, ונפתח חלון: איך הוא נקרא בתרגום אונקלוס, איפה הוא היום ומה עוד קרה בו.'],
   [['#mapwrap .zoom'],'כלי המפה','התקרבות והתרחקות, חזרה לאירוע, מדידת מרחק בין שתי נקודות, השתקת הקולות, שכבות המפה וגודל הטקסט.'],
   [['#legend'],'מי הולך','לכל אחד צבע משלו, והשם שלו הולך לידו על המפה. לוחצים על שם במקרא, ורואים את כל הדרך שלו.'],
-  [['#bClass','#bMore'],'לכיתה','דפי עבודה להדפסה (גם בוורד), כרזה לכל פרשה ומפות לקיר, מצב הצגה למקרן, מבחנים, וגם התקנה בטלפון וקובץ גיבוי.','בתפריט הזה נמצא "לכיתה": דפי עבודה להדפסה (גם בוורד), כרזה לכל פרשה ומפות לקיר, מצב הצגה למקרן, מבחנים, וגם התקנה בטלפון וקובץ גיבוי.'],
+  [['#bClass','#bMore'],'לכיתה','דפי עבודה ומבחנים להדפסה (גם בוורד), מחולל דפי עבודה, שיעור לפי פרק, מצב הצגה למקרן, ומפות לקיר.','בתפריט הזה נמצא "לכיתה": דפי עבודה ומבחנים להדפסה (גם בוורד), מחולל דפי עבודה, שיעור לפי פרק, מצב הצגה למקרן, ומפות לקיר.'],
   [['#bHelp','#bMore'],'זהו','את הסיור הזה אפשר לפתוח שוב בכל זמן בכפתור הזה.','את הסיור הזה אפשר לפתוח שוב בכל זמן מהתפריט הזה, בכפתור "עזרה וסיור".']];
 let tourI=-1, tourBack=null;
 const tourEl=()=>{ for(let k=tourI;k>=0&&k<TOUR.length;){ for(const q of TOUR[k][0]){ const el=document.querySelector(q), r=el&&el.getBoundingClientRect(); if(r&&r.width>4&&r.height>4&&r.bottom>0&&r.top<innerHeight) return el; } return null; } return null; };
@@ -4621,23 +4676,24 @@ const PROG={
     4:['shemot',[['השעבוד, משה ויציאת מצרים',1,15],['המדבר, יתרו ועשרת הדיברות',16,23],['חטא העגל והמשכן',24,40]]],
     5:['ויקרא, במדבר ודברים'],6:['יהושע ושופטים']}}};
 const GR=['א','ב','ג','ד','ה','ו'];
-const CSS=`#klass .lsn-me{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0 4px;font-size:15px}
+const CSS=`#klass .lsn-me{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0 4px;font-size:16px}
 #klass .lsn-s{display:inline-flex;gap:4px;align-items:center}#klass .lsn-s b{margin-inline-end:2px}
 #klass .lsn-me .btn[aria-pressed=true],#klass .lsn-bks .btn[aria-pressed=true]{background:var(--ink);color:var(--leaf);border-color:var(--ink)}
-#klass .lsn-note{margin:6px 0 4px;font-size:15px;color:var(--muted)}
+#klass .lsn-note{margin:6px 0 4px;font-size:16px;color:var(--muted)}
 #klass .lsn-units,#klass .lsn-bks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 #klass .lsn-units small{opacity:.7;margin-inline-start:4px}
 #klass .lsn-ul{list-style:none;margin:6px 0;padding:0}#klass .lsn-ul li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
 #klass .lsn-ul li:last-child{border-bottom:0}#klass .lsn-ul .btn small{opacity:.7;margin-inline-start:4px}
-#klass .lsn-dl{font-size:14px;color:var(--muted)}#klass .lsn-dl a{color:var(--ink);font-weight:600}
+#klass .lsn-dl{font-size:15.5px;color:var(--muted);line-height:1.5}#klass .lsn-dl a{color:var(--ink);font-weight:600}
 #klass .lsn-ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;margin-top:8px}
-#klass .lsn-ch button{font:inherit;font-size:15px;padding:6px 0;border:1px solid var(--line);border-radius:6px;background:var(--leaf);color:var(--ink);cursor:pointer}
+#klass .lsn-ch button{font:inherit;font-size:16px;padding:6px 0;border:1px solid var(--line);border-radius:6px;background:var(--leaf);color:var(--ink);cursor:pointer}
 #klass .lsn-ch button.in{background:#f0dcae;border-color:#c79a4a;font-weight:700}
 #klass .lsn-ch button:hover,#klass .lsn-ch button:focus-visible{background:var(--ink);color:var(--leaf)}
 #lsn{position:fixed;z-index:65;top:clamp(56px,9vh,96px);inset-inline-start:clamp(12px,2.5vw,36px);width:min(460px,calc(100vw - 24px));box-sizing:border-box;
  max-height:calc(100dvh - 200px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px 22px 16px;
- box-shadow:0 10px 30px rgba(40,25,15,.28);font-size:calc(18px * var(--ts,1));line-height:1.45;animation:lsnin .35s ease-out}
-@keyframes lsnin{from{opacity:0;transform:translateY(-8px)}}
+ box-shadow:0 10px 30px rgba(40,25,15,.28);font-size:calc(18px * var(--ts,1));line-height:1.45;animation:lsnin .2s ease-out}
+@keyframes lsnin{from{opacity:0;transform:translateY(-6px)}}
+#lsn .lsn-wait{color:var(--muted);margin:4px 0 8px}
 #lsn .eyb{margin:0;font-size:.8em;color:var(--muted)}
 #lsn h2{margin:2px 0 10px;font-family:var(--display);font-size:1.6em;line-height:1.15}
 #lsn h3{margin:0 0 4px;font-size:1em}#lsn h3 small{font-weight:400;color:var(--muted)}
@@ -4650,16 +4706,19 @@ const CSS=`#klass .lsn-me{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:c
 @media (max-width:700px){#lsn{top:auto;bottom:10px;font-size:15px;padding:12px 16px;max-height:62dvh}#lsn h2{font-size:1.35em;margin-bottom:6px}#lsn li span{display:none}#lsn .lsn-q{margin:8px 0}}
 #lsnt{position:fixed;inset:0;z-index:72;background:rgba(30,20,14,.35);display:grid;place-items:center;padding:16px}
 #lsnt .kbox{position:relative;box-sizing:border-box;width:min(720px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--paperbg,var(--card));color:var(--ink);border:1px solid var(--sheet2l,#d8c095);border-radius:16px;
- box-shadow:6px 7px 0 -1px var(--sheet2,#ecdab5),0 18px 40px rgba(20,12,10,.35);padding:20px 22px 18px;font-size:16px;line-height:1.5}
+ box-shadow:6px 7px 0 -1px var(--sheet2,#ecdab5),0 18px 40px rgba(20,12,10,.35);padding:20px 22px 18px;font-size:17px;line-height:1.5}
 #lsnt .kx{position:absolute;top:10px;left:12px;border:0;background:none;font-size:20px;padding:4px 8px;cursor:pointer;color:var(--muted)}
 #lsnt .eyb{margin:0;font-size:14px;font-weight:700;color:var(--muted)}
 #lsnt h2{margin:0 0 8px;font-family:var(--display);font-size:28px;line-height:1.15}#lsnt h3{margin:16px 0 6px;font-family:var(--display);font-size:20px}
 #lsnt p{margin:0 0 6px}#lsnt ul{margin:0;padding-inline-start:1.2em}#lsnt li{margin:3px 0}
-#lsnt table{width:100%;border-collapse:collapse;font-size:15px}#lsnt th,#lsnt td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:start;vertical-align:top}
-#lsnt thead th{font-size:13px;color:var(--muted);font-weight:700}#lsnt tbody th{white-space:nowrap}#lsnt tbody th small{display:block;font-weight:400;color:var(--muted)}
+#lsnt table{width:100%;border-collapse:collapse;font-size:16px}#lsnt th,#lsnt td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:start;vertical-align:top}
+#lsnt thead th{font-size:14px;color:var(--muted);font-weight:700}#lsnt tbody th{white-space:nowrap}#lsnt tbody th small{display:block;font-weight:400;color:var(--muted)}
 #lsnt tr.off td,#lsnt tr.off th{color:var(--muted)}
+#klass .lsn-tbl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;margin:10px 0 6px;padding:12px 14px;border:1px solid #c79a4a;border-radius:12px;background:#f6e4c4}
+#klass .lsn-tbl b{font-family:var(--display);font-size:19px}#klass .lsn-tbl span{grid-column:1;font-size:16px;color:var(--muted);line-height:1.4}#klass .lsn-tbl .btn{grid-column:2;grid-row:1 / span 2;white-space:nowrap}
+@media (max-width:600px){#klass .lsn-tbl{grid-template-columns:1fr}#klass .lsn-tbl .btn{grid-column:1;grid-row:auto;justify-self:start}}
 #lsnt .lnk{font:inherit;border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;text-decoration-color:#c79a4a;text-underline-offset:3px;cursor:pointer;text-align:start}
-#lsnt .src{margin-top:12px;font-size:13px;color:var(--muted)}#lsnt .src a{color:inherit}
+#lsnt .src{margin-top:12px;font-size:14px;color:var(--muted)}#lsnt .src a{color:inherit}
 @media (max-width:600px){#lsnt .lpar{display:none}}
 @media (prefers-reduced-motion:reduce){#lsn{animation:none}}`;
 { const st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st); }
@@ -4679,13 +4738,13 @@ const SITE=window.claude?'https://atlas613.github.io/':'';
 const parsOf=(bk,a,z)=>tabsOf(bk).filter(t=>startCh(t)<=z&&endChT(t)>=a).map(t=>t.slug);
 function unitLinks(bk,a,z,k,g){ const lv=g<=2?'a-b':'c-d', L=x=>`<a href="${SITE}${x}" target="_blank" rel="noopener">`;
   const ws=parsOf(bk,a,z).map(s=>[s,((B.print||{})[s]||[]).find(w=>String(w.file).endsWith('-'+lv+'.pdf'))]).filter(x=>x[1]);
-  return `<span class="lsn-dl">מבחן ליחידה: ${L(`print/unit-${k}.pdf`)}PDF</a> · ${L(`print/unit-${k}.docx`)}Word</a> · ${L(`questions.html#u-${k}`)}השאלות במאגר</a>`
+  return `<span class="lsn-dl">מבחן ליחידה: ${L(`print/unit-${k}.pdf`)}PDF</a> · ${L(`print/unit-${k}.docx`)}Word</a> · ${L(`questions.html#u-${k}`)}שאלות במחולל דפי העבודה</a>`
    +(ws.length?` · דפי עבודה: ${ws.map(([s,w])=>`${L(w.file)}${esc((B.tabs.find(t=>t.slug===s)||{}).name||s)}</a>`).join(', ')}`:'')
    +` · למפת הקיר: ${L(`print/fill-${k}.pdf`)}מדבקות וכרטיסים</a> (${L(`print/fill-${k}.docx`)}Word</a>)`+'</span>'; }
 // 10.12.2026 (the thread "להכין מפת קיר שמתמלאת בשנה"; print/wall_fill.py): an empty map of the book for the classroom wall, that the
 // children fill unit by unit (the stickers and cards of each unit are by the unit, in unitLinks), and the teacher's filled map and guide
 function fillSec(bk){ if(bk!=='bereshit'&&bk!=='shemot') return ''; const L=(x,t)=>`<a class="btn" href="${SITE}print/fill-${bk}-${x}" target="_blank" rel="noopener">${t}</a>`;
-  return `<section class="lsn-k"><h3>מפת קיר שמתמלאת – ספר ${esc(bkName(bk))}</h3><p>מפה ריקה של הספר, לתלות בכיתה בתחילת השנה. ליד כל מקום מסגרת עם מספר, לפי הסדר בספר. אחרי כל יחידה הילדים מדביקים את המקומות החדשים, מציירים בטוש את הדרך ותולים מסביב את כרטיסי האירועים. המדבקות והכרטיסים של כל יחידה – למעלה, ליד היחידה, כשבוחרים זרם וכיתה.</p>
+  return `<section class="lsn-fill" data-ktab="walls" data-ko="2"><h3>מפת קיר שמתמלאת – ספר ${esc(bkName(bk))}</h3><p>מפה ריקה של הספר, לתלות בכיתה בתחילת השנה. ליד כל מקום מסגרת עם מספר, לפי הסדר בספר. אחרי כל יחידה הילדים מדביקים את המקומות החדשים, מציירים בטוש את הדרך ותולים מסביב את כרטיסי האירועים. המדבקות והכרטיסים של כל יחידה נמצאים בלשונית "שיעור בכיתה", ליד היחידה, כשבוחרים זרם וכיתה.</p>
     <div class="kdo">${L('wall.pdf','מפה ריקה <small>A2</small>')}${L('wall-a3.pdf','בשני דפי <small>A3</small>')}${L('wall-a4.pdf','בארבעה דפי <small>A4</small>')}${L('wall.docx','לעריכה <small>Word</small>')}${L('full.pdf','המפה המלאה, למורה')}${L('guide.pdf','מדריך למורה')}</div></section>`; }
 const ready=bk=>(B.books||[]).some(b=>b.key===bk&&b.ready);
 // the chapter an event ends in: "שמות ג, יג – ד, יז" -> 4
@@ -4706,16 +4765,26 @@ function shut(){ if(box){ box.remove(); box=null; goOn=null; removeEventListener
 function keys(e){ if(!box) return; const k=e.key;
   if(k==='Escape'){ e.preventDefault(); e.stopPropagation(); shut(); }
   else if(k==='Enter'||k===' '||k==='PageDown'||k==='ArrowLeft'||k==='ArrowDown'){ e.preventDefault(); e.stopPropagation(); if(goOn) goOn(); } }
-function lesson(bk,n,unitName){ if(typeof setPresent==='function'&&!present) setPresent(true); shut();
-  firstOf(bk,n,f=>{ if(!f) return;
-    before(f.slug,f.i,b=>{ const show=()=>open(bk,n,unitName,f,b);
-      if(b) openSet(b.slug,b.i,()=>setTimeout(show,350)); else openSet(f.slug,f.i,()=>setTimeout(show,350)); }); }); }
-function open(bk,n,unitName,f,b){ shut();
+// 11.12.2026 (Yonatan: the opener came up a little too late): the box is on the screen at once with its title, and is filled as soon as the
+// parashot are there; they are fetched together, and already when the teacher points at a unit or a chapter (warm)
+function warm(bk,n){ const T=tabsOf(bk); let k=T.findIndex(t=>endChT(t)>=n); if(k<0) k=T.length-1; const A=B.tabs.filter(t=>t.ready), a=k>=0?A.findIndex(t=>t.slug===T[k].slug):-1;
+  [a-1,a,a+1].forEach(j=>{ if(A[j]&&!dataset(A[j].slug)) loadSet(A[j].slug); }); }
+function head(bk,n,unitName){ shut();
+  box=document.createElement('div'); box.id='lsn'; box.setAttribute('role','dialog'); box.setAttribute('aria-labelledby','lsnh');
+  box.innerHTML=`<p class="eyb">פתיח לשיעור · ספר ${esc(bkName(bk))}</p><h2 id="lsnh">${unitName?esc(unitName)+' · ':''}פרק ${esc(hc(n))}</h2><p class="lsn-wait">רגע...</p><div class="lsn-do"><button class="btn sm" data-lx>סגירה</button></div>`;
+  (document.getElementById('app')||document.body).appendChild(box); place();
+  box.querySelector('[data-lx]').onclick=shut; addEventListener('keydown',keys,true); }
+function place(){ const h=document.getElementById('head'), r=h&&h.getBoundingClientRect(); if(box&&r&&innerWidth>700&&r.bottom>0&&r.bottom<innerHeight/2) box.style.top=Math.round(r.bottom+12)+'px'; }   // under the headline
+function lesson(bk,n,unitName){ if(typeof setPresent==='function'&&!present) setPresent(true); warm(bk,n); head(bk,n,unitName); const mine=box;
+  firstOf(bk,n,f=>{ if(!f||box!==mine) return;
+    before(f.slug,f.i,b=>{ if(box!==mine) return; const show=()=>{ if(box===mine) open(bk,n,unitName,f,b); };
+      if(b) openSet(b.slug,b.i,()=>requestAnimationFrame(show)); else openSet(f.slug,f.i,()=>requestAnimationFrame(show)); }); }); }
+function open(bk,n,unitName,f,b){
   const st=b&&dataset(b.slug), E=st?st.data.events:[], from=b?Math.max(0,b.i-2):0, last=b?E.slice(from,b.i+1):[];
   const nmOf=s=>(B.tabs.find(t=>t.slug===s)||{}).name||'';
   const otherBook=b&&bookOf(b.slug)!==bk, otherPar=b&&b.slug!==f.slug;
   const here=b?E[b.i]:null, nx=f.ev[f.i];
-  box=document.createElement('div'); box.id='lsn'; box.setAttribute('role','dialog'); box.setAttribute('aria-labelledby','lsnh');
+  if(!box) head(bk,n,unitName);
   box.innerHTML=`<p class="eyb">פתיח לשיעור · ספר ${esc(bkName(bk))}</p><h2 id="lsnh">${unitName?esc(unitName)+' · ':''}פרק ${esc(hc(n))}</h2>
     ${b?`<div class="lsn-was"><h3>איפה עצרנו?${otherBook?` <small>בסוף ספר ${esc(bkName(bookOf(b.slug)))}</small>`:otherPar?` <small>בפרשת ${esc(nmOf(b.slug))}</small>`:''}</h3>
       <ol>${last.map(e=>`<li><b>${esc(e.short||e.title)}</b><span>${esc(e.place||'')}</span></li>`).join('')}</ol></div>
@@ -4723,11 +4792,10 @@ function open(bk,n,unitName,f,b){ shut();
      :`<p class="lsn-here">פותחים את ספר ${esc(bkName(bk))}.</p>`}
     <p class="lsn-q">${b?'לאן עכשיו?':'איפה זה קורה?'} <span>מה יקרה בפרק ${esc(hc(n))}?</span></p>
     <div class="lsn-do"><button class="btn" data-lgo>${b?'ממשיכים':'מתחילים'} ▶</button><button class="btn sm" data-lx>סגירה</button></div>`;
-  (document.getElementById('app')||document.body).appendChild(box);
-  { const h=document.getElementById('head'), r=h&&h.getBoundingClientRect(); if(r&&innerWidth>700&&r.bottom>0&&r.bottom<innerHeight/2) box.style.top=Math.round(r.bottom+12)+'px'; }   // under the headline
+  place();
   goOn=()=>{ shut(); if(!b) return; if(b.slug===f.slug&&idx===b.i) go(f.i,{forward:true}); else openSet(f.slug,f.i); };
   box.querySelector('[data-lgo]').onclick=goOn; box.querySelector('[data-lx]').onclick=shut;
-  addEventListener('keydown',keys,true); box.querySelector('[data-lgo]').focus();
+  box.querySelector('[data-lgo]').focus();
   if(nx) box.dataset.next=nx.id; }
 
 // ---------------------------------------------------------------- in "לכיתה"
@@ -4740,14 +4808,17 @@ function sec(){ const bk=pick&&ready(pick)?pick:curBk(), P=me.s&&PROG[me.s], G=P
   if(G&&!G[1]) say=`<p class="lsn-note">בכיתה ${GR[me.g-1]}' ב${P.name} לומדים ${esc(G[0])}. באתר יש כרגע את ספרי בראשית ושמות.</p>`;
   else if(G) say=`<p class="lsn-note">בכיתה ${GR[me.g-1]}' ב${P.name} לומדים את ספר ${esc(bkName(G[0]))}. בוחרים יחידה או פרק:</p>
     <ul class="lsn-ul">${units.map(([u,a,z],i)=>`<li><button class="btn sm" data-lu="${a}" data-lb="${G[0]}" data-ln="${esc(u)}" title="פתיח לשיעור במקרן">${esc(u)} <small>${hc(a)}–${hc(z)}</small></button>${unitLinks(G[0],a,z,`${me.s}-${me.g}-${i+1}`,+me.g)}</li>`).join('')}</ul>
-    <p class="lsn-note">הכפתור פותח פתיח לשיעור במקרן. ליד כל יחידה: מבחן מוכן ברמה של הכיתה (שחור לבן, עם דף תשובות), השאלות שלה במאגר השאלות, דפי העבודה של הפרשות שבה, והמדבקות והכרטיסים שלה למפת הקיר.</p>`;
-  return `<section class="lsn-k"><div class="kh3"><h3>שיעור לפי פרק</h3><button class="btn sm" data-lt aria-haspopup="dialog">האתר ותוכנית הלימודים</button></div><p>בוחרים פרק, והמקרן מראה איפה עצרנו, איפה אנחנו במפה, ולאן ממשיכים.</p>
+    <p class="lsn-note">הכפתור פותח פתיח לשיעור במקרן. ליד כל יחידה: מבחן מוכן ברמה של הכיתה (שחור לבן, עם דף תשובות), השאלות שלה במחולל דפי העבודה, דפי העבודה של הפרשות שבה, והמדבקות והכרטיסים שלה למפת הקיר.</p>`;
+  return `<section class="lsn-k" data-ktab="lesson" data-ko="2"><h3>שיעור לפי פרק</h3><p>בוחרים פרק, והמקרן מראה איפה עצרנו, איפה אנחנו במפה, ולאן ממשיכים.</p>
+    <div class="lsn-tbl"><b>מה לומדים בכל כיתה?</b><span>טבלה של כל היחידות בבראשית ובשמות, בחמ"ד ובממלכתי, עם הפרקים והפרשות של כל יחידה באתר. לחיצה על יחידה פותחת פתיח לשיעור.</span><button class="btn" data-lt aria-haspopup="dialog">לטבלה</button></div>
     <div class="lsn-me"><span>התוכנית שלי:</span>${Object.keys(PROG).map(s=>`<span class="lsn-s"><b>${PROG[s].name}</b>${grades(s)}</span>`).join('')}</div>${say}
     ${books.length>1?`<p class="lsn-bks">${books.map(x=>`<button class="btn sm" data-lbk="${x.key}" aria-pressed="${x.key===bk}">${esc(x.name)}</button>`).join('')}</p>`:''}
     <div class="lsn-ch" role="group" aria-label="פרקי ספר ${esc(bkName(bk))}">${Array.from({length:L},(_,j)=>j+1).map(c=>`<button data-lc="${c}" data-lb="${bk}"${mark.has(c)?' class="in"':''} aria-label="פרק ${hc(c)}">${hc(c)}</button>`).join('')}</div></section>`; }
 const was=klassHTML;
 klassHTML=function(){ const h=was.apply(this,arguments), i=h.indexOf('<section'), add=sec()+fillSec(pick&&ready(pick)?pick:curBk()); return i<0?h+add:h.slice(0,i)+add+h.slice(i); };
 const K=document.getElementById('klass');
+if(K){ const w=e=>{ const t=e.target.closest&&e.target.closest('[data-lc],[data-lu]'); if(t&&K.contains(t)) warm(t.dataset.lb,+(t.dataset.lc||t.dataset.lu)); };
+  K.addEventListener('pointerover',w); K.addEventListener('focusin',w); }
 if(K) K.addEventListener('click',e=>{ const t=e.target.closest('[data-lc],[data-lu],[data-lg],[data-lbk],[data-lt]'); if(!t||!K.contains(t)) return;
   e.stopPropagation(); e.preventDefault();
   if(t.hasAttribute('data-lt')) return table(true);
@@ -4770,7 +4841,7 @@ function table(on){
     ?`<tr class="off"><th>${GR[g-1]}'</th><td colspan="3">${esc(G[0])} <small>(עוד לא באתר)</small></td></tr>`
     :G[1].map(([u,a,z],j)=>`<tr>${j?'':`<th rowspan="${G[1].length}">${GR[g-1]}'<small>${esc(bkName(G[0]))}</small></th>`}<td><button class="lnk" data-lu="${a}" data-lb="${G[0]}" data-ln="${esc(u)}">${esc(u)}</button></td><td>${hc(a)}–${hc(z)}</td><td class="lpar">${esc(parOf(G[0],a,z).join(', '))}</td></tr>`).join('')).join('');
   T.innerHTML=`<div class="kbox" role="dialog" aria-modal="true" aria-labelledby="lsnth"><button class="kx" data-ltx aria-label="סגירה">✕</button>
-    <p class="eyb">למורה</p><h2 id="lsnth">האתר ותוכנית הלימודים</h2>
+    <h2 id="lsnth">מה לומדים בכל כיתה, ואיפה זה באתר</h2>
     <p>בחמ"ד ובממלכתי לומדים את בראשית ושמות בכיתות א'–ד', ובאתר יש את כל הפרקים שלהם. בכיתה לומדים לפי פרקים לאורך כל השנה, ולכן אפשר להיכנס מכל פרק או יחידה. לוחצים על יחידה, והמקרן פותח בפתיח לשיעור.</p>
     ${Object.keys(PROG).map(s=>`<h3>${PROG[s].name}</h3><table class="lsnt"><thead><tr><th>כיתה</th><th>יחידה</th><th>פרקים</th><th class="lpar">פרשות</th></tr></thead><tbody>${rows(s)}</tbody></table>`).join('')}
     <h3>בכיתה</h3><ul><li><b>פתיח לשיעור:</b> כמה דקות בתחילת שיעור. איפה עצרנו, איפה אנחנו במפה, ולאן ממשיכים.</li>
