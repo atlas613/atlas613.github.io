@@ -814,7 +814,7 @@ path.land { --fk:0; } path.rel.r1 { --fk:1; } path.rel.r2 { --fk:2; } path.rel.r
 #klass .ktabs button:focus-visible { outline:2px solid #a8502f; outline-offset:-2px; }
 #klass .kpanel { display:grid; gap:18px; } #klass .kpanel[hidden] { display:none; }
 #klass .kdo a.btn { text-decoration:none; color:var(--ink); }
-/* the worksheet maker ("מחולל דפי עבודה", the teachers' question bank): a tool of its own, so it looks like one */
+/* "בונים דף לכיתה" (11.12.2026, Yonatan's name for the teachers' question bank: a worksheet, a test or a review sheet): a tool of its own, so it looks like one */
 #klass .kgen { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 16px; align-items:center; padding:16px 18px; border-radius:14px; color:#fff6e6;
   background:linear-gradient(135deg,#b25a35,#7e3a22); box-shadow:5px 6px 0 -1px #e3c99a, 0 8px 18px rgba(80,30,10,.22); }
 #klass .kgen svg { width:52px; height:58px; grid-row:1 / span 2; }
@@ -1268,7 +1268,7 @@ ul.seen { margin:0; padding-inline-start:22px; display:grid; gap:6px; font-size:
       <button class="btn ph-only" id="bLayersM">שכבות המפה</button>
       <button class="btn ph-only" id="bRulerM">מדידת מרחק</button>
       <button class="btn quizb" id="bQuiz" hidden title="מבחן על הפרשה: שאלות על המקומות, האירועים ורש״י">מבחן</button>
-      <button class="btn" id="bClass" aria-haspopup="dialog" title="לכיתה ולהדפסה: דפי עבודה ומבחנים, מחולל דפי עבודה, שיעור לפי פרק, מצב הצגה ומפות לקיר">לכיתה</button>
+      <button class="btn" id="bClass" aria-haspopup="dialog" title="לכיתה ולהדפסה: דפי עבודה ומבחנים, בונים דף לכיתה, שיעור לפי פרק, מצב הצגה ומפות לקיר">לכיתה</button>
       <button class="btn" id="bShow" aria-pressed="false" title="מצב הצגה למקרן: טקסט גדול, מסך נקי, ומעבר בחצים או בשלט מצגות">הצגה</button>
       <button class="btn" id="bHelp" aria-haspopup="dialog" aria-label="עזרה וסיור" title="עזרה: סיור קצר בכלים של האטלס"><span class="q">?</span><span class="hm">עזרה וסיור</span></button>
       <button class="btn ico" id="bFull" aria-pressed="false" aria-label="מסך מלא" title="מסך מלא" hidden><svg class="i-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="w">מסך מלא</span></button>
@@ -3845,7 +3845,7 @@ function klassHTML(){ const P=B.print||{}, nm=k=>(B.tabs.find(t=>t.slug===k)||{}
   ${!D.meta.book&&(B.cards||{})[SLUG]?`<section data-ktab="sheets" data-ko="2.5"><h3>כרטיסים לסידור</h3><p>כרטיסי האירועים של הפרשה לגזירה: מסדרים אותם לפי הסדר בפרשה, ובפס המקופל שבתחתית כל כרטיס בודקים את המספר בתור ואת הפרק והפסוק. אותם אירועים בכל הרמות, כך שכל הכיתה יכולה לסדר יחד. כל רמה גם בוורד.</p>${rows(B.cards[SLUG])}</section>`:''}
   ${!D.meta.book&&(B.cum||{})[SLUG]?`<section data-ktab="sheets" data-ko="3"><h3>מבחן מצטבר</h3><p>מבחן על הפרשה עם חזרה על הפרשות שלפניה בספר: שש שאלות על הפרשה, וארבע מפרשות קודמות. שלוש רמות לפי גיל, כל אחת גם בוורד.</p>${rows(B.cum[SLUG])}</section>`:''}
   <section class="kgen" data-ktab="sheets" data-ko="1"><svg viewBox="0 0 54 60" aria-hidden="true"><rect x="12" y="3" width="36" height="46" rx="3" fill="#e9c99a" transform="rotate(7 30 26)"/><rect x="5" y="8" width="36" height="46" rx="3" fill="#fff6e6"/><path d="M12 20h22M12 28h22M12 36h14" stroke="#b25a35" stroke-width="3.2" stroke-linecap="round"/><circle cx="40" cy="47" r="10" fill="#f2b84b"/><path d="M35.5 47l3.2 3.2 5.6-6.4" stroke="#5c2814" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h3>מחולל דפי עבודה <small>כ-2,000 שאלות</small></h3><p>בוחרים שאלות על בראשית ושמות – לפי פרשה או יחידת לימוד, לפי נושא ולפי כיתה – ומקבלים דף עבודה בוורד, עם דף תשובות.</p>
+    <h3>בונים דף לכיתה <small>כ-2,000 שאלות</small></h3><p>דף עבודה, מבחן או דף חזרה: בוחרים שאלות על בראשית ושמות – לפי פרשה או יחידת לימוד, לפי נושא ולפי כיתה – ומקבלים קובץ Word עם דף תשובות.</p>
     <a class="kgo" href="${window.claude?'https://atlas613.github.io/':''}questions.html${D.meta.book?'':'#'+esc(SLUG)}" target="_blank" rel="noopener">ליצירת דף ←</a></section>
   <section data-ktab="lesson" data-ko="1"><h3>בכיתה, על המקרן</h3><p>במצב הצגה הטקסט גדול, המסך נקי, ועוברים בחצים או בשלט מצגות.</p>
     <div class="kdo"><button class="btn" data-kdo="show">למצב הצגה</button>${quiz&&hasQuiz(SLUG)?'<button class="btn" data-kdo="quiz">מבחן על הפרשה</button>':''}${sef?'<button class="btn" data-kdo="sefer">מבחן על כל הספר</button>':''}<button class="btn" data-kdo="play">▶ מסע בפרשה</button></div></section>
@@ -3943,7 +3943,7 @@ const TOUR=[
   [['.place.cur','#map'],'מקום על המפה','לוחצים על שם של מקום, ונפתח חלון: איך הוא נקרא בתרגום אונקלוס, איפה הוא היום ומה עוד קרה בו.'],
   [['#mapwrap .zoom'],'כלי המפה','התקרבות והתרחקות, חזרה לאירוע, מדידת מרחק בין שתי נקודות, השתקת הקולות, שכבות המפה וגודל הטקסט.'],
   [['#legend'],'מי הולך','לכל אחד צבע משלו, והשם שלו הולך לידו על המפה. לוחצים על שם במקרא, ורואים את כל הדרך שלו.'],
-  [['#bClass','#bMore'],'לכיתה','דפי עבודה ומבחנים להדפסה (גם בוורד), מחולל דפי עבודה, שיעור לפי פרק, מצב הצגה למקרן, ומפות לקיר.','בתפריט הזה נמצא "לכיתה": דפי עבודה ומבחנים להדפסה (גם בוורד), מחולל דפי עבודה, שיעור לפי פרק, מצב הצגה למקרן, ומפות לקיר.'],
+  [['#bClass','#bMore'],'לכיתה','דפי עבודה ומבחנים להדפסה (גם בוורד), בונים דף לכיתה, שיעור לפי פרק, מצב הצגה למקרן, ומפות לקיר.','בתפריט הזה נמצא "לכיתה": דפי עבודה ומבחנים להדפסה (גם בוורד), בונים דף לכיתה, שיעור לפי פרק, מצב הצגה למקרן, ומפות לקיר.'],
   [['#bHelp','#bMore'],'זהו','את הסיור הזה אפשר לפתוח שוב בכל זמן בכפתור הזה.','את הסיור הזה אפשר לפתוח שוב בכל זמן מהתפריט הזה, בכפתור "עזרה וסיור".']];
 let tourI=-1, tourBack=null;
 const tourEl=()=>{ for(let k=tourI;k>=0&&k<TOUR.length;){ for(const q of TOUR[k][0]){ const el=document.querySelector(q), r=el&&el.getBoundingClientRect(); if(r&&r.width>4&&r.height>4&&r.bottom>0&&r.top<innerHeight) return el; } return null; } return null; };
@@ -4797,7 +4797,7 @@ const SITE=window.claude?'https://atlas613.github.io/':'';
 const parsOf=(bk,a,z)=>tabsOf(bk).filter(t=>startCh(t)<=z&&endChT(t)>=a).map(t=>t.slug);
 function unitLinks(bk,a,z,k,g){ const lv=g<=2?'a-b':'c-d', L=x=>`<a href="${SITE}${x}" target="_blank" rel="noopener">`;
   const ws=parsOf(bk,a,z).map(s=>[s,((B.print||{})[s]||[]).find(w=>String(w.file).endsWith('-'+lv+'.pdf'))]).filter(x=>x[1]);
-  return `<span class="lsn-dl">מבחן ליחידה: ${L(`print/unit-${k}.pdf`)}PDF</a> · ${L(`print/unit-${k}.docx`)}Word</a> · ${L(`questions.html#u-${k}`)}שאלות במחולל דפי העבודה</a>`
+  return `<span class="lsn-dl">מבחן ליחידה: ${L(`print/unit-${k}.pdf`)}PDF</a> · ${L(`print/unit-${k}.docx`)}Word</a> · ${L(`questions.html#u-${k}`)}שאלות ב"בונים דף לכיתה"</a>`
    +(ws.length?` · דפי עבודה: ${ws.map(([s,w])=>`${L(w.file)}${esc((B.tabs.find(t=>t.slug===s)||{}).name||s)}</a>`).join(', ')}`:'')
    +` · למפת הקיר: ${L(`print/fill-${k}.pdf`)}מדבקות וכרטיסים</a> (${L(`print/fill-${k}.docx`)}Word</a>)`+'</span>'; }
 // 10.12.2026 (the thread "להכין מפת קיר שמתמלאת בשנה"; print/wall_fill.py): an empty map of the book for the classroom wall, that the
@@ -4867,7 +4867,7 @@ function sec(){ const bk=pick&&ready(pick)?pick:curBk(), P=me.s&&PROG[me.s], G=P
   if(G&&!G[1]) say=`<p class="lsn-note">בכיתה ${GR[me.g-1]}' ב${P.name} לומדים ${esc(G[0])}. באתר יש כרגע את ספרי בראשית ושמות.</p>`;
   else if(G) say=`<p class="lsn-note">בכיתה ${GR[me.g-1]}' ב${P.name} לומדים את ספר ${esc(bkName(G[0]))}. בוחרים יחידה או פרק:</p>
     <ul class="lsn-ul">${units.map(([u,a,z],i)=>`<li><button class="btn sm" data-lu="${a}" data-lb="${G[0]}" data-ln="${esc(u)}" title="פתיח לשיעור במקרן">${esc(u)} <small>${hc(a)}–${hc(z)}</small></button>${unitLinks(G[0],a,z,`${me.s}-${me.g}-${i+1}`,+me.g)}</li>`).join('')}</ul>
-    <p class="lsn-note">הכפתור פותח פתיח לשיעור במקרן. ליד כל יחידה: מבחן מוכן ברמה של הכיתה (שחור לבן, עם דף תשובות), השאלות שלה במחולל דפי העבודה, דפי העבודה של הפרשות שבה, והמדבקות והכרטיסים שלה למפת הקיר.</p>`;
+    <p class="lsn-note">הכפתור פותח פתיח לשיעור במקרן. ליד כל יחידה: מבחן מוכן ברמה של הכיתה (שחור לבן, עם דף תשובות), השאלות שלה ב"בונים דף לכיתה", דפי העבודה של הפרשות שבה, והמדבקות והכרטיסים שלה למפת הקיר.</p>`;
   return `<section class="lsn-k" data-ktab="lesson" data-ko="2"><h3>שיעור לפי פרק</h3><p>בוחרים פרק, והמקרן מראה איפה עצרנו, איפה אנחנו במפה, ולאן ממשיכים.</p>
     <div class="lsn-tbl"><b>מה לומדים בכל כיתה?</b><span>טבלה של כל היחידות בבראשית ובשמות, בחמ"ד ובממלכתי, עם הפרקים והפרשות של כל יחידה באתר. לחיצה על יחידה פותחת פתיח לשיעור.</span><button class="btn" data-lt aria-haspopup="dialog">לטבלה</button></div>
     <div class="lsn-me"><span>התוכנית שלי:</span>${Object.keys(PROG).map(s=>`<span class="lsn-s"><b>${PROG[s].name}</b>${grades(s)}</span>`).join('')}</div>${say}
