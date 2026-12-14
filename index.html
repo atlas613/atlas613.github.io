@@ -1255,11 +1255,20 @@ ul.seen { margin:0; padding-inline-start:22px; display:grid; gap:6px; font-size:
   .ui2 #pslot.show { animation:none; }
   #ripple circle { opacity:.5; } #ripple circle:nth-child(1) { transform:scale(.3); } #ripple circle:nth-child(2) { transform:scale(.6); opacity:.32; } #ripple circle:nth-child(3) { transform:scale(.9); opacity:.16; }
 }
-/* 14.12.2026 (Yonatan): a cleaner top bar. The book and "הספר כולו" stay put while only the parashot scroll; the tabs of the event on the
+/* 14.12.2026 (Yonatan): a cleaner top bar. The book, "הספר כולו" and one button that opens the parashot (#parm, like the books); the tabs of the event on the
    right edge of the map (#rail) get a colour; "סקירה" and "שנים" are tabs of their own lower on that edge (#rail2), in another colour;
    "מבחן" is a small button under the closing diamond of the timeline. On a phone the three stay in the ⋯ menu. */
 #tabs { overflow:visible; }
-#tabs .ptl { display:flex; align-items:center; gap:3px; flex:1 1 auto; min-width:0; overflow-x:auto; scrollbar-width:thin; padding-block:2px; }
+.tab.pk { font-family:var(--display); font-weight:700; border-color:var(--line); background:var(--card); display:inline-flex; align-items:center; gap:5px; }
+.tab.pk i { font-style:normal; font-size:.8em; color:var(--muted); }
+#tabs .tab.pk.on { background:var(--ink); color:var(--card); border-color:var(--ink); } .tab.pk.on i { color:inherit; opacity:.75; }
+.tab.pk[aria-expanded="true"] { box-shadow:0 0 0 2px var(--abram); }
+#parm { position:fixed; z-index:60; max-width:calc(100vw - 16px); background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px; box-shadow:0 10px 30px rgba(60,40,20,.25); }
+#parm[hidden] { display:none; }
+#parm .pg { display:grid; grid-template-columns:repeat(2, minmax(118px, auto)); gap:4px; }
+#parm .tab { text-align:start; padding:5px 12px; font-size:16px; }
+#parm .tab:hover:not(:disabled):not([aria-current]), #parm .tab:focus-visible { background:var(--bar); border-color:var(--line); }
+#parm .soon { display:block; margin:6px 4px 0; font-size:13px; color:var(--muted); }
 #rail .rt { background:#f6e0cf; border-color:#d6a283; color:#86361c; }
 #rail .rt:hover { background:#f0cfb8; }
 #rail .rt.on { background:var(--card); color:var(--abram); border-color:var(--abram); }
@@ -1274,7 +1283,7 @@ ul.seen { margin:0; padding-inline-start:22px; display:grid; gap:6px; font-size:
 .ages .r.wn { display:block; } .ages .r.wn b { display:block; font-size:18px; line-height:1.25; max-width:230px; }
 .ages .av { font-size:12.5px; font-weight:600; color:var(--muted); }
 @media (max-width:900px){ #rail2 { display:none; } }
-@media (min-width:901px) and (max-width:1300px){ #tabs .bkw, .ui2 .modes > #bFull .w { display:none; } #tabs .sep { margin-inline:4px; } .ui2 .top { gap:8px; } }   /* room for the parashot */
+@media (min-width:901px) and (max-width:1000px){ .ui2 .modes > #bFull .w { display:none; } }   /* room on a small screen */
 /* 11.12.2026: the titles in Suez One; it has one weight, so no made-up bold */
 html .top h1, html .hl h2, html .ui2 #ptitle .pfirst b, html .ui2 .dhead b, html .ui2 .rhead b, html #klass h2, html #klass h3, html #kteach h2, html #worldchip b, html .tab.bk, html .seenh, html .yrc .yrh b, html #lsn h2, html #lsn .lsn-q, html #lsnt h2, html .aq-invite h3 { font-family:var(--head); font-weight:400; font-synthesis:none; }
 </style>
@@ -3707,7 +3716,7 @@ function openNow(slug,st,i){ if(i&&typeof i==='object'){ const k=st.data.events.
   renderTabs(curBk());
   buildLayer(); buildTimeline(); paintProg();
   $('#legL').innerHTML=D.lines.map(([k,n,c])=>`<li data-w="${k}" style="--c:${c}"><span class="sw" style="background:${c}"></span>${esc(n)}</li>`).join('')+LEGFIX; $$('#legL li[data-layer]').forEach(li=>li.hidden=layersOff.has(li.dataset.layer)); bindLegendPaths();
-  $$('#tabs .tab').forEach(b=>{ if(b.dataset.slug===slug){ b.setAttribute('aria-current','page'); if(b.scrollIntoView) b.scrollIntoView({block:'nearest',inline:'nearest'}); } else b.removeAttribute('aria-current'); });
+  $$('#tabs .tab').forEach(b=>{ if(b.dataset.slug===slug){ b.setAttribute('aria-current','page'); if(b.scrollIntoView) b.scrollIntoView({block:'nearest',inline:'nearest'}); } else b.removeAttribute('aria-current'); }); parLabel();
   $('#h1p').innerHTML=D.meta.book?`ספר ${esc(bookName())}`:`<span class="bk">ספר ${esc(bookName())} · </span>פרשת ${esc(D.meta.parasha)}`;   // the name of the atlas is for the whole Torah; the book is the line under it
   $('#bOver').title=D.meta.book?'כל הספר במבט אחד: המסלולים של כל הפרשות, ורשימת הפרשות':'כל המסלולים של הפרשה במבט אחד, ורשימת כל האירועים';   // 1.12.2026 (Yonatan): it had no description
   try{ if(location.hash.slice(1)!==slug) location.hash=slug; }catch(e){}
@@ -3730,11 +3739,26 @@ function markWeek(){ const w=weekOf(), ws=w?w.slugs:[]; $$('#tabs .tab[data-slug
 let tabsBk=null;
 function renderTabs(bk){ if(tabsBk===bk) return; tabsBk=bk; const T=B.tabs.filter(t=>t.book===bk), soon=T.some(t=>!t.ready), many=(B.books||[]).filter(x=>x.ready).length>1;
   $('#tabs').innerHTML=(many?`<button class="tab bk" id="bBook" aria-haspopup="true" aria-expanded="false" title="החומשים"><span class="bkw">ספר </span>${esc(bookName(bk))}<i aria-hidden="true">▾</i></button>`:'')+
-    `<button class="tab all" data-slug="${bookHome(bk)}">הספר כולו</button><span class="sep"></span><div class="ptl">`+T.map(t=>`<button class="tab" data-slug="${t.slug}"${t.ready?'':' disabled title="הפרשה עוד לא נבנתה באטלס"'}>${esc(t.name)}</button>`).join('')+(soon?'<span class="soon">הפרשות האפורות עוד בבנייה</span>':'')+'</div>';
-  $$('#tabs .tab[data-slug]').forEach(b=>b.onclick=()=>openSet(b.dataset.slug));
+    `<button class="tab all" data-slug="${bookHome(bk)}">הספר כולו</button><span class="sep"></span>`+
+    `<button class="tab pk" id="bPar" aria-haspopup="true" aria-expanded="false" title="הפרשות של הספר"><span id="bParL">פרשה</span><i aria-hidden="true">▾</i></button>`+
+    `<div id="parm" role="menu" aria-label="הפרשות של ספר ${esc(bookName(bk))}" hidden><div class="pg">`+T.map(t=>`<button class="tab" role="menuitem" data-slug="${t.slug}"${t.ready?'':' disabled title="הפרשה עוד לא נבנתה באטלס"'}>${esc(t.name)}</button>`).join('')+'</div>'+(soon?'<span class="soon">הפרשות האפורות עוד בבנייה</span>':'')+'</div>';
+  $$('#tabs .tab[data-slug]').forEach(b=>b.onclick=()=>{ parMenu(false); openSet(b.dataset.slug); });
   const bb=$('#bBook'); if(bb) bb.onclick=e=>{ e.stopPropagation(); bookMenu(); };
-  markWeek(); markTabs(); const pl=$('#tabs .ptl'); if(pl){ pl.onscroll=tabFade; requestAnimationFrame(tabFade); } }
-function tabFade(){ const pl=$('#tabs .ptl'); if(pl) plFade(pl); }   // 14.12.2026: a parasha cut by the edge of its row fades out there
+  $('#bPar').onclick=e=>{ e.stopPropagation(); bookMenu(false); parMenu(); };
+  $('#parm').addEventListener('keydown',e=>{ const bs=[...$('#parm').querySelectorAll('button:not(:disabled)')], at=bs.indexOf(document.activeElement);
+    if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); parMenu(false); }
+    else if(/^Arrow/.test(e.key)){ e.preventDefault(); const d=e.key==='ArrowDown'?2:e.key==='ArrowUp'?-2:e.key==='ArrowLeft'?1:-1; bs[(at+d+bs.length)%bs.length].focus(); }
+    else if(e.key==='Tab') parMenu(false); });
+  markWeek(); markTabs(); parLabel(); }
+// 14.12.2026 (Yonatan): the parashot open from one button, like the books, so that the top bar is really clear. The page opens on the
+// parasha of the week (boot). The button says the parasha on screen; the menu marks it, and the parasha of the week.
+function parLabel(){ const l=$('#bParL'), b=$('#bPar'); if(!l||!D) return; const on=!D.meta.book; l.textContent=on?'פרשת '+D.meta.parasha:'בחירת פרשה'; b.classList.toggle('on',on); }
+function parMenu(on){ const m=$('#parm'), b=$('#bPar'); if(!m||!b) return; if(on===undefined) on=m.hidden;
+  if(!on){ if(!m.hidden){ m.hidden=true; b.setAttribute('aria-expanded','false'); if(m.contains(document.activeElement)) b.focus(); } return; }
+  const r=b.getBoundingClientRect(); m.style.top=Math.round(r.bottom+6)+'px'; m.hidden=false; m.style.right=Math.round(Math.max(8,Math.min(innerWidth-r.right,innerWidth-m.offsetWidth-8)))+'px'; b.setAttribute('aria-expanded','true');
+  (m.querySelector('[aria-current]')||m.querySelector('.week')||m.querySelector('button:not(:disabled)')).focus(); }
+document.addEventListener('click',e=>{ if(!e.target.closest('#parm')&&!e.target.closest('#bPar')) parMenu(false); });
+addEventListener('resize',()=>parMenu(false));
 function bookMenu(on){ const m=$('#bookm'), b=$('#bBook'); if(on===undefined) on=m.hidden; if(!on||!b){ if(!m.hidden){ m.hidden=true; if(b){ b.setAttribute('aria-expanded','false'); if(m.contains(document.activeElement)) b.focus(); } } return; }
   const w=weekOf(), wb=w&&w.slugs.some(hasSet)?bookOf(w.slugs.find(hasSet)):null, cur=curBk();
   m.innerHTML=(B.books||[]).map(x=>`<button role="menuitem" data-bk="${x.key}"${x.ready?'':' disabled'}${x.key===cur?' aria-current="true"':''}><b>ספר ${esc(x.name)}</b>`+
@@ -3863,7 +3887,7 @@ function setPW(px,save){ const sp=$('#split');
 const setBarH=()=>app.style.setProperty('--barh',$('#bar').offsetHeight+'px');   // a narrow screen: the folded-away card leaves the map the screen above the timeline
 if(window.ResizeObserver) new ResizeObserver(setBarH).observe($('#bar'));
 // the open parasha stays in sight in the row of tabs: also once the letters have come (they widen the tabs) and when the window changes
-{ const tabSeen=()=>{ const t=$('#tabs .tab[aria-current="page"]'); if(t&&t.scrollIntoView) t.scrollIntoView({block:'nearest',inline:'nearest'}); tabFade(); };
+{ const tabSeen=()=>{ const t=$('#tabs .tab[aria-current="page"]'); if(t&&t.scrollIntoView) t.scrollIntoView({block:'nearest',inline:'nearest'}); };
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>requestAnimationFrame(tabSeen)); let tq=0; addEventListener('resize',()=>{ cancelAnimationFrame(tq); tq=requestAnimationFrame(tabSeen); }); }
 { const zm=$('#mapwrap .zoom'); if(zm&&window.ResizeObserver) new ResizeObserver(()=>{ if(zm.offsetWidth) app.style.setProperty('--zoomw',zm.offsetWidth+'px'); }).observe(zm); }   // the scale stands beside the tools
 function setPanel(open){ app.classList.toggle('nopanel',!open); const b=$('#bPanel'), n=$('#bPanelN'), t=open?'הסתרת הכרטיס':'הצגת הכרטיס';
