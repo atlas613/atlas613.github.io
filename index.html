@@ -3400,9 +3400,14 @@ async function goStop(kind,opt){ opt=opt||{}; clearPath(); unOffer(); const id=+
 const words=s=>s.trim().split(/\s+/).length;
 function dwellMs(e){ let ms=Math.max(4200,1800+300*(words(e.title)+words(e.key.text))+140*words(SCL[e.id]||'')); if(explain) ms+=380*words(e.summary); if(D.meta.book) ms*=1.3; return ms*tempo(); }   // the whole book: a whole parasha at each stop, so a longer stay (Yonatan, 26.11)   // time to read what is on screen
 function resetProg(){ const b=$('#prog i'); b.style.transition='none'; b.style.transform='scaleX(0)'; }
-function dwell(ms,id){ const b=$('#prog i'); resetProg(); void b.offsetWidth; b.style.transition=`transform ${ms}ms linear`; b.style.transform='scaleX(1)'; return sleep(ms,id); }
+async function dwell(ms,id){ const b=$('#prog i');
+  for(;;){ resetProg(); if(!(await fsHold(id))) return false;          // the full-screen note first (14.12)
+    void b.offsetWidth; b.style.transition=`transform ${ms}ms linear`; b.style.transform='scaleX(1)';
+    const r=await Promise.race([sleep(ms,id),new Promise(res=>{ fsWake=()=>res('fs'); })]); fsWake=null;
+    if(r!=='fs') return r;                                             // the stay is over (or paused, or the viewer moved on)
+    if(id!==run) return false; } }                                    // the full screen came in the middle: the stop was under the note, so its stay starts again after it
 async function play(mode){ playing=true; $('#post').hidden=false; unOffer(); sync();
-  if(mode==='start'){ if(hasStops()){ if(!(await goStop('open'))) return; } else if(!(await go(idx,{jump:true,live:true}))) return; }
+  if(mode==='start'){ if(!(await fsHold(run))) return; if(hasStops()){ if(!(await goStop('open'))) return; } else if(!(await go(idx,{jump:true,live:true}))) return; }
   while(story&&playing){ const id=run;
     if(stn==='close'){ finish(); return; }
     let ms=stn==='open'?stopMs():dwellMs(EV[idx]); if(!stn&&picAt) ms=Math.max(ms,picAt-performance.now()+picLook(EV[idx]));   // the picture came late: time to see it too
@@ -3433,7 +3438,8 @@ function sync(){ const b=$('#bPlay'); b.setAttribute('aria-pressed',story&&playi
   if(UI2){ b.textContent=story&&playing?'⏸ ידני':(ended()?'▶ מההתחלה':(story&&!stn&&heldAt===SLUG+':'+idx?'▶ המשך המסע':'▶ מסע'));   // 22.11: the two ways are "מסע" and "ידני"
     b.title=story&&playing?'עוצרים את המסע, וממשיכים בין התחנות בלחיצה':'המפה עוברת לבד מתחנה לתחנה'; return; } b.textContent=!story?(leftStory?'▶ חזרה למסע':'▶ מסע'):(playing?'⏸ השהיה':(ended()?'▶ מההתחלה':'▶ המשך')); }
 function againStory(){ idx=0; stn=null; play('start'); }
-function startJourney(){ if(UI2&&!story) mapMode(); if(fsOK&&!fsEl()){ fsNo=false; setFull(true); } heldAt=null; if(!playing){ playing=true; sync(); } return storyNav(0); }
+function startJourney(){ if(UI2&&!story) mapMode(); if(fsOK&&!fsEl()){ fsNo=false; setFull(true); } heldAt=null; if(!playing){ playing=true; sync(); }
+  const id=run; return fsHold(id).then(ok=>{ if(ok&&playing) return storyNav(0); }); }
 function togglePlay(){ if(UI2){ if(!story) mapMode(); if(playing){ heldAt=SLUG+':'+idx; return pause(); } if(stn==='open'&&!D.meta.book) return startJourney(); if(fsOK&&!fsEl()){ fsNo=false; setFull(true); } if(ended()) return againStory(); renderPost(); return play('resume'); }
   if(!story) return enterStory(); if(playing) return pause(); if(ended()) return againStory(); play('resume'); }
 const OVERPTS=()=>{ const r=EV.filter(e=>!isWorld(e)); return (r.length?r:EV).flatMap(placePts); };
@@ -3459,11 +3465,16 @@ const fsOK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
 let fsAuto=false;                                     // (no longer ends anything: since 21.11 the full screen is the default in every mode)
 let fsNo=false;                                       // the viewer left the full screen: it comes back only when asked (the button, F, a journey)
 function setFull(on){ try{ const r=document.documentElement; let q=null;
-    if(on&&!fsEl()) q=r.requestFullscreen?r.requestFullscreen({navigationUI:'hide'}):(r.webkitRequestFullscreen&&r.webkitRequestFullscreen());
+    if(on&&!fsEl()){ fsAt=performance.now(); q=r.requestFullscreen?r.requestFullscreen({navigationUI:'hide'}):(r.webkitRequestFullscreen&&r.webkitRequestFullscreen()); }
     else if(!on&&fsEl()) q=document.exitFullscreen?document.exitFullscreen():(document.webkitExitFullscreen&&document.webkitExitFullscreen());
-    if(q&&q.catch) q.catch(()=>{ fsAuto=false; }); }catch(e){ fsAuto=false; } }
+    if(q&&q.catch) q.catch(()=>{ fsAuto=false; if(!fsEl()) fsAt=0; }); }catch(e){ fsAuto=false; if(!fsEl()) fsAt=0; } }
 let fsWas=false;
-function syncFull(){ const on=!!fsEl(), b=$('#bFull'), t=on?'יציאה ממסך מלא':'מסך מלא'; b.setAttribute('aria-pressed',on); b.title=t; b.setAttribute('aria-label',t); b.querySelector('.w').textContent=t; const x=$('#bFullX'); if(x) x.hidden=!on; if(!on) fsAuto=false; if(fsWas&&!on) fsNo=true; fsWas=on; }
+// 14.12 (Yonatan): on entering the full screen the browser shows "press Esc to exit" over the top of the page for a few seconds;
+// the journey waits until it is gone, so that no stop is spent under it (fsAt: when the full screen came, or was asked for)
+const FS_NOTE=4000; let fsAt=0, fsWake=null;
+const fsLeft=()=>fsAt?fsAt+FS_NOTE-performance.now():0;
+function fsHold(id){ const w=fsLeft(); return w>0?sleep(w,id):Promise.resolve(id===run); }
+function syncFull(){ const on=!!fsEl(); if(on&&!fsWas){ fsAt=performance.now(); if(fsWake) fsWake(); } if(!on) fsAt=0; const b=$('#bFull'), t=on?'יציאה ממסך מלא':'מסך מלא'; b.setAttribute('aria-pressed',on); b.title=t; b.setAttribute('aria-label',t); b.querySelector('.w').textContent=t; const x=$('#bFullX'); if(x) x.hidden=!on; if(!on) fsAuto=false; if(fsWas&&!on) fsNo=true; fsWas=on; }
 function fsFirst(e){ if(!fsOK||fsNo||fsEl()) return; if(e.type==='keydown'&&(e.key==='Escape'||e.key==='Tab'||e.ctrlKey||e.metaKey||e.altKey||/^(Shift|Control|Alt|Meta|CapsLock)$/.test(e.key))) return;
   if(e.target&&e.target.closest&&e.target.closest('#bFull,#bFullX,a[href]')) return; setFull(true); }
 document.addEventListener('click',fsFirst,true); document.addEventListener('keydown',fsFirst,true);
