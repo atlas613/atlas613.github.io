@@ -611,7 +611,7 @@ path.land { --fk:0; } path.rel.r1 { --fk:1; } path.rel.r2 { --fk:2; } path.rel.r
 .route { fill:none; stroke-width:calc(var(--inv,1) * 5px); stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; transition:opacity .6s; pointer-events:none; }
 .route.kings { stroke-width:calc(var(--inv,1) * 4px); }
 .route { stroke:var(--c, var(--abram)); opacity:0; }   /* a road of a later event waits unseen (its round end would show as a dot) */
-.route.past { stroke-dashoffset:0; opacity:.3; }
+.route.past { stroke-dashoffset:0; opacity:0; }   /* 14.12.2026 (Yonatan): only the route of the event now shows; a road already walked fades away */
 .route.now { stroke-dashoffset:0; opacity:1; }
 #map.overview .route { stroke-dashoffset:0; opacity:.9; }
 #trav .td { stroke:#fbf3e2; stroke-width:3px; }
