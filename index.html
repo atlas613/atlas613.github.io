@@ -816,18 +816,39 @@ figure.ark figcaption { font-size:14px; color:var(--muted); text-align:center; }
 #klass .ktabs button:focus-visible { outline:2px solid #a8502f; outline-offset:-2px; }
 #klass .kpanel { display:grid; gap:18px; } #klass .kpanel[hidden] { display:none; }
 #klass .kdo a.btn { text-decoration:none; color:var(--ink); }
-/* "בונים דף לכיתה" (11.12.2026, Yonatan's name for the teachers' question bank: a worksheet, a test or a review sheet): a tool of its own, so it looks like one */
-#klass .kgen { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 16px; align-items:center; padding:16px 18px; border-radius:14px; color:#fff6e6;
-  background:linear-gradient(135deg,#b25a35,#7e3a22); box-shadow:5px 6px 0 -1px #e3c99a, 0 8px 18px rgba(80,30,10,.22); }
-#klass .kgen svg { width:52px; height:58px; grid-row:1 / span 2; }
-#klass .kgen h3 { margin:0; color:#fff6e6; font-size:24px; } #klass .kgen h3 small { font-family:var(--body); font-size:14px; font-weight:700; background:#f2b84b; color:#5c2814; border-radius:999px; padding:2px 9px; margin-inline-start:8px; vertical-align:3px; }
-#klass .kgen p { grid-column:2; color:#f8e8cf; font-size:16.5px; }
-#klass .kgen .kgo { grid-column:3; grid-row:1 / span 2; background:#fff6e6; color:#7e3a22; border-radius:999px; padding:11px 20px; font-weight:800; font-size:18px; text-decoration:none; white-space:nowrap; box-shadow:0 3px 0 #5c2814; }
-#klass .kgen .kgo:hover { background:#fff; } #klass .kgen .kgo:focus-visible { outline:3px solid #f2b84b; outline-offset:2px; }
+/* "בונים דף לכיתה" (11.12.2026, Yonatan's name for the teachers' question bank: a worksheet, a test or a review sheet): a tool of its own, so it looks like one.
+   15.12.2026 (his words: it should stay an attractive, beautiful button, maybe with stars): one big link above the tabs, twinkling stars, it lifts under the mouse */
+#klass .kgen { margin-bottom:2px; }
+#klass .kga { position:relative; overflow:hidden; isolation:isolate; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:2px 16px; align-items:center; padding:16px 20px; border-radius:16px; color:#fff6e6; text-decoration:none;
+  background:radial-gradient(120% 140% at 100% 0%,#d9793f 0%,#b25a35 38%,#7e3a22 100%); box-shadow:5px 6px 0 -1px #e3c99a, 0 8px 18px rgba(80,30,10,.25); transition:transform .18s, box-shadow .18s; }
+#klass .kga::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(105deg,transparent 35%,rgba(255,240,200,.28) 50%,transparent 65%); transform:translateX(120%); transition:transform .7s; }
+#klass .kga:hover { transform:translateY(-2px); box-shadow:5px 8px 0 -1px #e3c99a, 0 12px 24px rgba(80,30,10,.3); } #klass .kga:hover::after { transform:translateX(-120%); }
+#klass .kga:focus-visible { outline:3px solid #f2b84b; outline-offset:3px; }
+#klass .kga svg { width:52px; height:58px; grid-row:1 / span 2; filter:drop-shadow(0 2px 2px rgba(60,20,5,.3)); }
+#klass .kgt { font-family:var(--head); font-weight:400; font-synthesis:none; font-size:26px; line-height:1.15; }
+#klass .kgt small { font-family:var(--body); font-size:14px; font-weight:700; background:#ffc94d; color:#5c2814; border-radius:999px; padding:2px 10px; margin-inline-start:8px; vertical-align:4px; white-space:nowrap; }
+#klass .kgs { grid-column:2; color:#fbe9cf; font-size:17px; font-weight:500; line-height:1.4; }
+#klass .kgb { grid-column:3; grid-row:1 / span 2; background:#fff8ea; color:#7e3a22; border-radius:999px; padding:11px 20px; font-weight:800; font-size:18px; white-space:nowrap; box-shadow:0 3px 0 #5c2814; }
+#klass .kga:hover .kgb { background:#fff; }
+#klass .ksky { position:absolute; inset:0; z-index:-1; pointer-events:none; }
+#klass .kstar { position:absolute; left:var(--x); top:var(--y); width:var(--z); height:var(--z); background:#ffe7ae; opacity:.85; filter:drop-shadow(0 0 3px rgba(255,220,140,.8)); transform:translate(-50%,-50%);
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%); animation:ktw 2.8s ease-in-out var(--d) infinite; }
+@keyframes ktw { 0%,100% { opacity:.4; transform:translate(-50%,-50%) scale(.65) rotate(0); } 50% { opacity:1; transform:translate(-50%,-50%) scale(1.1) rotate(25deg); } }
+@media (prefers-reduced-motion:reduce){ #klass .kstar { animation:none; } #klass .kga, #klass .kga::after { transition:none; } }
+/* 15.12.2026: the printed sheets, one small tile for each age (no description of what is in it) */
+#klass p.kn { font-size:16px; color:var(--muted); margin:-2px 0 8px; }
+#klass .ws.lv { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#klass .ws.lv li { display:flex; flex-direction:column; align-items:stretch; gap:8px; padding:10px; }
+#klass .ws.lv b { font-size:18px; display:flex; align-items:center; flex-wrap:wrap; gap:2px 6px; }
+#klass .ws.lv .kdl { display:grid; gap:6px; } #klass .ws.lv .kdl a { min-width:0; }
+#klass .knik { font-family:var(--body); font-size:12.5px; font-weight:700; background:#f6e4c4; color:#7e3a22; border:1px solid #e0c08a; border-radius:999px; padding:0 8px; }
+#klass .wall b { grid-row:1 / span 2; }
 #klass .kteachb { display:inline-flex; align-items:center; gap:7px; font-weight:700; background:#f6e4c4; border-color:#c79a4a; }
 #klass .kteachb span { display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:#a8502f; color:#fff6e6; font:700 14px/1 Georgia,serif; font-style:italic; }
 @media (max-width:600px){ #klass .ktabs { top:-18px; margin:0 -14px; padding:4px 14px 0; } #klass .ktabs button { font-size:16px; padding:8px 9px 7px; }
-  #klass .kgen { grid-template-columns:auto minmax(0,1fr); padding:14px; } #klass .kgen svg { width:40px; height:46px; grid-row:auto; } #klass .kgen p { grid-column:1 / -1; } #klass .kgen .kgo { grid-column:1 / -1; grid-row:auto; text-align:center; margin-top:6px; } }
+  #klass .kga { grid-template-columns:auto minmax(0,1fr); padding:14px; } #klass .kga svg { width:40px; height:46px; grid-row:auto; } #klass .kgt { font-size:23px; } #klass .kgs { grid-column:1 / -1; } #klass .kgb { grid-column:1 / -1; grid-row:auto; text-align:center; margin-top:8px; }
+  #klass .ws.lv { grid-template-columns:1fr; } #klass .ws.lv li { gap:6px; } #klass .ws.lv .kdl { display:flex; } #klass .ws.lv .kdl a { flex:1; }
+  #klass .kh3 { flex-wrap:wrap; } #klass .kteachb { white-space:nowrap; } }
 #kteach { position:fixed; inset:0; z-index:71; background:rgba(30,20,14,.35); display:grid; place-items:center; padding:16px; }
 #kteach[hidden] { display:none; }
 #kteach .kbox { position:relative; box-sizing:border-box; width:min(560px,100%); max-height:calc(100dvh - 32px); overflow:auto; background:var(--paperbg,var(--card)); color:var(--ink); border:1px solid var(--sheet2l,#d8c095); border-radius:16px;
@@ -3935,27 +3956,34 @@ function klassHTML(){ const P=B.print||{}, nm=k=>(B.tabs.find(t=>t.slug===k)||{}
   // 26.11: a poster for every parasha (first, in its own parasha), the printed test on all the book, and the quiz on all the book
   const pos=!D.meta.book&&(B.posters||{})[SLUG], walls=(pos?[Object.assign({pos:1},pos)]:[]).concat(gen?B.wall||[]:[]), sef=seferQuiz();
   const dl=(f,n,t,b64)=>`<a class="btn" href="${esc(f)}" data-kname="${esc(n||'')}"${b64?` data-kb64="${esc(b64)}"`:''} target="_blank" rel="noopener">${t}</a>`;      // 22.11: each sheet also in Word, to edit
-  const ws=k=>rows(P[k]), rows=L=>`<ul class="ws">${L.map(w=>`<li><b>${esc(w.age)}</b><span>${esc(w.say)}</span><div class="kdl">${dl(w.file,w.name,'להדפסה <small>PDF</small>')}${w.doc?dl(w.doc,w.dname,'לעריכה <small>Word</small>',w.doc64):''}</div></li>`).join('')}</ul>`;
+  // 15.12.2026 (Yonatan: what is on every sheet was too much to read, the teachers open the file and see): one tile for each age and its two files, nothing else;
+  // only the vowelled level says so, in a small tag
+  const nik=w=>/ניקוד/.test(w.say||'')?' <small class="knik">מנוקד</small>':'';
+  const rows=L=>`<ul class="ws lv">${L.map(w=>`<li><b>${esc(w.age)}${nik(w)}</b><div class="kdl">${dl(w.file,w.name,'להדפסה <small>PDF</small>')}${w.doc?dl(w.doc,w.dname,'לעריכה <small>Word</small>',w.doc64):''}</div></li>`).join('')}</ul>`, ws=k=>rows(P[k]);
   const name=D.meta.book?'':nm(SLUG);
+  // 15.12.2026: "בונים דף לכיתה" stands above the tabs, a bright button with stars; the printed sheets are split: ready worksheets, and tests
+  const stars=[[4,22,18,0],[13,76,11,1.1],[24,12,9,.5],[36,84,13,1.7],[50,14,8,2.3],[58,82,10,.3],[71,20,12,1.9],[86,80,16,.8],[96,24,10,1.4],[90,50,7,2.0],[44,52,7,2.6]]
+    .map(([x,y,z,d])=>`<i class="kstar" style="--x:${x}%;--y:${y}%;--z:${z}px;--d:${d}s"></i>`).join('');
   return `<button class="kx" data-kx aria-label="סגירה">✕</button><p class="eyb">${name?'פרשת '+esc(name):'ספר '+esc(bookName())}</p><h2 id="kh">לכיתה ולהדפסה</h2>
-  <section data-ktab="sheets" data-ko="2"><div class="kh3"><h3>דפי עבודה</h3><button class="btn sm kteachb" data-kteach aria-haspopup="dialog"><span aria-hidden="true">i</span>הערות למורה על הדפים</button></div>${here?`<p>שלושה דפים לפי גיל. ${(P[SLUG][0]||{}).garb?'בכל דף ציור של הכהן הגדול, ובו הבגדים שהפרשה מספרת עליהם.':(P[SLUG][0]||{}).plan?'בכל דף תוכנית המשכן מלמעלה, והכלים שהפרשה מספרת עליהם.':(P[SLUG][0]||{}).mount?'בכל דף מפה קצרה של הפרשה, ו"מפת ההר": מי היה איפה בהר סיני.':'בכל דף מפה של הפרשה וכמה ערים של היום להתמצאות.'} כל דף גם בוורד, כדי לשנות ולהוסיף.</p>${ws(SLUG)}`
-    :`<p>${name?`לפרשת ${esc(name)} עוד אין דפי עבודה.`:'לכל פרשה שלושה דפים לפי גיל, להדפסה ולעריכה בוורד. בוחרים פרשה:'}</p>${other.length?`<p class="other kgo">${other.map(k=>`<button class="btn sm" data-kgo="${k}">${esc(nm(k))}</button>`).join('')}</p>`:''}`}</section>
-  ${!D.meta.book&&(B.cards||{})[SLUG]?`<section data-ktab="sheets" data-ko="2.5"><h3>כרטיסים לסידור</h3><p>כרטיסי האירועים של הפרשה לגזירה: מסדרים אותם לפי הסדר בפרשה, ובפס המקופל שבתחתית כל כרטיס בודקים את המספר בתור ואת הפרק והפסוק. אותם אירועים בכל הרמות, כך שכל הכיתה יכולה לסדר יחד. כל רמה גם בוורד.</p>${rows(B.cards[SLUG])}</section>`:''}
-  ${!D.meta.book&&(B.cum||{})[SLUG]?`<section data-ktab="sheets" data-ko="3"><h3>מבחן מצטבר</h3><p>מבחן על הפרשה עם חזרה על הפרשות שלפניה בספר: שש שאלות על הפרשה, וארבע מפרשות קודמות. שלוש רמות לפי גיל, כל אחת גם בוורד.</p>${rows(B.cum[SLUG])}</section>`:''}
-  <section class="kgen" data-ktab="sheets" data-ko="1"><svg viewBox="0 0 54 60" aria-hidden="true"><rect x="12" y="3" width="36" height="46" rx="3" fill="#e9c99a" transform="rotate(7 30 26)"/><rect x="5" y="8" width="36" height="46" rx="3" fill="#fff6e6"/><path d="M12 20h22M12 28h22M12 36h14" stroke="#b25a35" stroke-width="3.2" stroke-linecap="round"/><circle cx="40" cy="47" r="10" fill="#f2b84b"/><path d="M35.5 47l3.2 3.2 5.6-6.4" stroke="#5c2814" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h3>בונים דף לכיתה <small>כ-2,000 שאלות</small></h3><p>דף עבודה, מבחן או דף חזרה: בוחרים שאלות על בראשית ושמות – לפי פרשה או יחידת לימוד, לפי נושא ולפי כיתה – ומקבלים קובץ Word עם דף תשובות.</p>
-    <a class="kgo" href="${window.claude?'https://atlas613.github.io/':''}questions.html${D.meta.book?'':'#'+esc(SLUG)}" target="_blank" rel="noopener">ליצירת דף ←</a></section>
+  <section class="kgen"><a class="kga" href="${window.claude?'https://atlas613.github.io/':''}questions.html${D.meta.book?'':'#'+esc(SLUG)}" target="_blank" rel="noopener"><span class="ksky" aria-hidden="true">${stars}</span>
+    <svg viewBox="0 0 54 60" aria-hidden="true"><rect x="12" y="3" width="36" height="46" rx="3" fill="#f0d29f" transform="rotate(7 30 26)"/><rect x="5" y="8" width="36" height="46" rx="3" fill="#fff8ea"/><path d="M12 20h22M12 28h22M12 36h14" stroke="#b25a35" stroke-width="3.2" stroke-linecap="round"/><path d="M40 33l2.6 6.4 6.4 2.6-6.4 2.6L40 51l-2.6-6.4-6.4-2.6 6.4-2.6z" fill="#ffc94d" stroke="#7e3a22" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    <span class="kgt">בונים דף לכיתה <small>כ-2,000 שאלות</small></span><span class="kgs">דף עבודה, מבחן או דף חזרה – מהשאלות שבוחרים</span><span class="kgb">ליצירת דף ←</span></a></section>
+  <section data-ktab="sheets" data-ko="1"><div class="kh3"><h3>${D.meta.book?'דפי עבודה לכל פרשה':'דף עבודה על הפרשה'}</h3><button class="btn sm kteachb" data-kteach aria-haspopup="dialog"><span aria-hidden="true">i</span>הערות למורה על הדפים</button></div>${here?ws(SLUG)
+    :`<p>${name?`לפרשת ${esc(name)} עוד אין דפי עבודה.`:'בוחרים פרשה:'}</p>${other.length?`<p class="other kgo">${other.map(k=>`<button class="btn sm" data-kgo="${k}">${esc(nm(k))}</button>`).join('')}</p>`:''}`}</section>
+  ${!D.meta.book&&(B.cards||{})[SLUG]?`<section data-ktab="sheets" data-ko="2"><h3>כרטיסים לסידור</h3><p class="kn">גוזרים את כרטיסי האירועים ומסדרים לפי הסדר בפרשה. הבדיקה בפס המקופל שבתחתית הכרטיס.</p>${rows(B.cards[SLUG])}</section>`:''}
+  ${!D.meta.book&&(B.cum||{})[SLUG]?`<section data-ktab="tests" data-ko="1"><h3>מבחן מצטבר</h3><p class="kn">על הפרשה, ועוד כמה שאלות על הפרשות שלפניה.</p>${rows(B.cum[SLUG])}</section>`:''}
   <section data-ktab="lesson" data-ko="1"><h3>בכיתה, על המקרן</h3><p>במצב הצגה הטקסט גדול, המסך נקי, ועוברים בחצים או בשלט מצגות.</p>
     <div class="kdo"><button class="btn" data-kdo="show">למצב הצגה</button>${quiz&&hasQuiz(SLUG)?'<button class="btn" data-kdo="quiz">מבחן על הפרשה</button>':''}${sef?'<button class="btn" data-kdo="sefer">מבחן על כל הספר</button>':''}<button class="btn" data-kdo="play">▶ מסע בפרשה</button></div></section>
-  ${gen&&(B.exam||[]).length?`<section data-ktab="sheets" data-ko="4"><h3>מבחן על כל ספר בראשית, להדפסה</h3><p>שלוש רמות לפי גיל, כל אחת גם בוורד${(B.review||[]).length?', ולכל רמה גם דף חזרה לפני המבחן':''}.</p>${rows(B.exam)}${(B.review||[]).length?`<h4>דף חזרה למבחן</h4>${rows(B.review)}`:''}</section>`:''}
-  ${walls.length?`<section data-ktab="walls" data-ko="1"><h3>מפות לתלייה על הקיר</h3><p>מפות גדולות. אפשר להדפיס בבית דפוס בגודל מלא, או בבית על דף רגיל (בהדפסה לבחור "התאם לגודל הדף"). אפשר לבחור את המתאימה לכיתה. כל מפה גם בוורד: המפה בתמונה, וכל המילים אפשר לשנות.${D.meta.book&&Object.keys(B.posters||{}).some(k=>bookOf(k)===bk)?' לכל פרשה יש גם כרזה משלה, והיא כאן כשפותחים את הפרשה.':''}</p>
-    <ul class="ws wall">${walls.map(w=>`<li${w.pos?' class="pos"':''}>${w.thumb?`<img src="${w.thumb}" alt="">`:'<i></i>'}<b>${esc(w.title)} <small>${esc(w.size)}</small></b><span>${esc(w.say)}</span><div class="kdl">${dl(w.file,w.name,'להדפסה <small>PDF</small>')}${w.doc?dl(w.doc,w.dname,'לעריכה <small>Word</small>'):''}</div></li>`).join('')}</ul></section>`:''}
+  ${gen&&(B.exam||[]).length?`<section data-ktab="tests" data-ko="2"><h3>מבחן על כל ספר בראשית</h3>${rows(B.exam)}</section>`:''}
+  ${gen&&(B.exam||[]).length&&(B.review||[]).length?`<section data-ktab="tests" data-ko="3"><h3>דף חזרה לפני המבחן על הספר</h3>${rows(B.review)}</section>`:''}
+  ${walls.length?`<section data-ktab="walls" data-ko="1"><h3>מפות לתלייה על הקיר</h3><p class="kn">מדפיסים גדול בבית דפוס, או על דף רגיל ב"התאם לגודל הדף". כל מפה גם בוורד.${D.meta.book&&Object.keys(B.posters||{}).some(k=>bookOf(k)===bk)?' לכל פרשה גם כרזה משלה, כאן כשפותחים את הפרשה.':''}</p>
+    <ul class="ws wall">${walls.map(w=>`<li${w.pos?' class="pos"':''}>${w.thumb?`<img src="${w.thumb}" alt="">`:'<i></i>'}<b>${esc(w.title)} <small>${esc(w.size)}</small></b><div class="kdl">${dl(w.file,w.name,'להדפסה <small>PDF</small>')}${w.doc?dl(w.doc,w.dname,'לעריכה <small>Word</small>'):''}</div></li>`).join('')}</ul></section>`:''}
   ${window.claude?'':`<section class="kapp" data-ktab="app" data-ko="1"><h3>בטלפון ובמחשב</h3><p>אפשר להתקין את האטלס כמו אפליקציה, והוא נפתח גם בלי רשת. ההתקדמות, ההגדרות והאלבום של מצב ילדים נשמרים רק במכשיר הזה. קובץ גיבוי שומר אותם, ומחזיר אותם גם במכשיר אחר.</p>
     <div class="kdo"><button class="btn" data-kapp="install">התקנה</button><button class="btn" data-kapp="save">שמירת קובץ גיבוי</button><button class="btn" data-kapp="load">החזרה מקובץ גיבוי</button><input type="file" accept=".json,application/json" data-kfile hidden></div><p class="kmsg" aria-live="polite"></p></section>`}`; }
 let klassBack=null;
 // 11.12.2026 (Yonatan: "לכיתה" got crowded, put each thing in a tab): every section names its tab (data-ktab) and its place in it (data-ko);
 // the sections of build/lesson.js too. The tab chosen last opens the next time (localStorage atlas.ktab).
-const KTABS=[['sheets','דפי עבודה ומבחנים'],['lesson','שיעור בכיתה'],['walls','מפות לקיר'],['app','בטלפון ובמחשב']];
+const KTABS=[['sheets','דפי עבודה מוכנים'],['tests','מבחנים'],['lesson','שיעור בכיתה'],['walls','מפות לקיר'],['app','בטלפון ובמחשב']];
 let ktab=null; try{ ktab=localStorage.getItem('atlas.ktab'); }catch(e){}
 function ktabs(box){ const S=[...box.children].filter(x=>x.tagName==='SECTION'&&x.dataset.ktab), have=KTABS.filter(([k])=>S.some(x=>x.dataset.ktab===k)); if(!have.length) return;
   const on=have.some(([k])=>k===ktab)?ktab:have[0][0], bar=document.createElement('div'); bar.className='ktabs'; bar.setAttribute('role','tablist'); bar.setAttribute('aria-label','לכיתה ולהדפסה');
@@ -4901,7 +4929,7 @@ function unitLinks(bk,a,z,k,g){ const lv=g<=2?'a-b':'c-d', L=x=>`<a href="${SITE
 // 10.12.2026 (the thread "להכין מפת קיר שמתמלאת בשנה"; print/wall_fill.py): an empty map of the book for the classroom wall, that the
 // children fill unit by unit (the stickers and cards of each unit are by the unit, in unitLinks), and the teacher's filled map and guide
 function fillSec(bk){ if(bk!=='bereshit'&&bk!=='shemot') return ''; const L=(x,t)=>`<a class="btn" href="${SITE}print/fill-${bk}-${x}" target="_blank" rel="noopener">${t}</a>`;
-  return `<section class="lsn-fill" data-ktab="walls" data-ko="2"><h3>מפת קיר שמתמלאת – ספר ${esc(bkName(bk))}</h3><p>מפה ריקה של הספר, לתלות בכיתה בתחילת השנה. ליד כל מקום מסגרת עם מספר, לפי הסדר בספר. אחרי כל יחידה הילדים מדביקים את המקומות החדשים, מציירים בטוש את הדרך ותולים מסביב את כרטיסי האירועים. המדבקות והכרטיסים של כל יחידה נמצאים בלשונית "שיעור בכיתה", ליד היחידה, כשבוחרים זרם וכיתה.</p>
+  return `<section class="lsn-fill" data-ktab="walls" data-ko="2"><h3>מפת קיר שמתמלאת – ספר ${esc(bkName(bk))}</h3><p class="kn">מפה ריקה לתלייה בתחילת השנה. אחרי כל יחידה מדביקים את המקומות החדשים ומציירים את הדרך. המדבקות והכרטיסים של כל יחידה בלשונית "שיעור בכיתה".</p>
     <div class="kdo">${L('wall.pdf','מפה ריקה <small>A2</small>')}${L('wall-a3.pdf','בשני דפי <small>A3</small>')}${L('wall-a4.pdf','בארבעה דפי <small>A4</small>')}${L('wall.docx','לעריכה <small>Word</small>')}${L('full.pdf','המפה המלאה, למורה')}${L('guide.pdf','מדריך למורה')}</div></section>`; }
 const ready=bk=>(B.books||[]).some(b=>b.key===bk&&b.ready);
 // the chapter an event ends in: "שמות ג, יג – ד, יז" -> 4
