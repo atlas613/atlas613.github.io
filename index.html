@@ -786,7 +786,7 @@ figure.ark figcaption { font-size:14px; color:var(--muted); text-align:center; }
 .gl:hover, .gl:focus-visible { background:rgba(168,78,51,.12); }
 #klass { position:fixed; inset:0; z-index:70; background:rgba(30,20,14,.45); display:grid; place-items:center; padding:16px; }
 #klass[hidden] { display:none; }
-#klass .kbox { position:relative; box-sizing:border-box; width:min(700px,100%); max-height:calc(100dvh - 32px); overflow:auto; background:var(--paperbg,var(--card)); color:var(--ink); border:1px solid var(--sheet2l,#d8c095); border-radius:16px;
+#klass .kbox { position:relative; box-sizing:border-box; width:min(700px,100%); height:min(860px,calc(100dvh - 32px)); align-content:start; grid-auto-rows:max-content; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; background:var(--paperbg,var(--card)); color:var(--ink); border:1px solid var(--sheet2l,#d8c095); border-radius:16px;
   box-shadow:6px 7px 0 -1px var(--sheet2,#ecdab5), 0 18px 40px rgba(20,12,10,.35); padding:20px 22px 18px; display:grid; gap:14px; }
 #klass .kx { position:absolute; top:10px; left:12px; border:0; background:none; font-size:20px; padding:4px 8px; cursor:pointer; color:var(--muted); }
 #klass .eyb { margin:0; font-size:15px; font-weight:700; color:var(--muted); letter-spacing:.02em; }
@@ -3983,6 +3983,8 @@ function klassHTML(){ const P=B.print||{}, nm=k=>(B.tabs.find(t=>t.slug===k)||{}
 let klassBack=null;
 // 11.12.2026 (Yonatan: "לכיתה" got crowded, put each thing in a tab): every section names its tab (data-ktab) and its place in it (data-ko);
 // the sections of build/lesson.js too. The tab chosen last opens the next time (localStorage atlas.ktab).
+// 17.12.2026 (Yonatan: the window jumped up and down with each tab's length): the box has one fixed height and scrolls inside;
+// a new tab keeps the tab bar where it was (top of the box if it was stuck there).
 const KTABS=[['sheets','דפי עבודה מוכנים'],['tests','מבחנים'],['lesson','שיעור בכיתה'],['walls','מפות לקיר'],['app','בטלפון ובמחשב']];
 let ktab=null; try{ ktab=localStorage.getItem('atlas.ktab'); }catch(e){}
 function ktabs(box){ const S=[...box.children].filter(x=>x.tagName==='SECTION'&&x.dataset.ktab), have=KTABS.filter(([k])=>S.some(x=>x.dataset.ktab===k)); if(!have.length) return;
@@ -3993,7 +3995,8 @@ function ktabs(box){ const S=[...box.children].filter(x=>x.tagName==='SECTION'&&
     S.filter(x=>x.dataset.ktab===k).sort((a,b)=>(+a.dataset.ko||9)-(+b.dataset.ko||9)).forEach(x=>p.appendChild(x)); box.appendChild(p); }); }
 function kpick(box,k,focus){ ktab=k; try{ localStorage.setItem('atlas.ktab',k); }catch(e){}
   box.querySelectorAll('.ktabs [role=tab]').forEach(b=>{ const on=b.dataset.ktab===k; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1; if(on&&focus) b.focus(); });
-  box.querySelectorAll('.kpanel').forEach(p=>p.hidden=p.id!=='kp-'+k); box.scrollTop=0; }
+  const bar=box.querySelector('.ktabs'); bar.style.position='static'; const stuck=bar.offsetTop+20; bar.style.position='';
+  box.querySelectorAll('.kpanel').forEach(p=>p.hidden=p.id!=='kp-'+k); box.scrollTop=Math.min(box.scrollTop,stuck); }
 $('#klass').addEventListener('click',e=>{ const b=e.target.closest('.ktabs [data-ktab]'); if(!b) return; e.stopPropagation(); kpick(b.closest('.kbox'),b.dataset.ktab); },true);
 $('#klass').addEventListener('keydown',e=>{ const b=e.target.closest&&e.target.closest('.ktabs [role=tab]'); if(!b||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
   e.preventDefault(); const L=[...b.parentNode.children], i=L.indexOf(b), n=e.key==='Home'?0:e.key==='End'?L.length-1:(i+(e.key==='ArrowLeft'?1:-1)+L.length)%L.length; kpick(b.closest('.kbox'),L[n].dataset.ktab,true); });
