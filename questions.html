@@ -15,7 +15,8 @@
    COLOUR and TYPE: the atlas's paper, ink and red-brown; Frank Ruhl Libre for titles, IBM Plex Sans Hebrew for the rest (17.12.2026, as the atlas).
    LAYOUT: filters on top, one column of cards, a fixed tray at the bottom. */
 :root{color-scheme:light dark;--bg:light-dark(#f3e6cb,#1d1612);--card:light-dark(#fffaf0,#2a211b);--ink:light-dark(#2a1d18,#f1e4cc);
- --muted:light-dark(#5a4739,#bba68c);--ink2:light-dark(#47362b,#e0cfb4);
+ /* 17.12.2026: no grey text – --muted and --ink2 are the ink colour */
+ --muted:light-dark(#2a1d18,#f1e4cc);--ink2:light-dark(#2a1d18,#f1e4cc);
  --head:"Frank Ruhl Libre","Noto Serif Hebrew",serif;--body:"IBM Plex Sans Hebrew","Arial Hebrew",Arial,sans-serif;--line:light-dark(#d8c39c,#4a3b2f);--acc:light-dark(#a84e33,#e08a68);--sel:light-dark(#f6dcc9,#4a2c20);--bar:light-dark(#ead9b6,#2f251e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
