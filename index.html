@@ -5061,7 +5061,7 @@ atlasAfterBoot(function(){
 (function(){
 const SITE='https://atlas613.github.io/';
 const CSS=`
-#app.tellhid #hl .t h2:not(.tellq),#app.tellhid #hl .k q.key,#app.tellhid #hl .k .src,#app.tellhid #hl .ex{display:none}
+#app.tellhid #hl .t h2:not(.tellq),#app.tellhid #hl .k q.key,#app.tellhid #hl .k .src,#app.tellhid #hl .ex,#app.tellhid #hl .k .chip.tm .say{display:none}
 #hl .tellq{display:none}#app.tellhid #hl .tellq{display:block;color:var(--accent,#a84e33)}
 #app.tellhid #ptitle>:not(.tellbox),#app.tellhid #pslot .pag,#app.tellhid #rail,#app.tellhid #ptabs{display:none!important}
 #ptitle .tellbox{display:none}#app.tellhid #ptitle .tellbox{display:block}
@@ -5096,6 +5096,7 @@ function hidden(){ return active()&&!seen.has(here()); }
 function bigClass(){ try{ const m=JSON.parse(localStorage.getItem('atlas.lesson')||'{}'); return +m.g>=5; }catch(e){ return false; } }
 function decorate(){ const on=hidden(); app.classList.toggle('tellhid',on); app.classList.toggle('telling',tell);
   const b=$('#bTell'); if(b) b.setAttribute('aria-pressed',String(tell));
+  const tc=$('#hl .chip.tm'); if(tc){ if(on&&tc.title){ tc.dataset.tt=tc.title; tc.removeAttribute('title'); } else if(!on&&tc.dataset.tt){ tc.title=tc.dataset.tt; delete tc.dataset.tt; } }   // the time's words tell what happened
   if(!active()) return;
   const t=$('#hl .t'); if(t&&!t.querySelector('.tellq')) t.insertAdjacentHTML('beforeend','<h2 class="tellq">מה קרה כאן?</h2>');
   const pt=$('#ptitle'); if(pt&&!pt.querySelector('.tellbox')) pt.insertAdjacentHTML('afterbegin',`<div class="tellbox"><p class="tq">הכיתה מספרת</p>`+
