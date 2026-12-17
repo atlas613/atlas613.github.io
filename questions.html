@@ -7,82 +7,88 @@
 <link rel="icon" type="image/svg+xml" href="https://atlas613.github.io/icon.svg">
 <meta name="claude:search" content="בונים דף לכיתה – דף עבודה, מבחן או דף חזרה: מאגר שאלות על פרשות השבוע, מחולק לנושאים ולכיתות. המורה מסנן, מסמן שאלות, מעתיק אותן לוורד או מוריד קובץ Word עם דף תשובות. דף בגוני נייר וחום, כמו כרטיסיית שאלות.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@400;500;600;700&family=Noto+Serif+Hebrew:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Noto+Serif+Hebrew:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a teacher's working tool, calm and exact, in the voice of the atlas "בדרכי אבותינו".
    IDEA: a box of question cards: tabs for parashot, dividers for topics, cards you pull out into your own sheet.
    PICTURE: the cards themselves, with a tray at the bottom that fills as you choose.
-   COLOUR and TYPE: the atlas's paper, ink and red-brown; Frank Ruhl Libre for titles, Assistant for text.
+   COLOUR and TYPE: the atlas's paper, ink and red-brown; Frank Ruhl Libre for titles, IBM Plex Sans Hebrew for the rest (17.12.2026, as the atlas).
    LAYOUT: filters on top, one column of cards, a fixed tray at the bottom. */
 :root{color-scheme:light dark;--bg:light-dark(#f3e6cb,#1d1612);--card:light-dark(#fffaf0,#2a211b);--ink:light-dark(#2a1d18,#f1e4cc);
- --muted:light-dark(#6b5647,#bba68c);--line:light-dark(#d8c39c,#4a3b2f);--acc:light-dark(#a84e33,#e08a68);--sel:light-dark(#f6dcc9,#4a2c20);--bar:light-dark(#ead9b6,#2f251e)}
+ --muted:light-dark(#5a4739,#bba68c);--ink2:light-dark(#47362b,#e0cfb4);
+ --head:"Frank Ruhl Libre","Noto Serif Hebrew",serif;--body:"IBM Plex Sans Hebrew","Arial Hebrew",Arial,sans-serif;--line:light-dark(#d8c39c,#4a3b2f);--acc:light-dark(#a84e33,#e08a68);--sel:light-dark(#f6dcc9,#4a2c20);--bar:light-dark(#ead9b6,#2f251e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Rubik","Arial Hebrew",Arial,sans-serif;overflow-x:clip;padding-bottom:120px}
-h1,h2{font-family:"Suez One","Noto Serif Hebrew",serif;font-weight:400;font-synthesis:none;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip;padding-bottom:120px}
+h1,h2{font-family:var(--head);font-weight:700;font-synthesis:none;line-height:1.1;margin:0}h1{font-weight:900}
 .wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
 header{padding:28px 0 10px}
 h1{font-size:clamp(30px,5vw,44px)}
-.lead{color:var(--muted);margin:8px 0 14px;max-width:62ch}
-.kick{margin:0 0 4px;color:var(--acc);font-weight:700;font-size:16px}
-.lead a{color:var(--acc);font-weight:600}
+.kick{margin:0 0 4px;color:var(--acc);font-weight:700;font-size:16px}.kick a{color:inherit}
+/* 17.12.2026 (Yonatan: too much text at the top and the bottom of the page): three short steps instead of a paragraph */
+.steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 16px;padding:0;font-size:17px;font-weight:600;counter-reset:st}
+.steps li{display:flex;align-items:center;gap:8px;counter-increment:st}
+.steps li::before{content:counter(st);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--card);font-size:15px;font-weight:700}
 .tabs{display:grid;gap:6px}
-.book{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
-.book b{font-size:15px;color:var(--muted);min-width:58px;align-self:center}
-.tab{font:inherit;font-weight:700;font-size:16px;border:1px solid var(--line);border-bottom:0;background:var(--bar);color:var(--ink);padding:8px 14px;border-radius:10px 10px 0 0;cursor:pointer;min-height:40px}
+.book{display:flex;gap:4px;flex-wrap:wrap;align-items:flex-end}
+.book b{font-size:16px;font-weight:700;color:var(--ink);min-width:58px;align-self:center}
+.tab{font:inherit;font-weight:700;font-size:16px;border:1px solid var(--line);border-bottom:0;background:var(--bar);color:var(--ink);padding:8px 11px;border-radius:10px 10px 0 0;cursor:pointer;min-height:40px}
 .tab[aria-selected=true]{background:var(--card);color:var(--acc)}
-.units{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:2px 0 2px;font-size:15px}.units>b{font-size:15px;color:var(--muted);min-width:58px}
-.units .gs{display:inline-flex;gap:4px;align-items:center}.units .gs span{color:var(--muted);margin-inline-end:2px}
+.units{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:6px 0 4px;font-size:16px}.units>b{font-size:16px;font-weight:700;color:var(--ink);min-width:58px}
+.units .gs{display:inline-flex;gap:4px;align-items:center}.units .gs span{color:var(--ink);font-weight:600;margin-inline-end:2px}
 .units .chip{padding:4px 12px;min-height:36px}.units .chip[aria-pressed=false]{text-decoration:none;color:var(--ink)}
-.tab small{font-weight:400;opacity:.75;margin-inline-start:4px;font-size:13px}
-.uhead{margin:0 0 6px;font-size:15px;color:var(--muted)}.uhead b{color:var(--ink)}
+.tab small{font-weight:500;color:var(--ink2);margin-inline-start:5px;font-size:14px}
+.uhead{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:0 0 8px;font-size:17px;color:var(--ink)}.uhead b{color:var(--ink)}.uhead .ut{margin-inline-start:auto;font-size:16px}.uhead a{color:var(--acc);font-weight:700}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:0 12px 12px 12px;padding:14px 16px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
-.row b{font-size:15px;color:var(--muted);min-width:4.5em}
+.row b{font-size:16px;font-weight:700;color:var(--ink);min-width:4.5em}
 .chip{font:inherit;font-size:15px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer;min-height:40px}
-.chip[aria-pressed=true]{background:var(--sel);border-color:var(--acc);font-weight:700}.chip[aria-pressed=false]{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
-.chip small{opacity:.7}
+.chip[aria-pressed=true]{background:var(--sel);border-color:var(--acc);font-weight:700}.chip[aria-pressed=true]::before{content:"✓ ";color:var(--acc)}
+.units .chip[aria-pressed=true]::before{content:none}
+.chip small{color:var(--ink2);font-weight:500}
 input[type=search]{font:inherit;font-size:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 12px;flex:1 1 220px;min-height:44px}
 label.sw{display:inline-flex;gap:6px;align-items:center;font-size:15px;cursor:pointer;min-height:40px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .sec{margin-top:26px}
 .sec h2{font-size:28px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px}
-.sec h2 span{font:15px "Assistant",sans-serif;color:var(--muted)}
-.sec h2 button{margin-inline-start:auto;font:600 14px "Assistant",sans-serif;background:none;border:0;color:var(--acc);cursor:pointer;min-height:40px}
+.sec h2 span{font:16px var(--body);color:var(--ink2)}
+.sec h2 button{margin-inline-start:auto;font:600 15px var(--body);background:none;border:0;color:var(--acc);cursor:pointer;min-height:40px}
 .q{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;cursor:pointer}
 .q.on{background:var(--sel);border-color:var(--acc);box-shadow:inset -4px 0 0 var(--acc)}
 .q input{width:22px;height:22px;margin-top:4px;accent-color:var(--acc)}
-.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--ink2)}
 .meta i{font-style:normal;border:1px solid var(--line);border-radius:4px;padding:0 6px}
 .meta .g{background:var(--bar);color:var(--ink);border-color:transparent}
 .body p{margin:2px 0}.body .h{font-weight:700;font-size:18px}.body .in{padding-inline-start:18px}.body .ln{color:var(--line);overflow:hidden;white-space:nowrap}
 .big .body{font-size:20px}.big .body .h{font-size:21px}
 .ans{grid-column:2;font-size:15px;border-top:1px dashed var(--line);padding-top:6px;margin-top:4px;display:none}
 .show .ans{display:block}
-.ans details{color:var(--muted)}.ans summary{cursor:pointer}
+.ans details{color:var(--ink2)}.ans summary{cursor:pointer}
 .ans q{display:block;font-family:"Noto Serif Hebrew","Frank Ruhl Libre",serif;font-size:17px;color:var(--ink)}
-.asopen{font:600 13px "Assistant",sans-serif;border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:2px 10px;cursor:pointer}
-.asopen[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
-.empty{padding:30px;text-align:center;color:var(--muted)}
+.qact{grid-column:2;display:flex;justify-content:flex-start;margin-top:8px}
+.asopen{font:600 15px var(--body);display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:5px 12px;min-height:36px;cursor:pointer}
+.asopen svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.asopen:hover{background:var(--sel)}
+.asopen[aria-pressed=true]{background:var(--acc);color:#fff}
+.empty{padding:30px;text-align:center;color:var(--ink2)}
 .tray{position:fixed;inset:auto 0 0 0;background:var(--ink);color:var(--card);padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;z-index:5}
-.tray .n{font:700 22px "Frank Ruhl Libre",serif;margin-inline-end:8px}
-.tray button{font:700 16px "Assistant",sans-serif;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;min-height:44px;background:var(--card);color:var(--ink)}
+.tray .n{font:700 20px var(--body);margin-inline-end:8px}
+.tray button{font:700 16px var(--body);border:0;border-radius:8px;padding:10px 18px;cursor:pointer;min-height:44px;background:var(--card);color:var(--ink)}
 .tray button.go{background:var(--acc);color:#fff}
-.tray button:disabled{opacity:.45;cursor:default}
+.tray button:disabled{background:transparent;color:rgba(255,250,240,.6);box-shadow:inset 0 0 0 1px rgba(255,250,240,.3);cursor:default}
 .tray label{font-size:14px;display:inline-flex;gap:5px;align-items:center}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;padding:10px 18px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6;max-width:90vw;text-align:center}
 .toast.v{opacity:1}
-.note{font-size:14px;color:var(--muted);margin:22px 0 0}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
-@media(max-width:600px){.tray{justify-content:stretch;gap:8px}.tray button{flex:1 1 28%;white-space:nowrap;padding:10px 6px;font-size:15px}.tray label{order:9;flex:1 1 40%;justify-content:center}.tray .n{width:100%;text-align:center;font-size:19px}.tray label{font-size:13px}.row b{width:100%}.q{padding:10px}}
+@media(max-width:600px){.steps{gap:6px 14px;font-size:16px}.tray{justify-content:stretch;gap:8px}.tray button{flex:1 1 28%;white-space:nowrap;padding:10px 6px;font-size:15px}.tray label{order:9;flex:1 1 40%;justify-content:center}.tray .n{width:100%;text-align:center;font-size:19px}.tray label{font-size:13px}.row b{width:100%}.q{padding:10px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <p class="kick">בדרכי אבותינו · כלי למורה</p>
+  <p class="kick"><a href="https://atlas613.github.io/">בדרכי אבותינו</a> · כלי למורה</p>
   <h1>בונים דף לכיתה</h1>
-  <p class="lead">דף עבודה, מבחן או דף חזרה, מתוך כ-2,000 שאלות על בראשית ושמות. בחרו שאלות לדף שלכם, לפי נושא ולפי כיתה – לפי פרשה, או לפי יחידת הלימוד של תוכנית חמ"ד או הממלכתי. אפשר להעתיק אותן ולהדביק בוורד, או להוריד קובץ Word עם דף תשובות בסופו. השאלות מן האטלס <a href="https://atlas613.github.io/">בדרכי אבותינו</a>.</p>
+  <ol class="steps"><li>בוחרים פרשה או יחידה</li><li>מסמנים שאלות</li><li>מורידים לוורד, עם דף תשובות</li></ol>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="units" id="units"></div>
   <div class="tabs" role="tablist" id="utabs"></div>
@@ -95,7 +101,6 @@ label.sw{display:inline-flex;gap:6px;align-items:center;font-size:15px;cursor:po
     <label class="sw"><input type="checkbox" id="showAns"> הראו תשובות ומקורות</label></div>
 </div>
 <main id="list"></main>
-<p class="note">כל שאלה נשענת על פסוק או על רש"י, והמקור כתוב בתשובה. שאלות לכיתות א'–ב' מנוקדות. שאלת בחירה אפשר להפוך לשאלה פתוחה בכפתור "כשאלה פתוחה".</p>
 </div>
 <div class="tray">
   <span class="n" id="count">לא נבחרו שאלות</span>
@@ -249,7 +254,9 @@ function ubank(k){if(VB[k])return VB[k];const u=unitOf(k);const cats=[],qs=[];
   const bn=u.bk==='bereshit'?'ספר בראשית':'ספר שמות';
   return VB[k]={slug:k,unit:u,parasha:u.name,title:`${u.name} – ${bn}, פרקים ${n2h(u.a)}–${n2h(u.z)}`,grades:BANKS[0].grades,cats,questions:qs}}
 let ulast={};try{ulast=JSON.parse(localStorage.getItem('atlas.lesson')||'{}')||{}}catch(e){}   /* the stream and grade the teacher chose in the atlas */
-const FORM={choice:'בחירה',tf:'נכון / לא נכון',fill:'השלמה',order:'סידור',match:'חיבור',open:'פתוחה'};
+// 17.12.2026 (Yonatan: it took him time to see that "כשאלה פתוחה" is a button that turns a closed question into an open one)
+const OPEN_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>להפוך לשאלה פתוחה',
+  OPEN_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>לחזור לשאלה עם אפשרויות';
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let store={};try{store=JSON.parse(localStorage.getItem('teacher-bank')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('teacher-bank',JSON.stringify(store))}catch(e){}};
@@ -265,7 +272,7 @@ function units(){const u=unitOf(slug),s=u?u.s:ulast.s,g=u?String(u.g):ulast.g;
  const G=s&&UNITS[s]&&UNITS[s].g[g];
  $('utabs').innerHTML=G&&G[1]?`<div class="book"><b>${esc(UNITS[s].name)} ${GR[g-1]}'</b>${G[1].map(([nm,a,z],i)=>{const k=`u-${s}-${g}-${i+1}`;
    return `<button class="tab" role="tab" aria-selected="${k===slug}" data-s="${k}">${esc(nm)}<small>${n2h(a)}–${n2h(z)}</small></button>`}).join('')}</div>`:'';
- const h=$('uhead');if(u){h.hidden=false;h.innerHTML=`<b>${esc(u.name)}</b> · ${esc(u.sname)}, כיתה ${GR[u.g-1]}' · ${u.bk==='bereshit'?'ספר בראשית':'ספר שמות'}, פרקים ${n2h(u.a)}–${n2h(u.z)}. השאלות מכל הפרשות של הפרקים האלה. <a href="print/unit-${esc(u.s)}-${u.g}-${u.n}.pdf" style="color:var(--acc);font-weight:600">מבחן מוכן ליחידה (PDF)</a> · <a href="print/unit-${esc(u.s)}-${u.g}-${u.n}.docx" style="color:var(--acc);font-weight:600">Word</a>`}else h.hidden=true}
+ const h=$('uhead');if(u){h.hidden=false;h.innerHTML=`<b>${esc(u.name)}</b> · ${u.bk==='bereshit'?'בראשית':'שמות'} ${n2h(u.a)}–${n2h(u.z)}<span class="ut">מבחן מוכן ליחידה: <a href="print/unit-${esc(u.s)}-${u.g}-${u.n}.pdf">PDF</a> · <a href="print/unit-${esc(u.s)}-${u.g}-${u.n}.docx">Word</a></span>`}else h.hidden=true}
 function chips(){
   const B=bank(); if(!cats)cats=new Set(B.cats.map(c=>c[0]));
   const n=(f)=>B.questions.filter(f).length;
@@ -279,9 +286,9 @@ function card(q,S){
   const src=(q.source||[]).filter(x=>x.text).map(x=>`<q>${esc(x.text)}</q><span>${esc(x.ref)}</span>`).join('');
   return `<article class="q ${on?'on':''} ${q.grade==='a'?'big':''}" data-id="${esc(q.id)}">
    <input type="checkbox" ${on?'checked':''} aria-label="לבחור את השאלה">
-   <div><div class="meta"><i class="g">${esc(bank().grades[q.grade])}</i><i>${FORM[open?'open':q.form]}</i>${q.par?`<i>פרשת ${esc(q.par)}</i>`:''}${q.tag?`<i>${esc(q.tag)}</i>`:''}
-     ${q.form==='choice'&&!q.say?`<button class="asopen" aria-pressed="${open}" data-open>כשאלה פתוחה</button>`:''}</div>
+   <div><div class="meta"><i class="g">${esc(bank().grades[q.grade])}</i>${q.par?`<i>פרשת ${esc(q.par)}</i>`:''}${q.tag?`<i>${esc(q.tag)}</i>`:''}</div>
    <div class="body">${body}</div></div>
+   ${q.form==='choice'&&!q.say?`<div class="qact"><button class="asopen" aria-pressed="${open}" data-open>${open?OPEN_ON:OPEN_OFF}</button></div>`:''}
    <div class="ans"><b>תשובה:</b> ${esc(T.answer(q,open))}${T.refs(q)?` <span>(${esc(T.refs(q))})</span>`:''}
      ${q.note?`<div>${esc(q.note)}</div>`:''}${src?`<details><summary>המקור</summary>${src}</details>`:''}</div></article>`;
 }
