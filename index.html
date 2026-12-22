@@ -5309,4 +5309,100 @@ $('#klass').addEventListener('click',e=>{ const t=e.target.closest('[data-ctell]
 
 });
 </script>
+
+<style>
+/* ===== 22.12.2026: the picture grows out of the place ===== */
+#srcpop { display:none; }
+@media (min-width:901px){
+  #app.ui2.story #pslot.show { animation:none; }      /* the growth is in the script: from the place on the map to the usual place of the picture */
+  #app.ui2.story #pslot.growing { will-change:transform; box-shadow:0 0 0 1px var(--sheet2l); }
+  /* the sources of the data: one button at the end of the legend line, instead of a line of small letters under the timeline */
+  .credits { display:none; }
+  #legend { position:relative; }
+  #bSrc { position:absolute; left:14px; top:50%; transform:translateY(-50%); font:inherit; font-size:14.5px; font-weight:700; color:var(--abram); background:none; border:0; padding:2px 6px; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+  #srcpop.on { display:block; position:absolute; z-index:30; left:14px; bottom:calc(100% + 8px); width:min(440px,60vw); padding:12px 18px 14px; background:var(--paperbg); border:1px solid var(--sheet2l); border-radius:12px; box-shadow:0 14px 30px rgba(20,12,10,.3); font-size:16px; line-height:1.6; }
+  #srcpop p { margin:0; }
+}
+@media (max-width:900px){ #bSrc { display:none; } }
+#growpic { position:fixed; z-index:60; pointer-events:none; transform-origin:0 0; border-radius:10px; overflow:hidden; box-shadow:0 10px 26px rgba(20,12,10,.35); will-change:transform; }
+#growpic svg { display:block; width:100%; height:100%; }
+/* the legend shows only what is on the map at this event */
+#legend ul { padding:3px 4px; max-height:1.85em; }
+#legend li[data-w] { margin-inline:0; }
+#legend li.out { display:none; }
+#legend li.fresh { animation:lgin .5s ease-out both; }
+@keyframes lgin { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
+#app.kids #legend li:not([data-w]) { display:none; }
+@media (prefers-reduced-motion:reduce){ #legend li.fresh { animation:none; } }
+
+</style>
+<script>
+atlasAfterBoot(function(){
+// 22.12.2026 (Yonatan, "רק את התמונה שצומחת"): three things in the page of the atlas, appended last by build.py (its styles: growpic.css).
+// 1. The picture of an event grows out of its place on the map and lands in its usual place at the side. A large picture in the centre, and a close view
+//    that covers the map, were tried and turned down: nothing hides the map for this. 2. The legend shows only who and what is on the map at this event.
+// 3. The sources of the data are a button at the end of the legend line. Checks: test/growpic.js (every event), test/growfuzz.js (clicks at random).
+{ // ---- the picture grows out of its place on the map, always: every event with a picture, on every way to it (next, back, the timeline, a link, the journey, kids mode)
+  let grow=null, growT=0, afterWalk=false; const sl0=$('#pslot');
+  // the point it comes out of: the item in the plan, or the place on the map. A place that is off the screen (the map was moved by hand): the edge
+  // of the map nearest to it; an event of the whole world: the middle of the map
+  const placePt=()=>{ const e=EV[idx]; if(!e) return null; const w=wrap.getBoundingClientRect(), i=inset(), c=campPt(), s=cam.s, q=proj(e.lonlat);
+    let x,y; if(c) [x,y]=c; else if(isWorld(e)){ x=(i.l+w.width-i.r)/2; y=(i.t+w.height-i.b)/2; } else { x=(q[0]-(cam.cx-w.width/(2*s)))*s; y=(q[1]-(cam.cy-w.height/(2*s)))*s; }
+    return [Math.max(4,Math.min(w.width-4,x))+w.left,Math.max(4,Math.min(w.height-4,y))+w.top]; };
+  function stopGrow(){ if(!grow) return; const g=grow; grow=null; cancelAnimationFrame(growT); g.end(); g.a.cancel(); }
+  function growPic(){ stopGrow(); if(reduce||stn||overview||yrs||!sl0.animate) return; const il=$('#pslot .illo'); if(!il||!il.offsetParent) return; const p=placePt(); if(!p) return;
+    const dur=1150*Math.min(1.3,tempo()), easing='cubic-bezier(.3,.6,.2,1)';
+    const frames=(r,k)=>[{transform:`translate(${(p[0]-r.left-r.width*k/2).toFixed(1)}px,${(p[1]-r.top-r.height*k/2).toFixed(1)}px) scale(${k})`,opacity:.4},{opacity:1,offset:.12},{transform:'none',opacity:1}];
+    let a,g; const done=()=>{ if(grow!==g) return; grow=null; cancelAnimationFrame(growT); g.end(); drawTether(false); };
+    if(!narrowMq.matches){ sl0.classList.add('growing'); sl0.style.transformOrigin='0 0'; a=sl0.animate(frames(sl0.getBoundingClientRect(),.035),{duration:dur,easing});
+      g=grow={a,dur,end:()=>{ sl0.classList.remove('growing'); sl0.style.transformOrigin=''; }};
+      (function line(){ if(grow!==g) return; drawTether(false); growT=requestAnimationFrame(line); })(); }         // the two lines open with it
+    else { const sv=[...il.querySelectorAll('svg')].find(v=>v.getBoundingClientRect().width>40); if(!sv) return; const r=sv.getBoundingClientRect(), b=document.createElement('div'); b.id='growpic'; b.appendChild(sv.cloneNode(true));   // a phone: the picture is in the card under the map, so a copy of it goes there
+      b.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; document.body.appendChild(b); il.style.opacity='0'; a=b.animate(frames(r,.05),{duration:dur*.85,easing});
+      g=grow={a,dur:dur*.85,end:()=>{ b.remove(); il.style.opacity=''; }}; }   // (opacity, not visibility: the copy is clipped by the same id, and a hidden clip hides it)
+    a.finished.then(done,()=>{}); }
+  // the page adds .show when the time of the picture comes (holdPic)
+  new MutationObserver(()=>{ const on=sl0.classList.contains('show')&&!sl0.classList.contains('wait'); if(on&&!sl0.grown){ sl0.grown=true; growPic(); } else if(!on){ sl0.grown=false; if(grow) stopGrow(); } }).observe(sl0,{attributes:true,attributeFilter:['class']});
+  const _ins=inset; inset=function(){ if(!grow||narrowMq.matches) return _ins(); const a=grow.a, t=a.currentTime; a.currentTime=grow.dur-.5; const r=_ins(); a.currentTime=t; return r; };      // the strip of the map is measured by the picture in its place, not on its way
+  let planBusy=0; const _cin=campIn, _cto=campTo; campIn=async function(...a){ planBusy++; try{ return await _cin(...a); }finally{ planBusy--; } }; campTo=async function(...a){ planBusy++; try{ return await _cto(...a); }finally{ planBusy--; } };      // the plan of the Mishkan is on its way out, or goes closer
+  const _live=live; live=async function(i,id){ while((picAt||grow)&&id===run) await new Promise(r=>setTimeout(r,60)); return id===run?_live(i,id):undefined; };      // what moves the map or the picture afterwards (the four winds, the stars) waits until it stands
+  const _unw=unwalk; unwalk=function(){ afterWalk=true; try{ _unw(); }finally{ afterWalk=false; } };
+  const _hold=holdPic; holdPic=function(e){
+    if(picKey===SLUG+':'+e.id&&sl0.classList.contains('wait')&&!picAt&&!picPend&&!walkHold) picKey='';   // the walk to this event was cut off (the overview was opened on the way): the picture was left waiting for a walker who will not come
+    const k=picKey; if(SLUG+':'+e.id!==k) stopGrow(); _hold(e); if(k===picKey||!UI2||reduce||!SCENES[e.id]||sl0.classList.contains('wait')&&!picAt) return;
+    if(picNow){ sl0.classList.add('show'); return; }      // straight to an event (a link, the first page): the map is there already, and the picture grows at once   // (waiting for the walker: unwalk comes here again)
+    // the place has to stand still when the picture comes out of it: after the flight of the map, or after the plan is open
+    const t=tempo(), cw=campWant(), left=picAt?picAt-performance.now():0, ms=(window.ATLAS_TELL&&ATLAS_TELL.on)?Math.max(left,cw?(campOn?1750:3700)*t:afterWalk?450:2100*t):cw?Math.max(playing?left:0,(campOn?1750:3700)*t):playing?left:afterWalk?900:2100*t;
+    clearTimeout(picT); sl0.classList.add('wait'); picAt=performance.now()+ms;
+    // and it does not come while the map is on its way: only when the map has reached the event, or has stood still for a while (moved by hand)
+    let last='', since=performance.now(); const come=()=>{ const g=target(idx), now=performance.now(), cp=campWant()&&campOn?campPt():null, key=(cp||[cam.cx,cam.cy,cam.s]).map(v=>v.toFixed(cp?0:3)).join(), px=Math.hypot(g.cx-cam.cx,g.cy-cam.cy)*cam.s; if(key!==last){ last=key; since=now; }
+      if(cp?planBusy>0||now-since<200:!(px<6&&Math.abs(g.s/cam.s-1)<.02&&!campWant())&&now-since<1200*t+900){ /* in the plan of the Mishkan: when the item stands still */ picAt=now+150; picT=setTimeout(come,50); return; }
+      picAt=0; sl0.classList.remove('wait','in'); void sl0.offsetWidth; sl0.classList.add('show'); requestAnimationFrame(()=>{ sheetH(); drawTether(true); }); };
+    picT=setTimeout(come,ms); };
+
+  // the legend: the people of this event, and only the signs that are on the screen now
+  let lt=0; const LSEL='#legL li', PL='#layer .place:not(.off):not(.region) ';
+  function legend(){ if(!D||!EV||!EV[idx]) return; const e=EV[idx], all=wide()||yrs||!!themeOf||!!pathOf, who=new Set(all?D.lines.map(l=>l[0]):[whoOf(e),...movers(e)]);
+    const fr=wrap.getBoundingClientRect();
+    const seen=(sel,test)=>$$(sel).some(el=>{ if(test&&!test(el)) return false; const r=el.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2; return r.width>0&&x>fr.left&&x<fr.right&&y>fr.top&&y<fr.bottom; });
+    const sign={ c:()=>seen(PL+'.dot',el=>!isQ(el.closest('.place').dataset.key)), q:()=>seen(PL+'.dot',el=>isQ(el.closest('.place').dataset.key)), a:()=>seen(PL+'.areac'), k:()=>seen('#names .ok:not(.obk) circle'), m:()=>seen('#names .om circle'), t:()=>seen('#names .ot circle') };
+    $$(LSEL).forEach(li=>{ let on; if(li.dataset.w) on=who.has(li.dataset.w); else if(li.classList.contains('note')) on=all?Object.keys(D.routes||{}).length>0:!!(D.routes[e.id]||[]).length;
+      else { const s=li.querySelector('.sw').classList, k=s.contains('q')?'q':['c','a','k','m','t'].find(x=>s.contains(x)); on=!campOn&&!!(sign[k]&&sign[k]()); }
+      const was=li.classList.contains('out'); li.classList.toggle('out',!on); if(on&&was){ li.classList.remove('fresh'); void li.offsetWidth; li.classList.add('fresh'); } }); }
+  const later=ms=>{ clearTimeout(lt); lt=setTimeout(legend,ms); };
+  const _marks=setMarks; setMarks=function(i){ _marks(i); legend(); later(500); };
+  const _out=campOut; campOut=async function(i){ const r=await _out(i); later(60); return r; };     // the plan has folded back into the map: its signs are on the screen again
+  const _fly=fly; fly=function(...a){ const r=_fly(...a); r.then(()=>later(120)); return r; };
+  const _decl=declutter; declutter=function(){ _decl(); later(350); };
+
+  // the sources
+  $('#legend').insertAdjacentHTML('beforeend','<button id="bSrc" aria-expanded="false" aria-controls="srcpop">מקורות</button><div id="srcpop" role="note"></div>');
+  $('#srcpop').innerHTML=$('.credits').innerHTML.split(' · ').map(x=>`<p>${x}</p>`).join('');
+  const src=on=>{ $('#srcpop').classList.toggle('on',on); $('#bSrc').setAttribute('aria-expanded',String(on)); };
+  $('#bSrc').onclick=ev=>{ ev.stopPropagation(); src(!$('#srcpop').classList.contains('on')); };
+  addEventListener('click',ev=>{ if(!ev.target.closest('#srcpop')) src(false); }); addEventListener('keydown',ev=>{ if(ev.key==='Escape') src(false); });
+}
+
+});
+</script>
 </body></html>
