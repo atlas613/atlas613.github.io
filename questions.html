@@ -184,10 +184,10 @@ function toHTML(B){
   for(const b of B){
     if(b.t==='h1')h+=`<p dir="rtl" style="${F}font-size:17pt;font-weight:bold;margin:0 0 10pt">${esc(b.text)}</p>`;
     else if(b.t==='h2')h+=`<p dir="rtl" style="${F}font-size:15pt;font-weight:bold;margin:14pt 0 6pt">${esc(b.text)}</p>`;
-    else if(b.t==='h3')h+=`<p dir="rtl" style="${F}font-size:13pt;font-weight:bold;color:#6b5647;margin:8pt 0 4pt">${esc(b.text)}</p>`;
+    else if(b.t==='h3')h+=`<p dir="rtl" style="${F}font-size:13pt;font-weight:bold;margin:8pt 0 4pt">${esc(b.text)}</p>`;
     else if(b.t==='gap')h+=`<p dir="rtl" style="margin:0;font-size:6pt">&nbsp;</p>`;
     else if(b.t==='pb')h+=`<br style="page-break-before:always" clear="all">`;
-    else h+=`<p dir="rtl" style="${F}margin:${b.line?'6pt':'0'} ${b.ind?'18pt':'0'} 2pt 0;font-size:${b.small?'10.5pt':b.big?'16pt':'13pt'};${b.b?'font-weight:bold;':''}${b.small?'color:#555;':''}">${esc(b.text)}</p>`;
+    else h+=`<p dir="rtl" style="${F}margin:${b.line?'6pt':'0'} ${b.ind?'18pt':'0'} 2pt 0;font-size:${b.small?'10.5pt':b.big?'16pt':'13pt'};${b.b?'font-weight:bold;':''}">${esc(b.text)}</p>`;
   }
   return h+'</div>';
 }
@@ -201,8 +201,7 @@ function para(b){
   const pPr=`<w:pPr>${b.keep?'<w:keepNext/>':''}<w:bidi/>${sp}${b.ind?'<w:ind w:left="360"/>':''}</w:pPr>`;
   if(b.t==='pb')return '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
   if(b.t==='gap')return `<w:p>${pPr}<w:r><w:rPr><w:sz w:val="10"/><w:szCs w:val="10"/></w:rPr></w:r></w:p>`;
-  const col=b.small?'<w:color w:val="555555"/>':b.t==='h3'?'<w:color w:val="6B5647"/>':'';
-  const rPr=`<w:rPr>${bold?'<w:b/><w:bCs/>':''}${col}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/><w:rtl/></w:rPr>`;
+  const rPr=`<w:rPr>${bold?'<w:b/><w:bCs/>':''}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/><w:rtl/></w:rPr>`;
   return `<w:p>${pPr}<w:r>${rPr}<w:t xml:space="preserve">${X(b.text)}</w:t></w:r></w:p>`;
 }
 function docxFiles(B){
