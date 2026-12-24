@@ -170,7 +170,7 @@ q { quotes:"״" "״"; }
   #app.ui2.story.drawer #panel { display:flex; gap:16px; padding-top:0; }
   #app.ui2.story #post:not([hidden]) { display:contents; zoom:1; }
   #app.ui2.story #post > .pfoot, #app.ui2.story #post > .grab { display:none; }
-  #app.ui2.story #ptitle, #app.ui2.story #pslot { position:absolute; grid-row:2; grid-column:1; z-index:4; margin:0; box-sizing:border-box; background:var(--leaf); border:1px solid var(--line); border-radius:12px; box-shadow:0 10px 26px rgba(20,12,10,.3); overflow:auto; overscroll-behavior:contain; }
+  #app.ui2.story #ptitle, #app.ui2.story #pslot { position:absolute; grid-row:2; grid-column:1; z-index:4; margin:0; box-sizing:border-box; background:var(--leaf); border:1px solid var(--line); border-radius:12px; box-shadow:0 10px 26px rgba(20,12,10,.3); overflow:hidden auto; overscroll-behavior:contain; }
   #app.ui2.story #ptitle { top:10px; left:14px; right:auto; width:var(--ew); max-height:calc(100% - var(--mapb,0px) - 24px); padding:14px 16px 14px; display:grid; gap:11px; align-content:start; }
   #app.ui2.story #ptitle > * { zoom:var(--ts,1); }
   #app.ui2.story #pslot { top:calc(var(--plb,0px) + 10px); right:calc(var(--railw) + 10px); left:auto; width:var(--iw); max-height:calc(100% - var(--plb,0px) - var(--mapb,0px) - 76px); padding:8px; }
@@ -1241,7 +1241,7 @@ figure.fig figcaption { font-size:15px; color:var(--muted); line-height:1.4; }
 .ages .r { display:flex; justify-content:space-between; align-items:baseline; gap:16px; font-size:17px; font-weight:700; line-height:1.35; }
 .ages .r b { font-family:var(--display); font-size:21px; color:var(--abram); font-variant-numeric:tabular-nums; }
 .ages .hint { font-size:14px; line-height:1.35; color:var(--muted); max-width:130px; }
-.tlwrap { overflow-x:auto; min-width:0; padding-block:2px; }
+.tlwrap { overflow-x:auto; min-width:0; padding-block:2px; padding-inline-end:4px; }
 .tl { display:grid; grid-template-rows:20px 18px 32px 28px 18px; position:relative; column-gap:0; }
 .colhi { grid-row:1 / -1; background:rgba(168,78,51,.13); border-radius:6px; margin-inline:1px; }
 .par { grid-row:1; font-family:var(--display); font-weight:700; font-size:16px; line-height:17px; text-align:center; border-bottom:3px solid var(--ink); margin-inline:2px; white-space:nowrap; z-index:1; }
