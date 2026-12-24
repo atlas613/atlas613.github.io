@@ -4787,7 +4787,7 @@ function sfx(n){ if(!kid()||typeof sndOn==='undefined'||!sndOn) return; const c=
 
 // ---------------------------------------------------------------- the switch in the top bar, the album button on the map, the window for the album and the names
 const KT='מצב ילדים: משפט פשוט בכל תחנה, "לאן עכשיו?" עם חומש, מדבקות, אלבום וחידות בסוף הפרשה. לחיצה נוספת מחזירה לאטלס הרגיל';
-$('#bPlay').insertAdjacentHTML('beforebegin',`<button class="btn" id="bKids" aria-pressed="false" title="${KT}"><span class="w">מצב </span>ילדים</button>`);
+$('#bPlay').insertAdjacentHTML('beforebegin',`<button class="btn" id="bKids" aria-pressed="false" title="${esc(KT)}"><span class="w">מצב </span>ילדים</button>`);
 { const t=$('#tabs .tab[aria-current="page"]'); if(t&&t.scrollIntoView) t.scrollIntoView({block:'nearest',inline:'nearest'}); }
 wrap.insertAdjacentHTML('beforeend','<button id="kalb" hidden aria-label="האלבום שלי"></button>');
 document.body.insertAdjacentHTML('beforeend','<div id="kbox" hidden><div class="kbx" role="dialog" aria-modal="true"></div></div><div id="kconf" aria-hidden="true"></div>');
@@ -5323,7 +5323,7 @@ const bkName=bk=>((B.books||[]).find(b=>b.key===bk)||{}).name||bk;
 // only opens a unit or a chapter on the projector. The teacher's grade is one select, the same in the three places (localStorage atlas.lesson).
 const SITE=window.claude?'https://atlas613.github.io/':'';
 const myG=()=>{ const P=me.s&&PROG[me.s], G=P&&me.g&&P.g[me.g]; return G&&G[1]?G:null; };
-function progSel(){ const opt=Object.entries(PROG).map(([s,P])=>`<optgroup label="${P.name}">${Object.entries(P.g).filter(([,G])=>G[1]).map(([g])=>
+function progSel(){ const opt=Object.entries(PROG).map(([s,P])=>`<optgroup label="${esc(P.name)}">${Object.entries(P.g).filter(([,G])=>G[1]).map(([g])=>
     `<option value="${s}-${g}"${me.s===s&&String(me.g)===g?' selected':''}>${P.name}, כיתה ${GR[g-1]}'</option>`).join('')}</optgroup>`).join('');
   return `<label class="kprog"><b>הכיתה שלי</b><select data-lprog><option value="">בחרו תוכנית וכיתה</option>${opt}</select></label>`; }
 const fileRow=(name,sub,pdf,doc)=>`<li><b>${name}</b>${sub?`<span>${sub}</span>`:''}<div class="kdo"><a class="btn" href="${SITE}${pdf}" target="_blank" rel="noopener">להדפסה <small>PDF</small></a><a class="btn" href="${SITE}${doc}" target="_blank" rel="noopener">לעריכה <small>Word</small></a></div></li>`;
