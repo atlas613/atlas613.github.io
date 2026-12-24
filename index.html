@@ -4112,7 +4112,7 @@ $('#bookm').addEventListener('keydown',e=>{ const bs=[...$('#bookm').querySelect
   else if(e.key==='Tab') bookMenu(false); });
 document.addEventListener('click',e=>{ if(!e.target.closest('#bookm')&&!e.target.closest('#bBook')) bookMenu(false); });
 addEventListener('resize',()=>bookMenu(false));
-addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(h&&h!==SLUG&&hasSet(h)) openSet(h); });
+addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(testLink()) return openTestLink(); if(h&&h!==SLUG&&hasSet(h)) openSet(h); });
 // ---------------------------------------------------------------- the whole way of one person through the book (from the legend)
 let pathOf=null;
 function pathGroups(P){ const g=[]; P.stops.forEach(st=>{ const last=g[g.length-1]; if(last&&last.place===st[4]) last.items.push(st); else g.push({place:st[4],ll:[st[5],st[6]],items:[st]}); }); return g; }
@@ -4381,7 +4381,12 @@ $('#bQuiz').onclick=openQuiz;
 function offerQuiz(){ if(quiz&&hasQuiz(SLUG)&&!quiz.running) quiz.offer(SLUG,{force:true}); }   // 22.11 (Yonatan): every time the journey comes back to its end, not once a visit
 function shutLegend(on){ $('#legend').classList.toggle('shut',on); $('#legT').setAttribute('aria-expanded',!on); }
 if(UI2&&narrowMq.matches) shutLegend(true);
-function boot(start){ const h=location.hash.slice(1), has=x=>x&&hasSet(x);        // a republish, then the address, then the week, then the whole book
+// 24.12.2026 (Yonatan, for his WhatsApp status): a link straight to the test on all the book of Bereshit, https://atlas613.github.io/mivchan-bereshit
+// (a share page, tools/share_pages.py) -> /#mivchan-bereshit: the whole book opens, and the test over it; no welcome window on the way
+function testLink(){ return location.hash.slice(1)==='mivchan-bereshit'; }
+function openTestLink(){ renderTabs('bereshit'); return openSet('book',null,()=>window.atlasAfterBoot(openSefer)); }
+function boot(start){ if(!(start&&start.slug)&&testLink()&&openTestLink()) return;
+  const h=location.hash.slice(1), has=x=>x&&hasSet(x);        // a republish, then the address, then the week, then the whole book
   const slug=has(start&&start.slug)?start.slug:(has(h)?h:(weekSlug()||B.home)); renderTabs(bookOf(slug)); const at=start&&start.slug===slug?(start.stn?null:start.idx|0):null; openSet(slug,at)||openSet(B.home,0); }
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ measure(BASEL); measure(LAYL); if(tsI) applyTS(); applyCam(); declutter(); });
 applyLayers();   // names are measured again in their own font
@@ -4440,8 +4445,9 @@ function welcomeFirst(){ if(!UI2||navigator.webdriver) return; let no=false, see
   if(!no&&!seen) setTimeout(()=>{ if((!story||stn==='open')&&!playing&&$('#klass').hidden&&$('#tour').hidden) welcome(true); },900); }   // 26.11: the opening card is a story stop ('open'), so !story alone never let it show
 const hot=window.claude&&window.claude.hot;             // a republish keeps the viewer on the event they were reading
 if(hot&&hot.snapshot) hot.snapshot(()=>({slug:SLUG,idx,stn}));
+const viaTest=testLink();             // before boot: the address changes to the set that opens
 if(hot&&hot.ready) hot.ready(boot); else boot(hot&&hot.data);
-if(!(hot&&hot.data&&hot.data.slug)) welcomeFirst();
+if(!(hot&&hot.data&&hot.data.slug)&&!viaTest) welcomeFirst();
 </script>
 
 <style>
