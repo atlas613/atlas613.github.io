@@ -1884,7 +1884,7 @@ function create(opt){
     const b=given||await getBank(slug); if(!b) return false;
     forget(slug); hideOffer(); stopTimer(); clearMarks(); stopPick();
     const book=slug==='book', review=!!b.review, sefer=!!b.parts&&!review, vay=!review&&inVay(slug,b), hasRashi=sefer||b.questions.some(q=>q.track==='rashi'), others=(b.questions||[]).some(q=>q.track==='rashi'&&/רמב"ן|רשב"ם|אבן עזרא|רד"ק/.test(q.q||''));
-    const st=Object.assign({track:'basic',level:1,time:0,teams:false,names:['קבוצה א','קבוצה ב']},store.get('atlas.quiz',{}));
+    const st=Object.assign({track:'basic',level:1,time:0,teams:false,names:['קבוצה א','קבוצה ב']},store.get('atlas.quiz',{}),{teams:false});   // 24.12.2026 (Yonatan): always opens on "לבד", also after a game of two groups
     const canFind=!book&&!review&&!sefer&&!!(b.find&&b.find.length);
     if(st.track==='find'&&!canFind||st.track==='rashi'&&(book||!hasRashi)) st.track='basic';
     const seg=(key,items)=>`<div class="aq-seg" role="group" data-k="${key}">${items.map(([v,t,s])=>`<button type="button" data-v="${v}" aria-pressed="${String(st[key])===String(v)}">${t}${s?`<small>${s}</small>`:''}</button>`).join('')}</div>`;
