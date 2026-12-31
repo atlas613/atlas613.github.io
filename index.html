@@ -4996,7 +4996,10 @@ function cardFit(){ const c=$('#ptitle'); if(c.className.includes('kf')) c.class
 { const c=$('#ptitle'), f=()=>{ cardFit(); pillFit(); }; if(window.ResizeObserver){ const o=new ResizeObserver(f); o.observe(wrap); o.observe(c); } new MutationObserver(f).observe(c,{childList:true,subtree:true}); }
 
 // ---------------------------------------------------------------- who is it today? (more than one child in the family)
-function who(then){ const L=PR.list;
+// first: the first time in this browser, the child gives a name (1.1.2027: my() had already made an album without a name, so the window never came).
+// The name goes to that album, with the stickers that are in it; "להתחיל בלי שם" is remembered (nn) and not asked again
+const noName=()=>PR.list.length===1&&!PR.list[0].name&&!PR.list[0].nn;
+function who(then,first){ const L=first?[]:PR.list, one=first?PR.list[0]:null;
   const row=p=>`<li><button class="kwho${p.id===PR.cur?' on':''}" data-p="${p.id}">${avatar(p,'big')}<span>${p.name?esc(p.name):'בלי שם'}</span><small>${Object.values((PR.d[p.id]||{}).st||{}).reduce((t,a)=>t+a.length,0)} מדבקות${p.g?' · '+gradeOf(p):''}</small></button>`+
     `<button class="kedit" data-e="${p.id}" aria-label="לשנות את השם${p.name?' של '+esc(p.name):''}">✎</button></li>`;
   openBox(`<h2>מי מטייל היום?</h2><p class="kb-say">לכל אחד אלבום משלו. השמות והאלבומים נשמרים רק בדפדפן הזה.</p>`+
@@ -5005,9 +5008,10 @@ function who(then){ const L=PR.list;
     (L.length?'':`<p class="kb-small"><button class="kd-skip" id="kNo">להתחיל בלי שם</button></p>`),'kwho-box');
   const done=()=>{ RS=null; closeBox(); renderAll(); if(then) then(); };
   KBX.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ PR.cur=b.dataset.p; saveP(); sfx('pop'); done(); });
+  const nameIt=v=>{ one.name=v.slice(0,24); if(!v) one.nn=1; if(+fa.dataset.g) one.g=+fa.dataset.g; saveP(); };
   const fa=KBX.querySelector('.kadd'); gradeWire(fa);
-  fa.onsubmit=ev=>{ ev.preventDefault(); const v=ev.target.n.value.trim(); if(!v&&L.length) return ev.target.n.focus(); addP(v,fa.dataset.g); sfx('pop'); done(); };
-  const no=$('#kNo'); if(no) no.onclick=()=>{ addP('',fa.dataset.g); done(); };
+  fa.onsubmit=ev=>{ ev.preventDefault(); const v=ev.target.n.value.trim(); if(!v&&L.length) return ev.target.n.focus(); if(one) nameIt(v); else addP(v,fa.dataset.g); sfx('pop'); done(); };
+  const no=$('#kNo'); if(no) no.onclick=()=>{ if(one) nameIt(''); else addP('',fa.dataset.g).nn=1; saveP(); done(); };
   KBX.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>editWho(b.dataset.e,then)); }
 function editWho(id,then,direct){ const p=PR.list.find(x=>x.id===id); if(!p) return;
   openBox(`<h2>${p.name?esc(p.name):'בלי שם'}</h2><form class="kadd" autocomplete="off" data-g="${p.g||''}"><input name="n" maxlength="24" value="${esc(p.name)}" aria-label="שם" ${direct?'':'autofocus'}><button class="kd-next" type="submit">שמירה</button>${gradePick(p.g||0)}</form>`+
@@ -5317,7 +5321,7 @@ walkFigs=function(kind){ const h=_wf.apply(this,arguments); if(!kid()) return h;
 // ---------------------------------------------------------------- on and off
 function renderAll(){ stickMap(); if(typeof EV!=='undefined'&&EV&&EV.length&&story){ if(stn) renderPostStop(); else renderPost(); } else { mark(); pill(); } }
 function apply(){ endQ(false); closeBox(); soundFor(); renderAll(); requestAnimationFrame(()=>{ if(typeof fitRib==='function') fitRib(); }); }
-function setKids(on){ KIDS=on; try{ localStorage.setItem('atlas.kids',KIDS?'1':'0'); }catch(e){} apply(); if(kid()&&PR.list.length!==1) who(); }
+function setKids(on){ KIDS=on; try{ localStorage.setItem('atlas.kids',KIDS?'1':'0'); }catch(e){} apply(); if(kid()){ if(noName()) who(null,true); else if(PR.list.length!==1) who(); } }
 $('#bKids').onclick=()=>setKids(!KIDS);
 window.atlasKidsOn=()=>setKids(true);   // the link /yeladim (30.12.2026)
 apply();
