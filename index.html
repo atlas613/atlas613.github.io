@@ -578,7 +578,7 @@ q { quotes:"״" "״"; }
 #campsteps { transition:opacity .35s; } #camp.ovw #campsteps { opacity:0; transition:none; }
 #campsvg.ovw .sa, .pgsvg.ovw .sa, #camp.ovw #campsteps .sa { opacity:0; }#campsvg.ovw .orl, .pgsvg.ovw .orl { visibility:hidden; }
 @keyframes ovin { from { opacity:0; } } @keyframes ovdraw { from { stroke-dashoffset:1.02; } }
-#campsvg.ovg .sa, .pgsvg.ovg .sa, #camp.ovg #campsteps .sa { animation:ovin .45s ease-out backwards; animation-delay:calc((max(var(--i),1) - 1) * var(--ovt,1s)); }
+#campsvg.ovg .sa, .pgsvg.ovg .sa, #camp.ovg #campsteps .sa { animation:ovin var(--ovf,.45s) ease-out backwards; animation-delay:calc((max(var(--i),1) - 1) * var(--ovt,1s)); }
 #campsvg.ovg .orm, .pgsvg.ovg .orm { animation:ovdraw calc(var(--ovt,1s) * .85) ease-in-out backwards; animation-delay:calc((max(var(--i),1) - 1) * var(--ovt,1s) + .1s); }
 #campsvg.ovg .orh.sa, .pgsvg.ovg .orh.sa { animation-duration:.2s; animation-delay:calc((max(var(--i),1) - .2) * var(--ovt,1s)); }
 #app.kq-in #campov, #app.kq-in .campov, #app.kq-in .pgsvg .pm, #app.kq-in #campsw, #app.kq-in #campl1, #app.kq-in #campl2, #app.kq-in #campsteps, #app.knik #campsteps { display:none; }   /* kids mode: a clean plan while a question is asked; grades 1-2 read pointed words only, and follow the numbers */
@@ -2462,9 +2462,11 @@ const pos=()=>stn==='open'?-1:stn==='close'?N:idx;   // where the viewer stands:
 // on, goes out to the camp and back, the picture, a look at it, a step, a last look.
 const SPEEDS=[.5,.75,1,1.25,1.5,2], BEAT=.75; let speed=1;
 try{ const v=+localStorage.getItem('atlas.speed'), o=localStorage.getItem('atlas.tempo'); speed=SPEEDS.includes(v)?v:o==='0'?.75:o==='2'?1.5:1; }catch(e){}   // atlas.tempo: the choice of the old button
-const rate=()=>app.classList.contains('kids')?1:speed, beat=()=>!story||VKB()?1:BEAT, tempo=()=>beat()/rate();
-const SHEET=()=>VKB()?{rise:2000,hold0:1100,hold:2400,in0:2600,dive:2000,move:2200,swap:3800,pic:1500,see:1200,step:narrowMq.matches?3100:2500,look:3000}:{rise:1050,hold0:280,in0:1300,move:1300,swap:1700,pic:1150,see:0,step:1000,look:2600};
-const glide=t=>VKB()?(1-Math.cos(Math.PI*t))/2:t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;   // how the camera of the sheet sets out and comes to rest: in Vayikra without a rush in the middle
+const rate=()=>app.classList.contains('kids')?1:speed, beat=()=>!story||SLOW()?1:BEAT, tempo=()=>beat()/rate();
+const SLOW=()=>!!D&&['vayikra','bamidbar'].includes(curBk());      // the books with much to follow on the sheet
+const stepOf=V=>{ const S=SHEET(); return SLOW()&&V&&V.ov&&V.ov.s.length?Math.max(3500,Math.min(5600,1600+400*Math.max(...V.ov.s.map(x=>nWords(x[1]))))):S.step; };      // 1.1.2027: how long a step stays: by the words of the longest one of the event
+const SHEET=()=>SLOW()?{rise:2000,hold0:1100,hold:2400,in0:2600,dive:2000,move:2200,swap:3800,pic:1500,see:3200,step:3500,look:3000}:{rise:1050,hold0:280,in0:1300,move:1300,swap:1700,pic:1150,see:0,step:1000,look:2600};
+const glide=t=>SLOW()?(1-Math.cos(Math.PI*t))/2:t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;   // how the camera of the sheet sets out and comes to rest: in Vayikra without a rush in the middle
 const sleep=(ms,id)=>new Promise(r=>setTimeout(()=>r(id===run),ms));
 const whoOf=e=>e.line;
 // ---------------------------------------------------------------- camera
@@ -2686,11 +2688,11 @@ async function campDive0(phase,dur,box){ const e=EV[idx], V=campNow(), was=campK
 async function campWait(ms){ const tk=++campTk, r0=rate(); let p=0, at=performance.now(); while(p<ms){ await new Promise(r=>setTimeout(r,Math.max(8,Math.min(60,ms-p)))); if(tk!==campTk) return false; const n=performance.now(); p+=(n-at)*rate()/r0; at=n; } return true; }
 const campFree=()=>campOn&&!campUser&&!stn&&!app.classList.contains('kq-in');
 async function campNext(){ campTk++; const V=campNow(), L=campViews(!stn&&EV&&EV[idx]), S=SHEET(); if(reduce||!V) return; if(V.z) return campTour(V);
-  if(L.length<2||campVi) return; const n=L[0].ov?Math.max(1,L[0].ov.s.length):1; if(await campWait((n*S.step+S.look)*tempo())&&campFree()&&!campVi) campSwap(); }
+  if(L.length<2||campVi) return; const n=L[0].ov?Math.max(1,L[0].ov.s.length):1; if(await campWait((n*stepOf(L[0])+S.look)*tempo())&&campFree()&&!campVi) campSwap(); }
 function campSwap(){ campVi=campVi?0:1; return campDive('build',SHEET().swap*tempo()); }
 // 24.12.2026 (Yonatan, on פאה, לקט ופרט: "בגלל שזה שני מקומות זה יוצא יותר בזום אאוט"): an event of two places in the village is seen place by place, each as large as the
 // sheet, and then both of them; what is not of the event is faint all the while (.vs in lib/village.py)
-async function campTour(V){ const S=SHEET(), e=EV[idx]; for(let i=0;i<V.z.length;i++){ if(!(await campWait((S.step+S.look)*tempo()))||!campFree()||EV[idx]!==e) return; if(!(await campTo(V.z[i+1]||V.v,S.move*tempo()))) return; } }
+async function campTour(V){ const S=SHEET(), e=EV[idx]; for(let i=0;i<V.z.length;i++){ if(!(await campWait((stepOf(V)+S.look)*tempo()))||!campFree()||EV[idx]!==e) return; if(!(await campTo(V.z[i+1]||V.v,S.move*tempo()))) return; } }
 // the viewer takes the sheet by hand (the wheel, a drag, a click, + and −): if it is still on its way it stands at once where it was going, with its steps
 function campHand(){ campTk++; if(!campGoing) return; const V=campNow(); campRun++; if(!V) return; for(const a of campEl().getAnimations?campEl().getAnimations():[]) try{ a.finish(); }catch(x){}
   campShow(V.k); const first=campPh==='before'||ovPh==='build'||!V.ov; if(first) campSet(EV[idx],'build'); campApply(campFit(campBox(V,first?'build':''))); }
@@ -2749,10 +2751,10 @@ function ovCur(n,foc){ const g=ovG(); ovFoc=foc?n:0; $$('#campsteps [data-n]').f
   for(const x of [...g.querySelectorAll('.od'),...[...g.querySelectorAll('.orl')].map(p=>p.parentNode)]) x.classList.toggle('dim',!!foc&&+x.style.getPropertyValue('--i')!==n); }
 function ovRun(){ const n=$$('#campsteps [data-n]').length, t=ovStep()*1000, v=ovTk; let i=0; clearTimeout(ovCurT); if(n) (function next(){ if(v!==ovTk) return; ovCur(++i); if(i<n) ovCurT=setTimeout(next,t); })(); }
 function ovTap(ev){ const x=ev.target.closest('#campsteps.one [data-n]'); if(!x) return; ev.stopPropagation(); clearTimeout(ovCurT); campTk++; for(const y of [campEl(),campSvg()]) y.classList.remove('ovg'); const n=+x.dataset.n; ovCur(n,ovFoc!==n); }
-let ovTk=0, ovPic=0; const ovStep=()=>{ const S=SHEET(), V=campNow(); return (S.step+(V&&V.z?S.look+S.move:0))*tempo()/1000; };     // from one step to the next, in seconds (by two places: when the sheet has come to the second)
+let ovTk=0, ovPic=0; const ovStep=()=>{ const S=SHEET(), V=campNow(); return (stepOf(V)+(V&&V.z?S.look+S.move:0))*tempo()/1000; };     // from one step to the next, in seconds (by two places: when the sheet has come to the second)
 function ovGo(tk){ if(ovPh!=='build'||tk&&tk!==ovTk) return; if(!tk){ ovTk++; ovPic=0; } if(picAt||picPend||$('#pslot.growing')||$('#growpic')){ const t=ovTk; ovPic=1; setTimeout(()=>ovGo(t),70); return; }      // one thing at a time: the picture comes out of its place first
-  if(ovPic){ const t=ovTk; ovPic=0; campWait((playing?1:.5)*SHEET().see*tempo()).then(ok=>{ if(ok) ovGo(t); else if(t===ovTk&&ovPh==='build') ovGo(t); }); return; }      // and is looked at
-  ovPh=''; for(const x of [campEl(),campSvg()]){ x.style.setProperty('--ovt',ovStep().toFixed(2)+'s'); x.classList.remove('ovw'); x.classList.add('ovg'); } ovRun(); campNext(); }     // the sheet stands: now the steps, one after the other
+  if(ovPic){ const t=ovTk; ovPic=0; campWait((playing?1:.75)*SHEET().see*tempo()).then(ok=>{ if(ok) ovGo(t); else if(t===ovTk&&ovPh==='build') ovGo(t); }); return; }      // and is looked at
+  ovPh=''; for(const x of [campEl(),campSvg()]){ x.style.setProperty('--ovt',ovStep().toFixed(2)+'s'); x.style.setProperty('--ovf',SLOW()?'.9s':'.45s'); x.classList.remove('ovw'); x.classList.add('ovg'); } ovRun(); campNext(); }     // the sheet stands: now the steps, one after the other
 function ovScale(pxa){ const o=ovOf(); if(!o||!o.f.length) return; const h=Math.max(...o.f.map(f=>f[7]))*pxa, m=campEl().classList.contains('tiny')?36:44; campSvg().style.setProperty('--fg',Math.min(2.2,Math.max(1,m/h)).toFixed(3)); }     // a figure is never too small to be seen for what it is
 function ovPlace(vb,inv,O,hit,W,H,tiny){ const g=ovG(), o=ovOf(), n0=O.length; ovBx=[]; if(!g||!o||!ovK) return; const pxa=1/inv, X=x=>(x-vb[0])*pxa, Y=y=>(y-vb[1])*pxa, cr=campEl().getBoundingClientRect(), s=campSvg(), cs=getComputedStyle(s), body=getComputedStyle(document.body).fontFamily, disp=getComputedStyle(s.querySelector('.cl text')||s).fontFamily;
   const cf=tiny?12.5:14, mf=tiny?13.5:15.5; s.style.setProperty('--ocf',cf+'px'); s.style.setProperty('--omf',mf+'px');
@@ -2778,7 +2780,7 @@ async function campIn0(instant,quick){ const c=campEl(), e=EV[idx], S=SHEET(); c
   campOn=true; campLL=V.ll||e.lonlat; app.classList.add('camp-on'); c.hidden=false; $('#campback').hidden=true; campShow(dive?'camp':V.k); campPlace();
   if(still){ campSet(e,'still'); campApply(campFit(V.v)); return true; }
   campSet(e,'before'); campApply(campFit(dive?[326,14,1150,790]:V.k==='plan'?D.plan.views.all:PG[V.k].all));                   // the whole plan first (in Vayikra the whole camp), as it comes out of the place
-  const [dx,dy]=campFrom(campLL), a=c.animate([{transform:`translate(${dx.toFixed(0)}px,${dy.toFixed(0)}px) scale(.02)`,opacity:.25},{transform:'none',opacity:1}],{duration:S.rise*tempo(),easing:VKB()?'cubic-bezier(.45,.1,.3,1)':'cubic-bezier(.3,.55,.2,1)'});
+  const [dx,dy]=campFrom(campLL), a=c.animate([{transform:`translate(${dx.toFixed(0)}px,${dy.toFixed(0)}px) scale(.02)`,opacity:.25},{transform:'none',opacity:1}],{duration:S.rise*tempo(),easing:SLOW()?'cubic-bezier(.45,.1,.3,1)':'cubic-bezier(.3,.55,.2,1)'});
   try{ await a.finished; }catch(err){} if(id!==campRun) return false;
   if(!(await campWait((dive?S.hold:S.hold0)*tempo()))||id!==campRun) return false;
   if(!dive) return campDive('build',S.in0*tempo());
@@ -3215,7 +3217,7 @@ function cardWords(e){ return nWords((e.jq||e.key).text)+(explain||!playing?nWor
 // 3 s or more before the pace (the same measure as drawRoutes; in Bereshit about one route in five), and only when it is walked now.
 let picFwd=false;
 function longWalk(e){ if(D.meta.book) return false; let ms=0; for(const el of $$('.route[data-ev="'+e.id+'"]')) ms+=Math.max(1500,Math.min(4200,900+el.getTotalLength()*7)); return ms>=3000; }
-const picWait=e=>playing&&VKB()&&campViews(e).length?Math.round((600+240*cardWords(e))*tempo()):playing?Math.round((READ.find(r=>cardWords(e)<=r[0])[1]+(picFwd&&!reduce&&longWalk(e)?2000:0))*tempo()/BEAT):Math.round(1600*tempo())+1000;
+const picWait=e=>playing&&SLOW()&&campViews(e).length?Math.round((600+240*cardWords(e))*tempo()):playing?Math.round((READ.find(r=>cardWords(e)<=r[0])[1]+(picFwd&&!reduce&&longWalk(e)?2000:0))*tempo()/BEAT):Math.round(1600*tempo())+1000;
 const picLook=e=>(2400+140*nWords(SCL[e.id]))*tempo();   // once the picture is there, the time to look at it before the journey goes on
 // 9.12.2026 (Yonatan): "ההסבר ייכנס רק אחרי שהמסלול הגיע ליעדו", so that one goes from one thing to the next and does not watch two at
 // once. In the journey, when the event is reached by walking its line, the words of the card (#ptitle) are hidden while the walker goes,
@@ -3816,7 +3818,7 @@ async function go(i,opt){ opt=opt||{}; clearPath(); unOffer(); const id=++run, p
   clearLive(); hidePop(); resetProg();
   const forward=opt.forward||(idx===prev+1 && !opt.jump);
   const walk=UI2&&story&&forward&&!opt.instant&&!reduce&&!!D.routes[EV[idx].id]&&!isWorld(EV[idx])&&!app.classList.contains('kids');
-  const sheet=UI2&&VKB()&&story&&playing&&forward&&!opt.instant&&!reduce&&campViews(EV[idx]).length>0&&!app.classList.contains('kids');   // 24.12.2026: the dive first, then the words, the picture and the steps
+  const sheet=UI2&&SLOW()&&story&&playing&&forward&&!opt.instant&&!reduce&&campViews(EV[idx]).length>0&&!app.classList.contains('kids');   // 24.12.2026: the dive first, then the words, the picture and the steps
   setMarks(idx); renderHead(); picNow=!!opt.instant; picFwd=forward&&!opt.instant; walkHold=walk||sheet; picPend=null;
   if(story) renderPost(); else renderPanel(); picNow=false; walkHold=false; renderBar();
   $('#post').classList.remove('arrive'); $('#post').classList.toggle('walk',walk||sheet);
@@ -3858,7 +3860,7 @@ async function goStop(kind,opt){ opt=opt||{}; clearPath(); unOffer(); const id=+
   return id===run; }
 // ---------------------------------------------------------------- journey mode
 const words=s=>s.trim().split(/\s+/).length;
-function sheetMs(e){ const S=SHEET(); let ms=0; campViews(e).forEach((v,i)=>{ if(v.ov) ms+=(i?S.look+S.swap:S.pic+S.see)+(v.z?v.z.length*(S.step+S.look+S.move):S.step*Math.max(1,v.ov.s.length)); }); return ms; }   // the picture, the steps, and the way out to the camp and its steps
+function sheetMs(e){ const S=SHEET(); let ms=0; campViews(e).forEach((v,i)=>{ if(v.ov) ms+=(i?S.look+S.swap:S.pic+S.see)+(v.z?v.z.length*(stepOf(v)+S.look+S.move):stepOf(v)*Math.max(1,v.ov.s.length)); }); return ms; }   // the picture, the steps, and the way out to the camp and its steps
 function dwellMs(e){ let ms=Math.max(4200,1800+300*(words(e.title)+words(e.key.text))+140*words(SCL[e.id]||'')); if(explain) ms+=380*words(e.summary); ms+=sheetMs(e); if(D.meta.book) ms*=1.3; return ms*tempo(); }   // the whole book: a whole parasha at each stop, so a longer stay (Yonatan, 26.11)   // time to read what is on screen
 function resetProg(){ const b=$('#prog i'); b.style.transition='none'; b.style.transform='scaleX(0)'; }
 let stay=null;                           // the stay that is on now: a change of the speed goes on from where it is (setSpeed)
@@ -5853,7 +5855,7 @@ atlasAfterBoot(function(){
     return [Math.max(4,Math.min(w.width-4,x))+w.left,Math.max(4,Math.min(w.height-4,y))+w.top]; };
   function stopGrow(){ if(!grow) return; const g=grow; grow=null; cancelAnimationFrame(growT); g.end(); g.a.cancel(); }
   function growPic(){ stopGrow(); if(reduce||stn||overview||yrs||!sl0.animate) return; const il=$('#pslot .illo'); if(!il||!il.offsetParent) return; const p=placePt(); if(!p) return;
-    const dur=VKB()?SHEET().pic*tempo():1150*Math.min(1.3,tempo()), easing='cubic-bezier(.3,.6,.2,1)';
+    const dur=SLOW()?SHEET().pic*tempo():1150*Math.min(1.3,tempo()), easing='cubic-bezier(.3,.6,.2,1)';
     const frames=(r,k)=>[{transform:`translate(${(p[0]-r.left-r.width*k/2).toFixed(1)}px,${(p[1]-r.top-r.height*k/2).toFixed(1)}px) scale(${k})`,opacity:.4},{opacity:1,offset:.12},{transform:'none',opacity:1}];
     let a,g; const done=()=>{ if(grow!==g) return; grow=null; cancelAnimationFrame(growT); g.end(); drawTether(false); };
     if(!narrowMq.matches){ sl0.classList.add('growing'); sl0.style.transformOrigin='0 0'; a=sl0.animate(frames(sl0.getBoundingClientRect(),.035),{duration:dur,easing});
